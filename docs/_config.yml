@@ -1,0 +1,29 @@
+# GitHub Pages publishes this folder as a Markdown-only documentation site.
+# There is no custom HTML, CSS, or JavaScript site: GitHub Pages runs Jekyll,
+# renders every .md file with the standard Cayman theme, and converts relative
+# .md links to .html links.
+title: Open WSA Next documentation
+description: >-
+  Guides for Open WSA Next, an independent open-source Android 15 QPR2 (API 35)
+  subsystem for Windows 11 x64 that runs Android apps in native Windows windows.
+theme: jekyll-theme-cayman
+url: https://open-source-wsa.github.io
+baseurl: /Open-WSA-Next
+show_downloads: false
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  hard_wrap: false
+
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-default-layout
+  - jekyll-titles-from-headings
+  - jekyll-relative-links
+  - jekyll-sitemap
+
+relative_links:
+  enabled: true
+  collections: false

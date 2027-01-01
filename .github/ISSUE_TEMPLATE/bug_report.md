@@ -1,20 +1,24 @@
 ---
 name: Bug report
-about: Report a bug or crash in OpenWsa Next
+about: Report a bug or crash in Open WSA Next
 title: "[Bug] "
 labels: bug
 ---
 
 <!--
-Thanks for helping improve OpenWsa Next!
+Thanks for helping improve Open WSA Next!
 Please fill in as much as you can — complete reports are fixed much faster.
 Before opening, check docs/FAQ.md and search existing issues.
 Security problems: report privately via GitHub Security Advisories, not here.
 -->
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Open-Source-WSA/Open-WSA-Next/main/docs/assets/logo-animated.svg" width="72" height="72" alt="Open WSA Next logo" />
+</p>
+
 ### Environment
 
-- **OpenWsa Next version & variant:** <!-- e.g. v2.3.0 GMS-Magisk, Stock, GMS, Magisk, Addon-MinimalGMS -->
+- **Open WSA Next version & variant:** <!-- e.g. v2.3.0 GMS-Magisk, Stock, GMS, Magisk, Addon-MinimalGMS -->
 - **Windows 11 build:** <!-- run `winver`, e.g. 24H2 26100 or 26H2 -->
 - **CPU:** <!-- e.g. AMD Ryzen 7 5800X, Intel Core i7-12700H -->
 - **GPU / driver version:** <!-- e.g. NVIDIA GTX 1650 / 566.36, Intel Iris Xe -->

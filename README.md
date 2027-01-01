@@ -1,43 +1,110 @@
-﻿<div align="center">
+<a id="readme-top"></a>
 
-<img src="docs/assets/openwsa-logo.png" width="112" height="112" alt="OpenWsa Next logo" />
+<div align="center">
 
-# OpenWsa Next
+<img src="docs/assets/logo-animated.svg" width="120" height="120" alt="Animated Open WSA Next logo" />
+
+# Open WSA Next
 
 **Android apps, native Windows windows.**
 
-An independent, open-source **Android 15 QPR2 (API 35)** subsystem for **Windows 11 x64** — run Android apps in resizable desktop windows, side by side with your Windows apps.
+An independent, open-source **Android 15 QPR2 (API 35)** subsystem for **Windows 11 x64** — every Android app runs in a real, resizable desktop window, side by side with your Windows apps.
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-![Android](https://img.shields.io/badge/Android-15%20QPR2%20(API%2035)-3DDC84.svg)
+![Android](https://img.shields.io/badge/Android-15%20QPR2%20%28API%2035%29-3DDC84.svg)
 ![Kernel](https://img.shields.io/badge/Linux-6.6%20LTS-FCC624.svg)
-![Platform](https://img.shields.io/badge/Windows-11%20x64%20(WinUI%203)-0078D4.svg)
-![UI languages](https://img.shields.io/badge/UI%20languages-8%20%2B%20Follow%20Windows-8A2BE2.svg)
+![Platform](https://img.shields.io/badge/Windows-11%20x64%20%28WinUI%203%29-0078D4.svg)
+![Host](https://img.shields.io/badge/Host-C%2B%2B20%20%C2%B7%20WinUI%203%20%C2%B7%20DirectComposition-7C3AED.svg)
 [![Baseline](https://img.shields.io/badge/Baseline-v2.3.0-22c55e.svg)](RELEASE_NOTES_v2.3.0.md)
+[![Docs site](https://img.shields.io/badge/Docs-open--source--wsa.github.io-2dd4bf.svg)](https://open-source-wsa.github.io/Open-WSA-Next/)
+![UI languages](https://img.shields.io/badge/UI%20languages-8%20%2B%20Follow%20Windows-8A2BE2.svg)
+![README languages](https://img.shields.io/badge/README-4%20languages-F59E0B.svg)
 
 **Languages:** **English** · [हिन्दी](README.hi.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md)
 
-<img src="docs/assets/docs-hero.svg" alt="OpenWsa Next — Android apps running in native, resizable Windows desktop windows, built on Android 15 QPR2, Linux 6.6 LTS and a C++20 / WinUI 3 host" width="100%" />
+<img src="docs/assets/docs-hero.svg" alt="Open WSA Next banner: an Android app running in a resizable Windows desktop window, built on Android 15 QPR2, Linux 6.6 LTS and a C++20 / WinUI 3 host" width="100%" />
+
+**Explore the docs »** [Start here](docs/START_HERE.md) · [Installation](docs/INSTALLATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md)
+**Found a bug?** [Report a bug](https://github.com/Open-Source-WSA/Open-WSA-Next/issues) · **Have an idea?** [Request a feature](https://github.com/Open-Source-WSA/Open-WSA-Next/issues)
 
 </div>
 
 > [!TIP]
-> **New here? Start with the [plain-language guide](docs/START_HERE.md).** It explains what OpenWsa Next is, which download to pick, how to install it, everyday tasks, safety, and every term you might not know — no developer background required.
+> **New here? Start with the [plain-language guide](docs/START_HERE.md).** It explains what Open WSA Next is, which download to pick, how to install it, everyday tasks, safety, and every term you might not know — no developer background required. For the full map of every guide, see the [documentation hub](docs/README.md).
 
 ---
 
-## What is OpenWsa Next?
+<details>
+<summary><strong>Table of Contents</strong></summary>
 
-**OpenWsa Next lets you run Android apps on a Windows 11 PC in normal, resizable desktop windows.**
+- [About The Project](#about-the-project)
+  - [What is Open WSA Next?](#what-is-open-wsa-next)
+  - [Why Open WSA Next?](#why-open-wsa-next)
+  - [Who is it for?](#who-is-it-for)
+  - [Feature highlights](#feature-highlights)
+  - [Visual tour](#visual-tour)
+  - [Built With](#built-with)
+- [Getting Started](#getting-started)
+  - [Requirements](#requirements)
+  - [Choose your package](#choose-your-package)
+  - [Download and verify](#download-and-verify)
+  - [Install in four steps](#install-in-four-steps)
+  - [First boot](#first-boot)
+  - [Verify the signature](#verify-the-signature)
+- [Usage](#usage)
+  - [Everyday tasks](#everyday-tasks)
+  - [Developer quick orientation](#developer-quick-orientation)
+  - [Ports and endpoints](#ports-and-endpoints)
+  - [Code showcase](#code-showcase)
+- [Documentation hub](#documentation-hub)
+  - [HTML and CSS inside Markdown](#html-and-css-inside-markdown)
+- [Compatibility notes](#compatibility-notes)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [Security](#security)
+- [License](#license)
+- [Contact](#contact)
+- [Acknowledgments](#acknowledgments)
 
-Each Android app gets its own Windows window with a title bar, a taskbar button, and Alt+Tab support. You can drag it to any size, move it between monitors, copy and paste with your Windows keyboard, and keep working on your Windows desktop at the same time.
+</details>
 
-Under the hood, a lightweight **Hyper-V virtual machine** runs **Android 15 QPR2** on a **Linux 6.6 LTS** kernel. A from-scratch **C++20 / WinUI 3** host stack owns the windows, graphics, audio, devices, networking policy, and the VM itself, then stitches Android into Windows so it feels like part of your desktop rather than a phone screen inside a window.
+---
+
+## About The Project
+
+### What is Open WSA Next?
+
+**Open WSA Next lets you run Android apps on a Windows 11 PC in normal, resizable desktop windows.**
+
+Each Android app gets its own Windows window with a title bar, a taskbar button, and Alt+Tab support. Drag it to any size, move it between monitors, copy and paste with your Windows keyboard, and keep working on your Windows desktop at the same time.
+
+Under the hood, a lightweight **Hyper-V virtual machine** runs **Android 15 QPR2** on a **Linux 6.6 LTS** kernel. A from-scratch **C++20 / WinUI 3** host stack owns the windows, graphics, audio, devices, networking policy, and the VM itself — then stitches Android into Windows so it feels like part of your desktop rather than a phone screen inside a window.
+
+| Layer | What it is | Where it lives |
+| :--- | :--- | :--- |
+| **Windows host** | Five cooperating processes plus shared libraries: settings, desktop windows, device virtualization, VM lifecycle, and recovery | `src/` |
+| **VM boundary** | A small, fixed set of channels: `virtio-gpu` + gfxstream, HvSocket, VirtioFS / 9p, HCN + WFP, loopback TCP for ADB and fastbootd | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#the-vm-boundary-channels) |
+| **Android guest** | Android 15 QPR2 (API 35), `x86_64`, with custom HALs, a Freeform shell window manager, init tools and SELinux policy | `OpenWsaSystemUI/`, `guest/`, `android/`, `sepolicy/`, `kernel/` |
 
 > [!NOTE]
-> OpenWsa Next is an independent community project. It is **not affiliated with, endorsed by, or sponsored by Microsoft Corporation, Google LLC, or Intel Corporation**. See [License and disclaimer](#license-and-disclaimer).
+> Open WSA Next is an independent community project. It is **not affiliated with, endorsed by, or sponsored by Microsoft Corporation, Google LLC, or Intel Corporation**. See [License](#license).
 
-## Why OpenWsa Next?
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Why Open WSA Next?
+
+| | Official WSA (Microsoft) | Community WSA repacks | Android emulators | Linux Android runtimes | **Open WSA Next** |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Host stack** | Closed-source Microsoft host (support ended March 2025) | Microsoft's closed-source host underneath | Proprietary emulator engine | Linux container / Wayland host | **Open, from-scratch C++20 host under Apache-2.0** |
+| **Android baseline** | Android 13 | Varies by repack | Varies by vendor | Varies by image | **Android 15 QPR2 (API 35) on Linux 6.6 LTS** |
+| **Window model** | Per-app windows | Per-app windows | One big emulator window (multi-instance) | Separate Wayland windows | **Per-app windows with zero-rebuild live resize** |
+| **Your GPU** | Limited choice | Limited choice | Virtualized GPU | Host GPU passthrough | **High performance, power saving, or a specific adapter; ANGLE fallback** |
+| **Privacy defaults** | Microsoft telemetry and services | Depends on repack | Often bundled stores and ads | Host network | **WFP isolation from host and LAN by default; LAN is opt-in** |
+| **Root and Google services** | Not user-selectable | Pre-baked into the repack | Bundled or sideloaded | Root available | **Separate Stock, GMS, Magisk and GMS+Magisk packages** |
+| **Recovery and ROMs** | None | Usually none | Vendor tools only | Image flashing on Linux | **Built-in bootloader, AOSP Recovery, `fastbootd`, rollback snapshots, `openwsa-rom-v1`** |
+| **Best fit** | Users who stayed on Windows 11 | Users who want Microsoft's host | Games with anti-cheat | Linux desktop users | **People who want open, Windows-native Android windows** |
+
+**What makes it different, and what that means for you:**
 
 | What makes it different | What that means for you |
 | :--- | :--- |
@@ -49,89 +116,83 @@ Under the hood, a lightweight **Hyper-V virtual machine** runs **Android 15 QPR2
 | **Recovery and ROM flashing built in** | A virtual bootloader, AOSP recovery, and `fastbootd` are part of the product — flash a boot image, install a recovery add-on, or write a complete custom ROM with automatic rollback snapshots. |
 | **Your device, your rules** | Built-in OTA and ROM tooling (`openwsa-rom-v1`), dynamic VHDX conversion, boot-image inspection, and a documented virtual-hardware contract for porting other Android systems. |
 
-## Feature highlights
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-### A desktop that feels like Windows
-- **Every app in its own window** with freeform resizing, snapping, Alt+Tab, and per-window taskbar entries.
-- **Zero-rebuild live resize** — the display stays put while the window changes size; Android Freeform reflows continuously.
-- **Desktop Widget, App Box, and a floating edge launcher** with drag-and-drop APK installation.
-- **Built-in APK installer** — double-click an APK, drag it onto a window, or install from OpenWsa Settings.
-- **VirtioFS shared folder** — Android sees your Windows user folder at `/sdcard/Windows`; no disk image is duplicated.
-- **Native Windows TSF text input**, IME composition, and hardware keyboard handling.
+### Who is it for?
 
-### Graphics that use your hardware
-- **Multi-GPU selection**: High performance, Power saving, or a specific adapter.
-- **Direct3D 11 + ANGLE + Vulkan** rendering with **gfxstream** over `virtio-gpu`.
-- **Monitor-ceiling swap chain** presented with DirectComposition and `IDCompositionVisual::SetClip` — the core of smooth live resizing.
-- **OpenGL ES fallback** through ANGLE when Vulkan is set to **None**.
-- **Multi-monitor support**, including mixed-DPI setups (hardware-dependent — reports welcome).
-
-### Windows integration
-- **Windows Hello biometric bridge** for fingerprint, face, and PIN prompts.
-- **Notifications and System Media Transport Controls (SMTC)**, taskbar volume sync, airplane-mode sync, and Material You accent and theme sync.
-- **Live privacy indicators**, clipboard sharing, camera and audio bridging, and host Bluetooth and Wi-Fi bridges on vsock (`22510` and `22511`).
-- **Strict WFP network isolation by default** with an opt-in **Local network access** switch.
-
-### Lifecycle and control
-- **Three VM lifecycle modes**: *As needed* (shuts down when idle), *Partially running* (HCS pause with instant resume), and *Continuous*.
-- **Eight UI languages plus Follow Windows**: English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español — with Android locale sync on first boot.
-- **OpenWsa Settings** with tabs for Apps, Widgets, System, Advanced, and About, plus global search.
-
-### Recovery, ROMs, and power tools
-- **Virtual bootloader** with a Pixel-style boot menu and locked/unlocked state.
-- **AOSP recovery** for local updates, ADB sideload, rollback, and restore-stock.
-- **`fastbootd`** over TCP on port `5554` for partition flashing.
-- **Automatic rollback snapshots** before any partition is written.
-- **`openwsa-rom-v1`** custom ROM packages, dynamic VHDX conversion, boot-image inspection and creation, and clean Bootloader Control Block images.
-- **Seven-package release matrix**: Stock, GMS, Magisk, GMS + Magisk, Boot-Tools, and two Recovery add-ons.
-
-## Who is it for?
-
-| You are… | OpenWsa Next gives you… |
+| You are… | Open WSA Next gives you… |
 | :--- | :--- |
 | **Someone who just wants Android apps on a PC** | A guided Windows installer, a package chooser, and apps that behave like normal Windows programs. Start with [Start here](docs/START_HERE.md). |
 | **A power user or tinkerer** | GPU selection, network isolation controls, VM lifecycle modes, ADB at `127.0.0.1:58526`, the shared folder, and built-in recovery. |
 | **A ROM builder** | A documented virtual-hardware contract, `openwsa-rom-v1` packages, boot-image and VHDX tooling, and rollback-safe flashing. See the [Custom ROM guide](docs/CUSTOM_ROM_GUIDE.md). |
 | **A developer or contributor** | A clear host/guest architecture, a plain MSBuild and NDK workflow, and a friendly place to send your first pull request. Start with [Architecture](docs/ARCHITECTURE.md) and [Contributing](CONTRIBUTING.md). |
+| **A translator or writer** | English-first documentation, a written [translation policy](docs/i18n/README.md), a reusable [documentation component library](docs/DOCS_COMPONENTS.md), and four maintained README languages. |
 
-## Quick start
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-1. **Check the requirements.** You need Windows 11 x64 (build 22000 or later) with virtualization enabled. See [System requirements](#system-requirements).
-2. **Download a package** from [Releases](https://github.com/Open-Source-WSA/OpenWsa-Next/releases) and verify it against `SHA256SUMS.txt`.
-3. **Extract to a permanent folder** such as `D:\OpenWSA`, then run **`Run-Install.cmd`** and accept the administrator prompt.
-4. **Wait for the first boot** (one to three minutes). Android Settings opens, apps and icons sync, and you are ready to install APKs.
+### Feature highlights
 
-> [!IMPORTANT]
-> **Magisk builds:** never re-lock the bootloader while a Magisk-patched boot image is installed. Zygisk is disabled by default; enable it in Magisk → Settings → Zygisk and restart OpenWsa Next if you need it.
+| | Feature | What it does |
+| :---: | :--- | :--- |
+| 🪟 | **Per-app desktop windows** | Every app opens in its own window with freeform resizing, snapping, Alt+Tab, and a taskbar entry. |
+| ↔️ | **Zero-rebuild live resize** | The virtual display is created once at the monitor ceiling; resizing only moves the DirectComposition clip, and Android Freeform reflows in place at about 40 Hz. |
+| 🎮 | **Multi-GPU selection** | High performance, power saving, or a specific adapter, with a zero-copy WDDM NT-handle path across Vulkan, ANGLE, and Direct3D 11. |
+| 🧩 | **Built-in APK installer** | Double-click an APK, drag it onto an OpenWsa window, or install from OpenWsa Settings; apps and icons sync back to Windows. |
+| 📁 | **VirtioFS shared folder** | Android sees your Windows user folder at `/sdcard/Windows`; no disk image is duplicated. |
+| ⌨️ | **Native TSF text input** | Windows typing, IME composition, and hardware keyboard handling flow into Android text fields. |
+| 🔔 | **Windows integration** | Notifications, System Media Transport Controls, taskbar volume, airplane-mode sync, Material You accent and theme sync, Windows Hello prompts, and live privacy indicators. |
+| 🛡️ | **Private by default** | Strict WFP isolation blocks host and LAN traffic except DNS and the internal SystemUI bridge; **Local network access** is an explicit switch. |
+| 🔵 | **Bluetooth and Wi-Fi bridges** | Host-side JSON-RPC bridges over HvSocket on vsock `22510` (Bluetooth) and `22511` (Wi-Fi, strictly read-only). |
+| 🔄 | **Three VM lifecycle modes** | *As needed* (starts on demand, stops when idle), *Partially running* (HCS pause with instant resume), and *Continuous*. |
+| 🧰 | **Recovery, ROMs, and power tools** | Pixel-style boot menu, AOSP Recovery, `fastbootd` on TCP `5554`, automatic rollback snapshots, `openwsa-rom-v1` packages, and dynamic VHDX conversion. |
+| 🌍 | **Eight UI languages + Follow Windows** | English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español — 243 UI strings each, with first-boot Android locale sync. |
 
-For checksum verification commands, first-run tips, updates, and a clean uninstall, read the [Installation guide](docs/INSTALLATION.md).
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Choose your package
+### Visual tour
 
-The current baseline is **v2.3.0**. Every package is published on the [Releases](https://github.com/Open-Source-WSA/OpenWsa-Next/releases) page with `SHA256SUMS.txt`.
+Animated diagrams and static maps explain the system faster than prose. They are self-contained SVGs with their own dark canvas, so they stay readable in light and dark themes.
 
-| Package | Google services | Root (Magisk v31.1) | Best for |
-| :--- | :---: | :---: | :--- |
-| `OpenWSA-v2.3.0-Stock-x64.zip` | — | — | A clean AOSP-style setup with no Google services and no root |
-| `OpenWSA-v2.3.0-GMS-x64.zip` | Minimal | — | **Most people** — Play Store and Play Services without root |
-| `OpenWSA-v2.3.0-Magisk-x64.zip` | — | Yes | Advanced users who want root without Google services |
-| `OpenWSA-v2.3.0-GMS-Magisk-x64.zip` | Minimal | Yes | Advanced users who want Google services and root |
-| `OpenWSA-v2.3.0-Boot-Tools-x64.zip` | — | Both images | `stock_boot.img`, `magisk_v31.1_patched_boot.img`, VHDX files, and the Linux 6.6 kernel for manual repair |
-| `OpenWSA-v2.3.0-Addon-MinimalGMS-x64.zip` | Adds GMS | — | Add Google services to a Stock install through Recovery |
-| `OpenWSA-v2.3.0-Addon-RemoveGMS-x64.zip` | Removes GMS | — | Return a GMS install to a no-GMS setup through Recovery |
+| Diagram | What it shows |
+| :--- | :--- |
+| [<img src="docs/assets/architecture.svg" alt="System architecture diagram" width="220" />](docs/assets/architecture.svg) | **System architecture** — every host binary, the Android guest components, the VM boundary, and the live channel for each flow. [Read the chapter](docs/ARCHITECTURE.md). |
+| [<img src="docs/assets/boot-flow.svg" alt="Boot sequence diagram" width="220" />](docs/assets/boot-flow.svg) | **Boot sequence** — eight stages from launching Open WSA Next to the first app window, with the files involved at each stage. |
+| [<img src="docs/assets/display-pipeline.svg" alt="Display pipeline diagram" width="220" />](docs/assets/display-pipeline.svg) | **Display pipeline and live resize** — how a frame reaches your monitor, why resizing never restarts the app, and the ANGLE and multi-GPU fallbacks. |
+| [<img src="docs/assets/recovery-flow.svg" alt="Flashing and recovery flow diagram" width="220" />](docs/assets/recovery-flow.svg) | **Flashing and recovery flow** — package choice, SHA-256 verification, the rollback snapshot, partition writes, boot verification, and the rollback loop. |
+| [<img src="docs/assets/doc-host-processes.svg" alt="Host processes, ports and channels diagram" width="220" />](docs/assets/doc-host-processes.svg) | **Host processes, ports and channels** — the five Windows processes, the ports and channels they own, and the guest parts they talk to. |
+| [<img src="docs/assets/doc-repo-map.svg" alt="Repository map diagram" width="220" />](docs/assets/doc-repo-map.svg) | **Repository map** — where each source, build, release and documentation folder goes. |
+| [<img src="docs/assets/docs-hero.svg" alt="Open WSA Next hero banner" width="220" />](docs/assets/docs-hero.svg) | **Hero banner** — the product overview at a glance. |
 
-- **GMS** = Google Mobile Services: Google Play Store, Google Play Services, and the Google Services Framework. It is a minimal set, not a full Google experience.
-- **Magisk** is an optional root solution for advanced users. If you do not specifically need root, choose a build without Magisk.
-- **Not sure?** Read [Which download should I choose?](docs/START_HERE.md#which-download-should-i-choose) or the [FAQ](docs/FAQ.md#which-package-should-i-install).
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## System requirements
+### Built With
+
+| Technology | Role in Open WSA Next | Where you see it |
+| :--- | :--- | :--- |
+| **C++20** | Language of every Windows host process and shared library | `src/` |
+| **WinUI 3 / Windows App SDK 2.7 / C++/WinRT** | Native settings app, Desktop Widget, Control Center | `src/App`, `src/UI` |
+| **Win32, Direct3D 11, DirectComposition** | Window ownership, swap-chain presentation, hardware clipping for live resize | `src/Client/DisplayHost.cpp` |
+| **Hyper-V HCS, HCN, WFP (`fwpmu`)** | VM lifecycle, virtual networking, kernel-level guest isolation | `src/Service/` |
+| **VirtioFS, 9p, virtio-gpu, virtio-vsock** | Shared folder, shared memory, graphics streaming, host↔guest channels | `src/Service/VirtioFsEngine.cpp`, `src/DeviceHost/` |
+| **gfxstream + ANGLE + Vulkan** | Guest rendering path with an OpenGL ES on Direct3D 11 fallback | `gfxstream_backend.dll`, `virtio-gpu` |
+| **Android 15 QPR2 (API 35), AOSP** | The Android guest system | `guest/`, `OpenWsaSystemUI/`, `sepolicy/` |
+| **Linux 6.6 LTS** | Guest kernel, configured by an OpenWsa fragment | `kernel/openwsa_x86_64.fragment` |
+| **Java 17 toolchain, Android NDK (Clang)** | SystemUI APK, system-server JARs, native HALs and init tools | `OpenWsaSystemUI/`, `guest/hals/`, `guest/init/` |
+| **PowerShell, Python 3, batch** | Installer, release matrix, ROM packaging, OTA and diagnostic tooling | `scripts/`, `tools/`, `build.ps1` |
+| **MSIX loose-file registration + Authenticode** | Package identity `OpenWsa.AndroidSubsystem` and signed host binaries | `packaging/AppxManifest.OpenWsa.xml` |
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Getting Started
+
+### Requirements
 
 | Component | Minimum | Recommended |
 | :--- | :--- | :--- |
 | **OS** | Windows 11 x64, build 22000 (22H2) or later | Windows 11 23H2, 24H2, or 26H2 x64 |
 | **CPU** | 64-bit x86_64 with Intel VT-x or AMD-V | 4+ cores / 8+ threads with hardware virtualization |
 | **Virtualization** | Virtual Machine Platform or Hyper-V enabled | Virtual Machine Platform and Hyper-V enabled in firmware and Windows |
-| **RAM** | 8 GB (allocate 2–4 GB to OpenWsa Next) | 16 GB or more (4–6 GB allocation) |
+| **RAM** | 8 GB (allocate 2–4 GB to Open WSA Next) | 16 GB or more (4–6 GB allocation) |
 | **GPU** | Direct3D 11 / WDDM 2.0+ GPU with current drivers | Dedicated NVIDIA/AMD GPU or modern Intel integrated GPU |
 | **Storage** | 6 GB free (SSD strongly recommended) | 15 GB or more on an NVMe or SATA SSD |
 
@@ -144,6 +205,209 @@ Check whether virtualization is ready in PowerShell:
 systeminfo | Select-String "Hyper-V Requirements"
 ```
 
+A healthy result shows **"Virtualization Enabled In Firmware: Yes"** or **"A hypervisor has been detected"**. If not, enable Intel VT-x / AMD-V in firmware, turn on **Virtual Machine Platform** and **Hyper-V** in Windows Features, and restart.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Choose your package
+
+The current baseline is **v2.3.0** (published 2026-11-29). The table below is the official seven-package release matrix, with the archive sizes recorded in the [v2.3.0 release notes](RELEASE_NOTES_v2.3.0.md).
+
+| Package | Google services | Root (Magisk v31.1) | Approx. size | Best for |
+| :--- | :---: | :---: | ---: | :--- |
+| `OpenWSA-v2.3.0-Stock-x64.zip` | — | — | 1304.6 MB | A clean AOSP-style setup with no Google services and no root |
+| `OpenWSA-v2.3.0-GMS-x64.zip` | Minimal | — | 1304.7 MB | **Most people** — Play Store and Play Services without root |
+| `OpenWSA-v2.3.0-Magisk-x64.zip` | — | Yes | 1304.8 MB | Advanced users who want root without Google services |
+| `OpenWSA-v2.3.0-GMS-Magisk-x64.zip` | Minimal | Yes | 1304.9 MB | Advanced users who want Google services and root |
+| `OpenWSA-v2.3.0-Boot-Tools-x64.zip` | — | Both images | 100.9 MB | `stock_boot.img`, `magisk_v31.1_patched_boot.img`, VHDX files, and the Linux 6.6 kernel for manual repair |
+| `OpenWSA-v2.3.0-Addon-MinimalGMS-x64.zip` | Adds GMS | — | 529.2 MB | Add Google services to a Stock install through Recovery |
+| `OpenWSA-v2.3.0-Addon-RemoveGMS-x64.zip` | Removes GMS | — | 529.2 MB | Return a GMS install to a no-GMS setup through Recovery |
+
+- **GMS** = Google Mobile Services: Google Play Store, Google Play Services, and the Google Services Framework. It is a minimal set, not a full Google experience.
+- **Magisk** is an optional root solution for advanced users. Magisk builds install **Magisk Manager v31.1** as a normal user app on first boot; Zygisk is off by default. If you do not specifically need root, choose a build without Magisk.
+- **Add-ons** are flashed from Recovery — they are not installed with `Run-Install.cmd`.
+- **Not sure?** Read [Which download should I choose?](docs/START_HERE.md#which-download-should-i-choose) or the [FAQ](docs/FAQ.md#which-package-should-i-install).
+
+> [!IMPORTANT]
+> **Magisk builds:** never re-lock the bootloader while a Magisk-patched boot image is installed. Restore `stock_boot.img` first if you ever want to re-lock. See [Flashing and recovery](docs/FLASHING_AND_RECOVERY.md#bootloader-lock-state).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Download and verify
+
+> [!NOTE]
+> **Release status:** the v2.3.0 archives are being prepared for upload to this repository's [Releases](https://github.com/Open-Source-WSA/Open-WSA-Next/releases) page. The package names, sizes, and verification steps here describe the official v2.3.0 release matrix, so you can recognise the right files as soon as they appear. The earlier v2.3.0 archives are also described in the [release notes](RELEASE_NOTES_v2.3.0.md) and [changelog](CHANGELOG.md).
+
+1. Open the repository [Releases](https://github.com/Open-Source-WSA/Open-WSA-Next/releases) page.
+2. Download the package you want **and** `SHA256SUMS.txt`.
+3. Open PowerShell in your Downloads folder and compare hashes:
+
+```powershell
+Get-FileHash .\OpenWSA-v2.3.0-GMS-x64.zip -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt | Select-String "GMS-x64.zip"
+```
+
+The **computed hash must match** the entry in `SHA256SUMS.txt` (case-insensitive). If it does not match, delete the file and download it again — never install an archive whose checksum fails.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Install in four steps
+
+> [!IMPORTANT]
+> You need administrator permission on this PC. The installer trusts the project's code-signing certificate, registers the app package, and prepares the Android disks.
+
+1. **Download** your chosen package and `SHA256SUMS.txt`, then verify the checksum.
+2. **Extract the ZIP to a permanent folder** such as `D:\OpenWSA`. Do not use `C:\Program Files`, a temporary folder, a network drive, or a path you plan to rename later.
+3. **Run `Run-Install.cmd`** from the extracted folder and accept the administrator prompt.
+4. **Wait for the first boot** (one to three minutes). Android Settings opens, apps and icons sync, and you are ready to install APKs.
+
+<details>
+<summary><strong>Peek inside the installer — what <code>Install.ps1</code> actually does</strong></summary>
+
+The release archive carries a plain-text PowerShell installer generated by [`scripts/build_release_matrix.py`](scripts/build_release_matrix.py). It never needs a network connection. Excerpt — the header and steps 1 and 3–4 of the generated `Install.ps1` (the cyan banner `Write-Host` lines and step 2 are elided):
+
+```powershell
+#Requires -RunAsAdministrator
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+
+# 1. Trust CN=OpenWsa code-signing certificate
+$cer = Join-Path $root "OpenWsa.cer"
+if (Test-Path $cer) {
+    Write-Host "[1/4] Installing OpenWsa.cer into LocalMachine\Root & TrustedPeople..."
+    Import-Certificate -FilePath $cer -CertStoreLocation "Cert:\LocalMachine\Root" | Out-Null
+    Import-Certificate -FilePath $cer -CertStoreLocation "Cert:\LocalMachine\TrustedPeople" | Out-Null
+    Write-Host "      Certificate trusted successfully." -ForegroundColor Green
+} else {
+    Write-Warning "OpenWsa.cer not found; skipping certificate import."
+}
+
+# 3. Register MSIX package from extracted folder & seed LocalCache VHDX files if missing
+$manifest = Join-Path $root "AppxManifest.xml"
+if (-not (Test-Path $manifest)) {
+    throw "AppxManifest.xml not found in $root"
+}
+Write-Host "[3/4] Registering OpenWsa package & seeding LocalCache..."
+Add-AppxPackage -Register $manifest -ForceApplicationShutdown
+$pkg = Get-AppxPackage -Name "OpenWsa.AndroidSubsystem" -ErrorAction SilentlyContinue
+if ($pkg) {
+    $localCache = Join-Path $env:LOCALAPPDATA "Packages\$($pkg.PackageFamilyName)\LocalCache"
+    New-Item -ItemType Directory -Force -Path $localCache,(Join-Path $localCache "SharedTemp") | Out-Null
+    foreach ($disk in @("userdata.vhdx", "metadata.vhdx")) {
+        $srcDisk = Join-Path $root $disk
+        $dstDisk = Join-Path $localCache $disk
+        if ((Test-Path $srcDisk) -and -not (Test-Path $dstDisk)) {
+            Copy-Item $srcDisk $dstDisk -Force
+            Write-Host "      Seeded $disk -> LocalCache" -ForegroundColor Cyan
+        }
+    }
+}
+Write-Host "      Package registered successfully." -ForegroundColor Green
+
+# 4. Launch OpenWsa Settings + auto-start Android Settings on first install so all Android apps & icons sync automatically!
+Write-Host "[4/4] Launching OpenWsa Settings & initializing Android subsystem..."
+Start-Process -FilePath "explorer.exe" -ArgumentList "wsa-settings:"
+Start-Sleep -Seconds 1
+Start-Process -FilePath "explorer.exe" -ArgumentList "wsa://com.android.settings"
+```
+
+Step 2 — which runs between those two blocks — cleans stale per-user COM ProxyStub overrides left by older or moved installs and sets the sideloading policy values `AllowAllTrustedApps` and `AllowDevelopmentWithoutDevLicense` to `1`.
+
+The full step-by-step explanation, verification, updates, and clean uninstall are in the [Installation guide](docs/INSTALLATION.md).
+
+</details>
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### First boot
+
+- The first boot takes **one to three minutes** while Android initializes. Later boots are faster.
+- Android Settings opens so apps and icons sync. You can close it once the desktop appears.
+- On Magisk builds, **Magisk Manager v31.1** is installed as a user app on this first boot. Open it, enable **Zygisk** only if an app needs it, and restart Open WSA Next from OpenWsa Settings.
+- **Local network access** is off by default. Turn it on only for casting, smart devices, or LAN servers, and turn it off again afterwards.
+
+### Verify the signature
+
+Release binaries are Authenticode-signed (`CN=OpenWsa`) and RFC3161-timestamped. After installing, check any host binary:
+
+```powershell
+Get-AuthenticodeSignature .\OpenWsaSettings\OpenWsaSettings.exe |
+  Format-List Status, SignerCertificate, TimeStamperCertificate
+```
+
+Expected: **Status** `Valid`, signer subject `CN=OpenWsa`, thumbprint `BA9CDD33F937F4DC41C05C72512557AAD21499E6`. Full certificate details and the vulnerability-reporting process are in [SECURITY.md](SECURITY.md).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Usage
+
+### Everyday tasks
+
+| Task | How |
+| :--- | :--- |
+| **Install an Android app** | Double-click an APK, drag it onto an OpenWsa window, or use the built-in APK installer in OpenWsa Settings. |
+| **Resize or move a window** | Drag window edges or corners, or use the normal Windows controls. App windows resize live without restarting. |
+| **Share files with Android** | Open `/sdcard/Windows` in Android — it maps directly to your Windows user folder. |
+| **Change language, GPU, memory, or lifecycle** | Open **OpenWsa Settings** (pinned to Start after installation). The interface supports eight languages plus Follow Windows. |
+| **Reach the local network** | **OpenWsa Settings → Advanced → Bridging & sharing → Local network access**. Off by default; switch it back off when finished. |
+| **Connect with ADB** | Enable ADB in OpenWsa Settings, then run `adb connect 127.0.0.1:58526`. |
+| **Open the boot menu** | Hold **Shift** during the cold-boot splash, or launch `OpenWsaRecovery.exe --mode recovery`. |
+| **Update** | Replace the extracted application files with the new build, keep `LocalCache\userdata.vhdx` and `LocalCache\metadata.vhdx`, then run `Run-Install.cmd` again. |
+| **Uninstall** | Follow the clean uninstall steps in [Installation](docs/INSTALLATION.md#clean-uninstall). |
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Developer quick orientation
+
+Open WSA Next is two systems talking over a deliberately small contract. Read these five files first and the rest of the repository becomes easy to navigate:
+
+| Read this | Why |
+| :--- | :--- |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | The complete component contract: every process, every channel, every disk, every port. |
+| [`src/Common/DeviceHostIpcProtocol.h`](src/Common/DeviceHostIpcProtocol.h) | The one-way opcode protocol between the desktop shell and the device host. |
+| [`src/Service/VmConfigBuilder.cpp`](src/Service/VmConfigBuilder.cpp) | How the Hyper-V VM is assembled: kernel cmdline, the eight VHDX disks in LUN order, HvSocket SDDL, 9p shares. |
+| [`src/Client/DisplayHost.cpp`](src/Client/DisplayHost.cpp) | The monitor-ceiling swap chain and `IDCompositionVisual::SetClip` live-resize path. |
+| [`src/Common/RomFlasher.h`](src/Common/RomFlasher.h) | The flashing, rollback, and `openwsa-rom-v1` package contract in one header. |
+
+```powershell
+# Build every host binary in Release|x64 (Visual Studio 2022 + Windows 11 SDK 10.0.26100.0)
+.\build.ps1
+
+# Build the COM proxy/stub DLL (WsaProxy.dll) separately
+.\src\Proxy\build_proxy.ps1
+```
+
+The full toolchain, guest build, kernel configuration, localization self-test, and signing steps are in [Building from source](docs/BUILDING.md).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Ports and endpoints
+
+| Port | Protocol | Direction | Purpose |
+| :--- | :--- | :--- | :--- |
+| `58526` | TCP (loopback `127.0.0.1` / `[::1]`) | Host → guest `vsock:5555` and recovery ADB | ADB (`adb connect 127.0.0.1:58526`) and Recovery sideload |
+| `5554` | TCP (loopback `127.0.0.1`) | Host → Recovery / `fastbootd` | Fastboot protocol (`fastboot -s tcp:127.0.0.1:5554 …`) |
+| `58532` | TCP (internal, WFP-allowed) | Host ↔ guest | OpenWsa SystemUI host bridge (locale, theme, volume, SMTC, Hello, privacy) |
+| `22510` | vsock (Hyper-V HvSocket) | Guest → host | Bluetooth bridge JSON-RPC (`openwsa-bt-v1`) |
+| `22511` | vsock (Hyper-V HvSocket) | Guest → host | Wi-Fi bridge JSON-RPC (`openwsa-wifi-v1`, read-only) |
+
+Ports are bound to **loopback or internal virtual channels** by default. Do not expose them to untrusted networks. Details: [Networking and bridges](docs/NETWORKING_AND_BRIDGES.md).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Code showcase
+
+Every guide in this repository explains its concepts next to the real code. Start with these four:
+
+| Guide | Real code you will read | What you will learn |
+| :--- | :--- | :--- |
+| [Architecture](docs/ARCHITECTURE.md) | `DeviceHostIpcProtocol.h`, `VmConfigBuilder.cpp`, `openwsa_mount_shared.c`, `HcnNetworkManager.cpp`, `DisplayHost.cpp` | How five host processes and the Android guest cooperate: processes → source folders → channels → ports, boot sequence, disk layout, security model. |
+| [Building from source](docs/BUILDING.md) | `build.ps1`, `src/Proxy/build_proxy.ps1`, `guest/hals/build_composer3.sh`, `guest/init/build_guest_init.sh`, `OpenWsaI18n.h` | How to build host binaries, HALs, initrd, and the kernel, and how the 243 × 8 localization self-test works. |
+| [PTPDA](docs/PTPDA.md) | Documentation architecture layers, required sections, status labels, diagram rules, and the developer documentation contract | How Open WSA Next Markdown is structured consistently across READMEs, guides, policies, and release notes. |
+| [Documentation components](docs/DOCS_COMPONENTS.md) | HTML and CSS for hero headers, badge rows, callout cards, feature grids, comparison tables, collapsible code blocks, timelines, stat cards, and light/dark-aware notes | How to write documentation that looks designed — and exactly what GitHub renders versus what only works where you control the stylesheet. |
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ## Documentation hub
 
 | I am… | Start here | Then read |
@@ -151,12 +415,78 @@ systeminfo | Select-String "Hyper-V Requirements"
 | **A new user** | [Start here](docs/START_HERE.md) | [Installation](docs/INSTALLATION.md) · [FAQ](docs/FAQ.md) · [Glossary](docs/GLOSSARY.md) |
 | **A power user or ROM builder** | [Flashing and recovery](docs/FLASHING_AND_RECOVERY.md) | [Custom ROM guide](docs/CUSTOM_ROM_GUIDE.md) · [GPU and display](docs/GPU_AND_DISPLAY.md) · [Networking and bridges](docs/NETWORKING_AND_BRIDGES.md) |
 | **A developer** | [Architecture](docs/ARCHITECTURE.md) | [Building from source](docs/BUILDING.md) · [Source inventory](SOURCE_INVENTORY.md) · [Contributing](CONTRIBUTING.md) |
-| **A contributor or translator** | [Contributing](CONTRIBUTING.md) | [Translation policy](docs/i18n/README.md) · [Code of conduct](CODE_OF_CONDUCT.md) |
+| **A contributor or translator** | [Contributing](CONTRIBUTING.md) | [Translation policy](docs/i18n/README.md) · [Documentation components](docs/DOCS_COMPONENTS.md) · [Code of conduct](CODE_OF_CONDUCT.md) |
 
 - **Full documentation map:** [docs/README.md](docs/README.md)
-- **Visual overviews:** [system architecture](docs/assets/architecture.svg) · [boot sequence](docs/assets/boot-flow.svg) · [display pipeline](docs/assets/display-pipeline.svg) · [flashing and recovery](docs/assets/recovery-flow.svg)
-- **Interactive documentation portal:** [docs/index.html](docs/index.html) (served by GitHub Pages from this folder)
+- **Visual overviews:** [system architecture](docs/assets/architecture.svg) · [boot sequence](docs/assets/boot-flow.svg) · [display pipeline](docs/assets/display-pipeline.svg) · [flashing and recovery](docs/assets/recovery-flow.svg) · [host processes](docs/assets/doc-host-processes.svg) · [repository map](docs/assets/doc-repo-map.svg)
+- **Markdown-only documentation website:** built from `docs/` by GitHub Pages with Jekyll and a standard theme — [docs/index.md](docs/index.md) or online at [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
 - **Release notes and history:** [RELEASE_NOTES_v2.3.0.md](RELEASE_NOTES_v2.3.0.md) · [CHANGELOG.md](CHANGELOG.md)
+- **Legal and inventory:** [NOTICE](NOTICE) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [SOURCE_INVENTORY.md](SOURCE_INVENTORY.md)
+
+### HTML and CSS inside Markdown
+
+Open WSA Next documentation is written in Markdown, but it does not stop at plain text. GitHub renders a safe subset of HTML directly inside `.md` files, so these guides embed live HTML cards, collapsible `<details>` blocks, `<kbd>` shortcuts, and `<picture>` elements — and they also show the HTML and CSS source in fenced code blocks so you can copy it. Every guide follows the [PTPDA documentation architecture](docs/PTPDA.md); the full copy-paste kit lives in the [documentation component library](docs/DOCS_COMPONENTS.md).
+
+**Live HTML** — this stat row is raw HTML rendered by GitHub right now:
+
+<table>
+  <tr>
+    <td align="center" width="25%"><h3>v2.3.0</h3><sub>current baseline</sub></td>
+    <td align="center" width="25%"><h3>API 35</h3><sub>Android 15 QPR2</sub></td>
+    <td align="center" width="25%"><h3>0</h3><sub>display hot-plugs during live resize</sub></td>
+    <td align="center" width="25%"><h3>8 + 1</h3><sub>UI languages + Follow Windows</sub></td>
+  </tr>
+</table>
+
+**The HTML behind it** — copy, paste, edit:
+
+```html
+<table>
+  <tr>
+    <td align="center" width="25%"><h3>v2.3.0</h3><sub>current baseline</sub></td>
+    <td align="center" width="25%"><h3>API 35</h3><sub>Android 15 QPR2</sub></td>
+    <td align="center" width="25%"><h3>0</h3><sub>display hot-plugs during live resize</sub></td>
+    <td align="center" width="25%"><h3>8 + 1</h3><sub>UI languages + Follow Windows</sub></td>
+  </tr>
+</table>
+```
+
+**Optional CSS for the same card in your own renderer** — GitHub strips `<style>` blocks from Markdown and the docs website uses only its Jekyll theme, so this CSS is shown as a copyable example:
+
+```css
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stat-card {
+  padding: 18px 16px;
+  text-align: center;
+  background: linear-gradient(160deg, #101e35 0%, #0b1628 58%, #0a1322 100%);
+  border: 1px solid rgba(148, 197, 255, 0.13);
+  border-radius: 14px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 1.6rem;
+  background: linear-gradient(100deg, #6ee7b7 0%, #34d399 22%, #22d3ee 52%, #60a5fa 84%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stat-card span {
+  color: #a5bbd6;
+  font-size: 0.8rem;
+}
+```
+
+> [!NOTE]
+> GitHub keeps semantic HTML such as `<table>`, `<details>`, `<kbd>`, `<picture>`, `<sub>`, `<sup>`, and `<img>` — and strips `<style>`, `<script>`, and inline `style="…"` attributes. [DOCS_COMPONENTS.md](docs/DOCS_COMPONENTS.md) lists exactly what survives and what does not, with a live example and source for every component.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Compatibility notes
 
@@ -166,29 +496,75 @@ systeminfo | Select-String "Hyper-V Requirements"
 - **Play Integrity and DRM** — Minimal GMS provides Play Store and Play Services, but hardware-backed Play Integrity and Widevine L1 cannot be guaranteed inside a virtual machine.
 - **Code signing** — official host binaries are Authenticode-signed and timestamped. Windows SmartScreen may warn on first download; the installer trusts the bundled certificate. See [SECURITY.md](SECURITY.md).
 - **Fixed install path** — moving the extracted folder after installation can break package registration and shortcuts. Re-run `Run-Install.cmd` from the new location if you move it.
+- **Initial v2.3.0 archives** — early archives needed Hotfix Patch 1 for `0x80070002` and `0xC0350005`. The current v2.3.0 installer and service include both fixes; if you hold an older extract, read the [release notes](RELEASE_NOTES_v2.3.0.md).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Roadmap
 
-- Port **LineageOS** (Android 17 and 18) to the OpenWsa virtual-hardware contract and publish builds through GitHub Actions.
-- Improve AMD Radeon and Intel Arc compatibility, and test multi-monitor mixed-DPI setups.
-- Expand Bluetooth, camera, gamepad, and key-mapping support, and complete guest-side Bluetooth and Wi-Fi bridge integration.
-- Add automated CI and reproducible release builds.
-- Evaluate **ARM64 Windows** host support in a future major release.
+| Status | Item | Notes |
+| :--- | :--- | :--- |
+| ✅ Available in v2.3.0 | Zero-rebuild live resize, multi-GPU selection, 8-language UI, 7-package release matrix, code signing, built-in bootloader / Recovery / `fastbootd`, rollback snapshots | See the [changelog](CHANGELOG.md) and [release notes](RELEASE_NOTES_v2.3.0.md). |
+| 🧭 Planned / research | Port **LineageOS** (Android 17 and 18) to the OpenWsa virtual-hardware contract and publish builds through GitHub Actions | Tracked as a research and porting effort; no release date. |
+| 🧭 Planned / research | Improve AMD Radeon and Intel Arc compatibility, and test multi-monitor mixed-DPI setups | Open issues are listed in the [GPU compatibility plan](docs/GPU_COMPATIBILITY_PLAN.md). |
+| 🧭 Planned / research | Expand Bluetooth, camera, gamepad, and key-mapping support; complete guest-side Bluetooth and Wi-Fi bridge integration | Host bridges exist in v2.3.0; the guest HAL/daemon is Stage 1F in the [bridge plan](docs/BLUETOOTH_AND_WIFI_BRIDGE_PLAN.md). |
+| 🧭 Planned / research | Add automated CI and reproducible release builds | Build and release steps are currently documented scripts. |
+| 🧭 Planned / research | Evaluate **ARM64 Windows** host support in a future major release | The current host stack is Windows 11 x64 only. |
 
-## Community, security, and contributing
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-- **Contributions are welcome** — code, documentation, translations, testing reports, and hardware results. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
-- **Found a bug?** Open an [issue](https://github.com/Open-Source-WSA/OpenWsa-Next/issues) with your Windows build, GPU, package variant, steps to reproduce, and logs.
-- **Security issue?** Report it privately through [GitHub Security Advisories](https://github.com/Open-Source-WSA/OpenWsa-Next/security/advisories/new). Never open a public issue for a vulnerability. See [SECURITY.md](SECURITY.md).
-- **Translations** — documentation is written in English first; README translations live in the repository root. See the [translation policy](docs/i18n/README.md).
+## Contributing
 
-## Maintainer
+Contributions are welcome — code, documentation, translations, testing reports, and hardware results.
 
-**ITS Engineer** ([@itsengineer](https://github.com/itsengineer))  
-Organization: [Open-Source-WSA](https://github.com/Open-Source-WSA)
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md) and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+2. Pick an [open issue](https://github.com/Open-Source-WSA/Open-WSA-Next/issues) or open one with the bug report or feature request template.
+3. Build with [docs/BUILDING.md](docs/BUILDING.md), keep `Release|x64` warning-free, and describe how you tested on live Open WSA Next.
+4. Open a pull request using the repository template.
 
-## License and disclaimer
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-OpenWsa Next is an independent open-source project and is **not affiliated with, endorsed by, or sponsored by Microsoft Corporation, Google LLC, or Intel Corporation**. Windows, Android, Google Play, Linux, Intel, Magisk, and other marks belong to their respective owners.
+## Security
 
-Original source code in this repository is licensed under the **Apache License 2.0** (see [LICENSE](LICENSE) and [NOTICE](NOTICE)). Third-party components — including the Linux 6.6 LTS kernel (GPL-2.0-only), Magisk (GPL-3.0-only, in Magisk release bundles), and optional proprietary binaries in release archives — remain governed by their own licenses. See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+**Found a security issue?** Report it privately through [GitHub Security Advisories](https://github.com/Open-Source-WSA/Open-WSA-Next/security/advisories/new). Never open a public issue for a vulnerability. The full policy — signing certificate, verification commands, network isolation defaults, scope, and disclosure expectations — is in [SECURITY.md](SECURITY.md).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## License
+
+Original source code, scripts, and documentation in this repository are licensed under the **Apache License 2.0** — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+Third-party components keep their own licenses. The Linux 6.6 LTS kernel is **GPL-2.0-only**; Magisk v31.1 (Magisk and Boot-Tools bundles only) is **GPL-3.0-only**; AOSP, gfxstream, and Vulkan-Loader are Apache-2.0; ANGLE is BSD-3-Clause; Windows App SDK / WinUI 3 is MIT. Optional proprietary binaries in some release archives (Minimal GMS / Google Play, Intel Houdini) remain the property of their respective owners and are **not** in this Git repository. Read [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for the complete breakdown.
+
+Open WSA Next is an independent open-source project and is **not affiliated with, endorsed by, or sponsored by Microsoft Corporation, Google LLC, or Intel Corporation**. Windows, Android, Google Play, Linux, Intel, Magisk, and other marks belong to their respective owners.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Contact
+
+**Maintainer:** ITS Engineer ([@itsengineer](https://github.com/itsengineer))  
+**Organization:** [Open-Source-WSA](https://github.com/Open-Source-WSA)  
+**Repository:** [github.com/Open-Source-WSA/Open-WSA-Next](https://github.com/Open-Source-WSA/Open-WSA-Next)  
+**Issues and feature requests:** [GitHub Issues](https://github.com/Open-Source-WSA/Open-WSA-Next/issues)  
+**Security reports:** [GitHub Security Advisories](https://github.com/Open-Source-WSA/Open-WSA-Next/security/advisories/new) (private)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Acknowledgments
+
+- **Best-README-Template** by [othneildrew](https://github.com/othneildrew/Best-README-Template) (Unlicense) — the section architecture this README is built on.
+- **OpenWsa** — the original project this repository builds upon; required attribution is preserved in [NOTICE](NOTICE).
+- **The open-source components** that make the guest possible: AOSP, the Linux kernel community, gfxstream, ANGLE, Vulkan-Loader, the Windows App SDK, Magisk, and the many libraries listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+- **Every contributor and tester** who reports a GPU, a Windows build, or a bug — hardware reports are how compatibility improves.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<div align="center">
+
+**[Back to top](#readme-top)** · [Documentation hub](docs/README.md) · [Start here](docs/START_HERE.md) · [Report a bug](https://github.com/Open-Source-WSA/Open-WSA-Next/issues) · [Docs site](https://open-source-wsa.github.io/Open-WSA-Next/)
+
+<sub>Open WSA Next v2.3.0 baseline · Android 15 QPR2 (API 35) · Linux 6.6 LTS · Apache-2.0 · Maintained by ITS Engineer</sub>
+
+</div>
