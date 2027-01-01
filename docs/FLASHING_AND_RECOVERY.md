@@ -6,9 +6,7 @@
   <img src="assets/logo-animated.svg" width="120" height="120" alt="Animated Open WSA Next logo" />
 </p>
 
-<img src="assets/recovery-flow.svg" alt="Flashing flow: choose a package, verify SHA-256, snapshot rollback, prepare images, write partitions, reboot and verify, with an automatic rollback loop" width="100%" />
-
-*The full flashing path, including the rollback loop. Prefer the details? Keep reading.*
+*The full flashing path, including the rollback loop, is drawn in Markdown: see the [add-on install flow](#install-recovery-add-ons) and the [rollback state diagram](#rollback-and-restore) below.*
 
 > [!WARNING]
 > **Flashing changes the Android system on your PC.** Read this guide fully before your first flash, keep a copy of the `Boot-Tools` package handy, and never interrupt the VM while partitions are being written.
@@ -309,6 +307,8 @@ flowchart TD
     J -->|Will not boot| K["Recovery → Rollback last update"]
 ```
 
+*Text alternative: boot into Recovery - unlocking the bootloader first if needed - select the add-on archive, let the flasher verify the manifest and SHA-256 of the listed files, snapshot the affected partitions to `rollback/latest`, write only the add-on's partitions, and reboot. If the system will not boot, choose Rollback last update.*
+
 ---
 
 ## Flash individual partitions
@@ -405,6 +405,8 @@ stateDiagram-v2
     Aborted --> [*]
     Ready --> [*]
 ```
+
+*Text alternative: a selected package moves from verifying to aborted on a hash or size mismatch, with nothing written; a verified package is snapshotted to `rollback/latest`, written, and rebooted. A completed boot ends ready. A boot failure returns to Recovery, where Rollback last update restores the snapshot or Restore stock boot.vhdx replaces the boot image, and the system boots again.*
 
 ---
 

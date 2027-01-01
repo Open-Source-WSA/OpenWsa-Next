@@ -15,7 +15,7 @@ This page is the copy-paste component library for those pages. Each component co
 | [Code block languages](#code-block-languages) | The fence tags this repository uses and what they render |
 | [Hero header](#1-hero-header) | Centered logo, title, tagline, badges, and language switcher |
 | [Badge row](#2-badge-row) | Static and linked shields.io badges plus an HTML fallback |
-| [Animated SVG banner](#3-animated-svg-banner) | Embedding `logo-animated.svg` and the other diagram SVGs |
+| [Animated SVG brand mark and hero banner](#3-animated-svg-brand-mark-and-hero-banner) | Embedding `logo-animated.svg`, the brand parts, and the hero parts |
 | [Callout cards](#4-callout-cards) | GitHub alert syntax and pure-HTML callout tables |
 | [Feature card grid](#5-feature-card-grid) | Multi-column feature cards built from HTML tables |
 | [Comparison table](#6-comparison-table) | Markdown comparison tables with alignment and `<br>` |
@@ -262,28 +262,28 @@ If you need the badges in a centered, explicitly sized row, write them as HTML. 
 
 ---
 
-## 3. Animated SVG banner
+## 3. Animated SVG brand mark and hero banner
 
-**What it is:** an animated, self-contained SVG embedded with `<img>`. Open WSA Next ships [`logo-animated.svg`](assets/logo-animated.svg) and a family of animated diagrams under `docs/assets/`. **When to use it:** as the hero mark, the README banner, or a visual walkthrough at the top of a guide.
+**What it is:** an animated, self-contained SVG embedded with `<img>`. Open WSA Next ships [`logo-animated.svg`](assets/logo-animated.svg), the static brand parts under [`brand/`](assets/brand/logo-mark.svg), the four separate hero parts under [`hero/`](assets/hero/hero-backdrop.svg), and the composed [`docs-hero.svg`](assets/docs-hero.svg). SVG files are reserved for the brand mark and product illustration; architecture and flow diagrams are Markdown-native Mermaid blocks (see [section 13](#13-mermaid-diagrams)). **When to use it:** as the hero mark, the README banner, or a visual overview at the top of a product page.
 
 ### Live example
 
 <p align="center">
-  <a href="assets/logo-animated.svg"><img src="assets/logo-animated.svg" width="132" height="132" alt="Animated Open WSA Next logo: three glossy panels, two antennae, and a floating cluster of app icons" /></a>
+  <a href="assets/logo-animated.svg"><img src="assets/logo-animated.svg" width="132" height="132" alt="Animated Open WSA Next logo: three rounded panels with a smiling face, two antennae, and six app tiles that turn into Windows window cards" /></a>
 </p>
 
 ### HTML source
 
 ```html
 <p align="center">
-  <a href="assets/logo-animated.svg"><img src="assets/logo-animated.svg" width="132" height="132" alt="Animated Open WSA Next logo: three glossy panels, two antennae, and a floating cluster of app icons" /></a>
+  <a href="assets/logo-animated.svg"><img src="assets/logo-animated.svg" width="132" height="132" alt="Animated Open WSA Next logo: three rounded panels with a smiling face, two antennae, and six app tiles that turn into Windows window cards" /></a>
 </p>
 ```
 
-A full-width diagram uses the same idea with `width="100%"`:
+A full-width banner uses the same idea with `width="100%"`:
 
 ```html
-<img src="assets/architecture.svg" alt="Open WSA Next architecture: host binaries, the VM boundary, and the Android 15 guest" width="100%" />
+<img src="assets/docs-hero.svg" alt="Open WSA Next hero banner: Android apps in native Windows windows" width="100%" />
 ```
 
 ### CSS source (optional — for your own renderer)
@@ -319,7 +319,7 @@ A full-width diagram uses the same idea with `width="100%"`:
 | `<img>` with a relative `.svg` source, `width`, `height`, `alt`; the SVG's own `<style>` and SMIL/CSS animations play because the SVG is loaded as an image | `<object>`, `<embed>`, `<iframe>`, and inline `<svg>…</svg>` animations that depend on page CSS — GitHub sanitizes or isolates them. Inline `<svg>` is partially supported but its `<style>` blocks are removed, so animated diagrams must be **external `.svg` files referenced with `<img>`** |
 
 > [!IMPORTANT]
-> All Open WSA Next diagrams are designed with their **own dark canvas**, so they stay readable on GitHub's light theme as well as its dark theme. That is why the SVG files can be shared between `README.md`, this guide, and the docs website without a light/dark pair.
+> Open WSA Next **brand and hero artwork** is designed with its **own dark canvas** (or as a complete silhouette mark), so it stays readable on GitHub's light theme as well as its dark theme. Architecture and flow diagrams are not SVG files: they are Markdown-native Mermaid blocks with text alternatives, as described in [section 13](#13-mermaid-diagrams).
 
 ---
 
@@ -1006,23 +1006,23 @@ Source:
 ### Live example
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/architecture.svg" />
-  <img src="assets/architecture.svg" alt="Open WSA Next architecture map: Windows host binaries, the Hyper-V VM boundary, and the Android 15 guest components" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/docs-hero.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/docs-hero.svg" />
+  <img src="assets/docs-hero.svg" alt="Open WSA Next hero banner: the title Open WSA Next, the tagline Android apps, native Windows windows, eight feature chips, an Android app tile, and a live Windows app window" width="100%" />
 </picture>
 
 ### HTML source
 
 ```html
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/architecture.svg" />
-  <img src="assets/architecture.svg" alt="Open WSA Next architecture map: Windows host binaries, the Hyper-V VM boundary, and the Android 15 guest components" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/docs-hero.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/docs-hero.svg" />
+  <img src="assets/docs-hero.svg" alt="Open WSA Next hero banner: the title Open WSA Next, the tagline Android apps, native Windows windows, eight feature chips, an Android app tile, and a live Windows app window" width="100%" />
 </picture>
 ```
 
 > [!NOTE]
-> The diagrams shipped in this repository have their **own dark canvas**, so the example above points both sources at the same SVG on purpose — it renders correctly on GitHub's light and dark themes. When you add a light-only variant of a new diagram, give it a `-light.svg` suffix and point the `light` source at it. The fallback `<img>` is mandatory: it is what GitHub and screen readers use when `<source>` is ignored.
+> The hero banner and brand cards shipped in this repository have their **own dark canvas**, so the example above points both sources at the same SVG on purpose - it renders correctly on GitHub's light and dark themes. When you add a light-only variant of a new illustration, give it a `-light.svg` suffix and point the `light` source at it. The fallback `<img>` is mandatory: it is what GitHub and screen readers use when `<source>` is ignored.
 
 ### CSS source — theme-aware borders for images
 
@@ -1058,7 +1058,7 @@ Source:
 
 | Renders on GitHub | Stripped or ignored on GitHub |
 | :--- | :--- |
-| `<picture>` with `<source media>` and the fallback `<img>`; GitHub's own theme (`prefers-color-scheme`) drives which source is chosen | `style` attributes, custom `figcaption` styling, and CSS filters; keep the diagram readable in both schemes by baking the background into the SVG |
+| `<picture>` with `<source media>` and the fallback `<img>`; GitHub's own theme (`prefers-color-scheme`) drives which source is chosen | `style` attributes, custom `figcaption` styling, and CSS filters; keep the illustration readable in both schemes by baking the background into the SVG |
 
 ---
 
@@ -1187,7 +1187,7 @@ kbd {
 
 ## 13. Mermaid diagrams
 
-**What it is:** a text-defined diagram rendered natively by GitHub when the fence language is `mermaid`. **When to use it:** flows, state machines, and sequence diagrams that would be expensive to draw by hand. Use an animated SVG when you want a polished illustration; use Mermaid when the diagram should evolve with the code.
+**What it is:** a text-defined diagram rendered natively by GitHub when the fence language is `mermaid`. **When to use it:** every architecture diagram, flowchart, sequence diagram, and state diagram in the documentation. Mermaid keeps the diagram in the `.md` file, searchable and diffable; SVG files are reserved for the brand mark and product illustration parts. Always pair a Mermaid block with a text alternative.
 
 ### Live example
 
@@ -1216,7 +1216,7 @@ flowchart LR
 ````
 
 > [!IMPORTANT]
-> **Always add a text alternative next to a Mermaid diagram.** Screen readers and some Markdown viewers do not render Mermaid. A one-sentence summary plus a link to the matching SVG diagram (for example `assets/architecture.svg`) makes the content available to everyone. The GitHub Pages docs site does not run a Mermaid script - link to the SVG or the GitHub-rendered Markdown page instead.
+> **Always add a text alternative next to a Mermaid diagram.** Screen readers, plain-text viewers, and the GitHub Pages docs site do not render Mermaid - the Pages site shows the fenced source. Put a one-sentence summary (and a compact table or ordered list where the diagram carries facts) directly below every Mermaid block. Never replace an architecture or flow diagram with an SVG copy; the diagram stays in Markdown.
 
 ### CSS source — Mermaid container in a renderer that does load Mermaid
 
@@ -1428,7 +1428,7 @@ These classes are defined by the optional CSS snippets on this page. They have n
 | :--- | :--- | :--- |
 | `.ow-hero` | Centered hero header | §1 |
 | `.ow-badges`, `.ow-badge`, `.ow-badge--green/cyan/violet` | Badge row and pills | §2 |
-| `.ow-banner` | Animated SVG banner layout | §3 |
+| `.ow-banner` | Brand mark and hero banner layout | §3 |
 | `.ow-callout`, `.ow-callout__icon`, `.ow-callout__title`, `.ow-callout--good`, `.ow-callout--warn` | Callout cards | §4 |
 | `.ow-grid`, `.ow-card` | Feature card grid | §5 |
 | `.ow-table-wrap`, `.ow-table` | Scrollable comparison tables | §6 |
@@ -1528,7 +1528,7 @@ GitHub's own renderer gives you a head start — semantic headings, table markup
 - **Do not encode meaning in color or emoji alone.** "✅ Available" is fine because the word carries the meaning; a bare green dot is not.
 - **Respect reduced motion.** Animated SVGs and CSS transitions should be decorative. In any optional CSS you ship, include a `prefers-reduced-motion: reduce` block (see the example above) and never rely on animation to convey state.
 - **Keep contrast high.** The example tokens in this guide pair `--text-strong` and `--muted` with dark navy backgrounds for at least 4.5:1 contrast on body text. Do not put `--faint` on large blocks of body copy.
-- **Give Mermaid diagrams a text alternative.** A short paragraph or the equivalent SVG with alt text, as described in [Mermaid diagrams](#13-mermaid-diagrams).
+- **Give Mermaid diagrams a text alternative.** A short paragraph, table, or ordered list directly below the diagram, as described in [Mermaid diagrams](#13-mermaid-diagrams).
 - **Label `<kbd>` sequences in words once.** "Press <kbd>Ctrl</kbd>+<kbd>F</kbd> to search" reads correctly; a bare row of keycaps does not.
 - **Do not use `<br>` to create paragraphs.** Screen readers may skip the break; use separate `<p>` elements or blank lines in Markdown.
 

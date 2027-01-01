@@ -8,7 +8,7 @@ This guide covers what you can flash, the manifest format, the packaging tools, 
   <img src="assets/logo-animated.svg" width="120" height="120" alt="Animated Open WSA Next logo" />
 </p>
 
-<img src="assets/recovery-flow.svg" alt="Flashing flow: choose a package, verify SHA-256, snapshot rollback, prepare images, write partitions, reboot and verify, with an automatic rollback loop" width="100%" />
+Prefer a diagram? The package-validation flowchart is in [Package manifest](#package-manifest-openwsa-rom-v1), and the end-to-end flashing and rollback flow is drawn in Markdown in [Flashing and recovery](FLASHING_AND_RECOVERY.md).
 
 > [!TIP]
 > **First time flashing?** Read [Flashing and recovery](FLASHING_AND_RECOVERY.md) for the boot menu, lock state, and safety checklist. This page focuses on building and packaging the custom system itself.

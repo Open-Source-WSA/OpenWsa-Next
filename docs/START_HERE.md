@@ -424,15 +424,32 @@ What happened, and what did you expect?
 
 ## One picture of the whole system
 
-<img src="assets/architecture.svg" alt="Open WSA Next system architecture: Windows host components talking to the Android 15 guest across the Hyper-V VM boundary" width="100%" />
+```mermaid
+flowchart LR
+    subgraph HOST["Windows 11 x64 host"]
+        SET["OpenWsaSettings.exe<br/>settings · widget · installer"]
+        CLIENT["WsaClient.exe<br/>windows · input · audio"]
+        DEVICE["OpenWsaDeviceHost.exe<br/>virtual displays · gfxstream"]
+        SERVICE["OpenWsaService.exe<br/>HCS VM · VHDX · WFP/HCN"]
+        RECOVERY["OpenWsaRecovery.exe<br/>bootloader · recovery · fastbootd"]
+    end
+    subgraph GUEST["Hyper-V VM · Android 15 QPR2 (API 35)"]
+        APPS["Android apps<br/>Freeform windows"]
+        FW["system_server · OpenWsaSystemUI"]
+        GFX["SurfaceFlinger · hwcomposer.windows.so"]
+    end
+    SET -->|"named pipe"| DEVICE
+    CLIENT -->|"named pipe"| DEVICE
+    CLIENT -->|"HvSocket proxy · ADB 58526"| SERVICE
+    SERVICE -->|"boots and stops"| GUEST
+    DEVICE -->|"virtio-gpu + gfxstream"| GFX
+    CLIENT -->|"TCP 58532 · vsock 22510 / 22511"| FW
+    GFX --> APPS
+```
 
-*How the Windows host stack and the Android guest fit together. Prefer a guided explanation? Read [Architecture](ARCHITECTURE.md) or watch the [boot sequence](assets/boot-flow.svg).*
+*Text alternative: five Windows processes run the show - `OpenWsaSettings.exe` (settings, widget, installer), `WsaClient.exe` (desktop windows and bridges), `OpenWsaDeviceHost.exe` (virtual displays and gfxstream), `OpenWsaService.exe` (the Hyper-V VM, disks, and firewall), and `OpenWsaRecovery.exe` (boot menu, recovery, fastbootd). Inside the VM, Android 15 runs your apps in Freeform windows and sends frames back through `virtio-gpu`.*
 
-**The host processes you will hear about:**
-
-<img src="assets/doc-host-processes.svg" alt="The Open WSA Next host processes — OpenWsaSettings, WsaClient, OpenWsaDeviceHost, OpenWsaRecovery — and the OpenWsaService, with their channels to the Android guest" width="100%" />
-
-*Every arrow is a documented channel with a fixed port or virtual socket. [Architecture § Processes, folders, and roles](ARCHITECTURE.md#processes-folders-and-roles) lists them all.*
+*Every arrow is a documented channel with a fixed port or virtual socket. [Architecture § Processes, folders, and roles](ARCHITECTURE.md#processes-folders-and-roles) lists them all; for the guided version read [Architecture](ARCHITECTURE.md) or the [boot sequence](ARCHITECTURE.md#boot-sequence).*
 
 ---
 

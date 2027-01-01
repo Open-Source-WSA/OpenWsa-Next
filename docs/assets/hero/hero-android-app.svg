@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-labelledby="ow-title ow-desc">
+  <title id="ow-title">Open WSA Next hero: Android app tile and flow beam</title>
+  <desc id="ow-desc">An emerald Android app tile with a white four-square glyph, a dashed cyan flow beam and arrow pointing right, and the label ANDROID APP.</desc>
+  <defs>
+    <linearGradient id="app-tile" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#3DDC84"/>
+      <stop offset="1" stop-color="#0E9F6E"/>
+    </linearGradient>
+    <linearGradient id="app-tile-hl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="app-beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#22D3EE" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <style>
+.app-label { font-family: 'Cascadia Code', 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 600; letter-spacing: 1.8px; fill: #6EE7D3; }
+    .trace { fill: none; stroke: #22D3EE; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 7 9; animation: app-march 1.4s linear infinite; }
+    @keyframes app-march { to { stroke-dashoffset: -32; } }
+    @media (prefers-reduced-motion: reduce) { .trace { animation: none; } }
+  </style>
+<g transform="translate(-750,-244)">
+    <g id="app-art">
+      <rect x="768" y="266" width="68" height="68" rx="19" fill="url(#app-tile)"/>
+      <rect x="768.75" y="266.75" width="66.5" height="66.5" rx="18.25" fill="none" stroke="#A7F3D0" stroke-opacity="0.45" stroke-width="1.5"/>
+      <rect x="771" y="269" width="62" height="30" rx="15" fill="url(#app-tile-hl)"/>
+      <g fill="#FFFFFF">
+        <rect x="781" y="279" width="16" height="16" rx="5"/>
+        <rect x="805" y="279" width="16" height="16" rx="5"/>
+        <rect x="781" y="303" width="16" height="16" rx="5"/>
+        <rect x="805" y="303" width="16" height="16" rx="5"/>
+      </g>
+      <path d="M842 300 H890" class="trace"/>
+      <path d="M888 293.5 L896 300 L888 306.5" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="802" y="360" class="app-label" text-anchor="middle">ANDROID APP</text>
+    </g>
+    </g>
+</svg>

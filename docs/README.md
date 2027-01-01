@@ -20,7 +20,7 @@ This page is the documentation home **and** the map. Pick the path that matches 
 > **Release status:** the v2.3.0 packages are described in the [v2.3.0 release notes](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/RELEASE_NOTES_v2.3.0.md) and [Changelog](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CHANGELOG.md), but the archives have not yet been uploaded to the new repository's [Releases](https://github.com/Open-Source-WSA/Open-WSA-Next/releases) page.
 
 > [!TIP]
-> **In this guide:** (1) a quick start table, (2) the feature breakdown, (3) the architecture at a glance, (4) reading paths for your role, (5) the complete index of every guide, (6) the honest status roadmap, (7) compatibility limits, (8) visual assets, (9) conventions and baseline, and (10) how the Markdown-only website is built.
+> **In this guide:** (1) a quick start table, (2) the feature breakdown, (3) the architecture at a glance, (4) reading paths for your role, (5) the complete index of every guide, (6) the honest status roadmap, (7) compatibility limits, (8) visual guides and brand assets, (9) conventions and baseline, and (10) how the Markdown-only website is built.
 
 ---
 
@@ -84,17 +84,41 @@ This page is the documentation home **and** the map. Pick the path that matches 
 
 ## Architecture at a glance
 
-<img src="assets/architecture.svg" alt="Open WSA Next architecture: host binaries, the Windows VM boundary, live channels, and the Android 15 guest" width="100%" />
+```mermaid
+flowchart LR
+    subgraph HOST["Windows 11 x64 host"]
+        SET["OpenWsaSettings.exe<br/>settings · widget · installer"]
+        CLIENT["WsaClient.exe<br/>windows · input · audio"]
+        DEVICE["OpenWsaDeviceHost.exe<br/>virtual displays · gfxstream"]
+        SERVICE["OpenWsaService.exe<br/>HCS VM · VHDX · WFP/HCN"]
+        RECOVERY["OpenWsaRecovery.exe<br/>bootloader · recovery · fastbootd"]
+    end
+    subgraph GUEST["Hyper-V VM · Android 15 QPR2 (API 35) · Linux 6.6 LTS"]
+        FRAMEWORK["system_server · Zygote · OpenWsaSystemUI"]
+        DISPLAY["SurfaceFlinger · hwcomposer.windows.so"]
+        SHARED["VirtioFS · vsock · 9p"]
+    end
+    SET -->|"named pipe"| DEVICE
+    CLIENT -->|"named pipe"| DEVICE
+    CLIENT -->|"HvSocket proxy"| SERVICE
+    SERVICE -->|"boots and stops"| GUEST
+    DEVICE -->|"virtio-gpu + gfxstream"| DISPLAY
+    CLIENT -->|"TCP 58532 · vsock 22510 / 22511"| FRAMEWORK
+    SERVICE -->|"VirtioFS · HvSocket"| SHARED
+```
+
+*Text alternative: the five Windows host processes drive a Hyper-V VM - `OpenWsaService.exe` boots and isolates the Android 15 guest, `OpenWsaDeviceHost.exe` streams frames through `virtio-gpu` and gfxstream, `WsaClient.exe` owns the desktop windows and the SystemUI, Bluetooth, and Wi-Fi bridges, `OpenWsaSettings.exe` configures and installs, and `OpenWsaRecovery.exe` handles the boot menu, flashing, and rollback.*
 
 The host side has five cooperating processes: `OpenWsaSettings.exe` and the desktop widget, `WsaClient.exe`, `OpenWsaDeviceHost.exe`, `OpenWsaService.exe`, and `OpenWsaRecovery.exe`. They talk to the Android guest over HCS sockets, shared memory, vsock, and loopback ports. Read the full contract, boot sequence, storage layout, and security model in [Architecture](ARCHITECTURE.md).
 
-| Diagram | What it explains |
-| :--- | :--- |
-| [Host processes and channels](assets/doc-host-processes.svg) | Every host binary, the ports it owns, and the guest endpoints it reaches |
-| [Boot sequence](assets/boot-flow.svg) | The eight stages from launching the app to the first Android window |
-| [Display pipeline](assets/display-pipeline.svg) | How a frame travels from an Android app to a Windows window |
-| [Recovery and rollback](assets/recovery-flow.svg) | Verification, image preparation, partition writes, and rollback |
-| [Repository map](assets/doc-repo-map.svg) | Where each source, build, release, and documentation folder lives |
+| Topic | What the Markdown diagram explains | Read it in |
+| :--- | :--- | :--- |
+| Host processes and channels | Every host binary, the ports it owns, and the guest endpoints it reaches | [Architecture: processes, folders, and roles](ARCHITECTURE.md#processes-folders-and-roles) |
+| Boot sequence | The eight stages from launching the app to the first Android window | [Architecture: boot sequence](ARCHITECTURE.md#boot-sequence) |
+| Display pipeline | How a frame travels from an Android app to a Windows window | [GPU and display](GPU_AND_DISPLAY.md) |
+| Recovery and rollback | Verification, image preparation, partition writes, and rollback | [Flashing and recovery](FLASHING_AND_RECOVERY.md) |
+| Repository map | Where each source, build, release, and documentation folder lives | [Architecture: repository map](ARCHITECTURE.md#repository-map) |
+| ROM packages | Manifest validation, packaging, flashing, and rollback for `openwsa-rom-v1` | [Custom ROM guide](CUSTOM_ROM_GUIDE.md) |
 
 **How the guides fit together:**
 
@@ -198,8 +222,9 @@ Every Markdown guide in the repository, in one table. The **Language** column te
 | [docs/BLUETOOTH_AND_WIFI_BRIDGE_PLAN.md](BLUETOOTH_AND_WIFI_BRIDGE_PLAN.md) | Developers | EN | Host bridge design, Bluetooth modes, Wi-Fi mirroring, staged guest-side plan. |
 | [docs/ARCHITECTURE.md](ARCHITECTURE.md) | Developers | EN | Processes, source folders, channels, ports, boot sequence, storage, security, a ten-minute code tour. |
 | [docs/BUILDING.md](BUILDING.md) | Developers, contributors | EN | Host build, guest build, kernel, localization self-test, signing, release verification. |
-| [docs/PTPDA.md](PTPDA.md) | Writers, contributors | EN | Premium Technical Product Documentation Architecture: layers, document-family templates, diagrams, feature status language, developer contract, review checklist. |
+| [docs/PTPDA.md](PTPDA.md) | Writers, contributors | EN | Premium Technical Product Documentation Architecture: layers, document-family templates, Markdown diagram rules, feature status language, developer contract, review checklist. |
 | [docs/DOCS_COMPONENTS.md](DOCS_COMPONENTS.md) | Writers, contributors | EN | HTML and CSS inside Markdown: live examples, source, optional CSS tokens, accessibility, checklist. |
+| [DESIGN.md](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/DESIGN.md) | Designers, writers, coding agents | EN | Design system: color and type tokens, Markdown diagram rules, SVG illustration parts, asset inventory. |
 | [docs/i18n/README.md](i18n/README.md) | Translators | EN | Translation policy, README language status, how to add or refresh a translation. |
 | [README.md](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/README.md) | Everyone | EN · HI · ZH-CN · ES | Product overview, package chooser, quick start, code showcase, roadmap. |
 | [CONTRIBUTING.md](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CONTRIBUTING.md) | Contributors | EN | Ways to help, repository layout, build commands, coding conventions, PR workflow. |
@@ -243,31 +268,36 @@ The full roadmap, package table, and compatibility notes are in the [project REA
 
 ---
 
-## Visual guides
+## Visual guides and brand assets
 
-The repository ships deliberately small, self-contained SVG diagrams. They carry their own dark canvas, so they stay readable on GitHub in both light and dark themes and need no external files.
+Architecture and flow diagrams on this site are **Markdown-native**: fenced Mermaid blocks written directly in each guide, paired with a text alternative or table. The SVG files in the repository are reserved for the brand mark and the product hero. They are split into reusable parts so every page can share the same artwork without redrawing it, and all of them follow the [design system](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/DESIGN.md).
+
+**Brand mark and typography**
 
 | Asset | What it shows | Best for |
 | :--- | :--- | :--- |
-| [logo-animated.svg](assets/logo-animated.svg) | **The current animated Open WSA Next logo**: three glossy Android-style panels, two antennae, and seven floating app icons. In a 12-second loop the cyan face opens its mouth and eats the icons one by one, closes its eyes and sleeps briefly, then wakes and releases the icons from its open mouth like bubbles back to their places. It is the primary brand mark used in every README hero and at the top of this page. | README hero, docs headers, presentations, release announcements |
-| [openwsa-logo.png](assets/openwsa-logo.png) | The **static raster fallback** (1024×1024, transparent) in the same three-panel style — use it where an animated SVG cannot be displayed. | App icon, social preview, slides, static fallbacks |
-| [docs-hero.svg](assets/docs-hero.svg) | The product banner: an Android app in a resizable Windows desktop window, with the Android 15 QPR2, Linux 6.6 LTS, and C++20 / WinUI 3 stack line. | Landing pages and README headers |
-| [architecture.svg](assets/architecture.svg) | Every host binary, the Android guest components, the VM boundary, and the live channel for each flow: display, input, audio, shared folder, networking, ADB, fastbootd, SystemUI bridge, Bluetooth, Wi-Fi, and boot. | Everyone; essential for developers |
-| [boot-flow.svg](assets/boot-flow.svg) | The eight stages from launching Open WSA Next to the first app window, with the files involved at each stage. | Developers, tinkerers, support |
-| [display-pipeline.svg](assets/display-pipeline.svg) | How a frame travels from an Android app to a Windows window, why resizing never restarts the app, and the ANGLE and multi-GPU fallbacks. | Anyone troubleshooting graphics |
-| [recovery-flow.svg](assets/recovery-flow.svg) | Package choice, SHA-256 verification, the rollback snapshot, image preparation, partition writes, boot verification, and the rollback loop. | ROM builders, power users |
-| [doc-host-processes.svg](assets/doc-host-processes.svg) | The five Windows host processes, the ports and channels they own, and the guest parts they talk to. | Developers, support, porting |
-| [doc-repo-map.svg](assets/doc-repo-map.svg) | Where each source, build, release, and documentation folder goes. | New contributors |
+| [logo-animated.svg](assets/logo-animated.svg) | **The primary animated Open WSA Next logo**: three rounded panels (emerald, cyan with a blinking smiling face, violet with a chevron), two antennae, and six app tiles. In a 10-second loop the tiles stream into the cyan panel, the face smiles, and six native Windows window cards pop out in the tiles' place before folding back into tiles. Reduced motion shows the static mark. | README hero, docs headers, organization profile, presentations |
+| [brand/logo-mark.svg](assets/brand/logo-mark.svg) | The static logo mark with the six app tiles - no motion. | Icons, slides, static embeds |
+| [brand/logo-wordmark.svg](assets/brand/logo-wordmark.svg) | The wordmark card: eyebrow, white-to-cyan title, tagline, baseline line. | Listings, slides, release banners |
+| [brand/logo-lockup.svg](assets/brand/logo-lockup.svg) | The horizontal lockup: logo mark and wordmark on one dark card. | Organization profile, social previews |
+| [openwsa-logo.png](assets/openwsa-logo.png) | The **static raster fallback** (1024 x 1024) - use it where an SVG cannot be displayed. | App icon, favicon, social preview |
 
-**At a glance — the host side of the architecture:**
+**Hero banner and its parts**
 
-<img src="assets/doc-host-processes.svg" alt="Open WSA Next host processes, ports, and channels: OpenWsaSettings, WsaClient, OpenWsaDeviceHost, WsaClient Audio/Display, OpenWsaService, OpenWsaRecovery, and the guest endpoints they talk to" width="100%" />
+The composed hero is a 1600 x 560 banner assembled from four standalone parts:
 
-**At a glance — the repository map:**
+| Part | Size | What it contributes |
+| :--- | :---: | :--- |
+| [hero/hero-backdrop.svg](assets/hero/hero-backdrop.svg) | 1600 x 560 | Near-black canvas, faint technical grid, cyan, teal, and violet glows, hairline frame, corner brackets |
+| [hero/hero-message.svg](assets/hero/hero-message.svg) | 760 x 480 | Eyebrow, title, tagline, two-line summary, eight feature chips, footer line |
+| [hero/hero-android-app.svg](assets/hero/hero-android-app.svg) | 160 x 160 | Green Android app tile, animated cyan flow beam, `ANDROID APP` label |
+| [hero/hero-window.svg](assets/hero/hero-window.svg) | 688 x 448 | Windows app window: title bar, sidebar, hero card with play button, three cards, live-resize pill, resize grip |
 
-<img src="assets/doc-repo-map.svg" alt="Open WSA Next repository map: src, OpenWsaSystemUI, guest, android, sepolicy, kernel, tools, scripts, packaging, and docs" width="100%" />
+<img src="assets/docs-hero.svg" alt="Open WSA Next hero banner: the title Open WSA Next and the tagline Android apps, native Windows windows above eight feature chips, beside a green Android app tile sending a cyan beam into a live Windows app window" width="100%" />
 
-*Both diagrams are explained in [Architecture](ARCHITECTURE.md).*
+*The composed [docs-hero.svg](assets/docs-hero.svg), used in the READMEs and at the top of this page - four parts, one banner.*
+
+*Every other diagram in the documentation is Markdown: see the Mermaid blocks in [Architecture](ARCHITECTURE.md), [GPU and display](GPU_AND_DISPLAY.md), [Flashing and recovery](FLASHING_AND_RECOVERY.md), and the [Custom ROM guide](CUSTOM_ROM_GUIDE.md).*
 
 ---
 
@@ -290,6 +320,7 @@ Every guide follows the same conventions so that a page you learn to read once i
   | `> [!WARNING]` | Something that can lose data or break an installation. |
 
 - **Three visual states** are used consistently for features: **Available in v2.3.0**, **Planned / research**, and **Not supported**. Anything not marked as available is not shipped.
+- **Visuals** follow the [design system](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/DESIGN.md): architecture and flow diagrams are Markdown-native Mermaid blocks with text alternatives, and SVG files are brand and hero parts only.
 
 ---
 

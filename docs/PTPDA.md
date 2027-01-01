@@ -6,7 +6,7 @@
 
 **PTPDA** is the documentation architecture used by every Open WSA Next Markdown file. It keeps product pages, engineering guides, runbooks, release notes, policy documents, and contribution templates consistent: each file opens with orientation, explains the system before the details, shows the architecture, breaks features down by status, and gives developers exact code and file references.
 
-This page is both the standard and a working example of the standard. It is the reference for authors, reviewers, and translators. Pair it with [Documentation components](DOCS_COMPONENTS.md), which defines the GitHub-safe HTML, fenced CSS, and fenced code patterns used to implement each PTPDA layer.
+This page is both the standard and a working example of the standard. It is the reference for authors, reviewers, and translators. Pair it with [Documentation components](DOCS_COMPONENTS.md), which defines the GitHub-safe HTML, fenced CSS, and fenced code patterns used to implement each PTPDA layer, and [Design system](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/DESIGN.md), which defines the tokens, typography, and illustration rules those pages share.
 
 > [!TIP]
 > **In this guide:** (1) the six PTPDA layers, (2) which sections each document family needs, (3) the diagram and status rules, (4) the developer-documentation contract, and (5) the review checklist every Markdown change must pass.
@@ -20,7 +20,7 @@ The documentation system has three inputs and two outputs: `.md` files under `do
 ```mermaid
 flowchart TD
     SRC["Markdown sources<br/>docs/*.md · root *.md · .github templates"]
-    ASSETS["Static assets<br/>docs/assets/*.svg · PNG logo"]
+    ASSETS["Brand and hero SVGs<br/>logo-animated.svg · brand/ · hero/ · PNG logo"]
     GH["GitHub repository view<br/>GitHub-flavored Markdown + safe HTML"]
     PAGES["GitHub Pages website<br/>Jekyll + standard theme · docs/ only"]
     READER["Reader<br/>user · power user · developer · contributor"]
@@ -37,7 +37,7 @@ flowchart TD
 | :--- | :--- | :--- | :--- |
 | **L0 — Hero and orientation** | What is this page, who is it for, and where do I start? | Animated logo, H1, one-sentence pitch, status line, "In this guide" | Every product, guide, policy, and release document |
 | **L1 — Product context** | What is Open WSA Next, what baseline is documented, and what is out of scope? | Product overview, current baseline table, audience paths | [README](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/README.md), [docs home](README.md), [START_HERE](START_HERE.md), [Documentation hub](README.md) |
-| **L2 — Architecture and systems** | How do the host, the VM, and the Android guest fit together? | SVG diagrams, Mermaid flowcharts with text alternatives, component and channel tables | [ARCHITECTURE](ARCHITECTURE.md), [GPU_AND_DISPLAY](GPU_AND_DISPLAY.md), [NETWORKING_AND_BRIDGES](NETWORKING_AND_BRIDGES.md) |
+| **L2 — Architecture and systems** | How do the host, the VM, and the Android guest fit together? | Markdown-native Mermaid diagrams with text alternatives, ASCII maps, component and channel tables | [ARCHITECTURE](ARCHITECTURE.md), [GPU_AND_DISPLAY](GPU_AND_DISPLAY.md), [NETWORKING_AND_BRIDGES](NETWORKING_AND_BRIDGES.md) |
 | **L3 — Feature breakdown** | What is actually shipped, what is planned or research, and what are the limits? | Status tables using the four canonical labels, capability comparisons | Root READMEs, [docs home](README.md), [GPU_COMPATIBILITY_PLAN](GPU_COMPATIBILITY_PLAN.md), [BLUETOOTH_AND_WIFI_BRIDGE_PLAN](BLUETOOTH_AND_WIFI_BRIDGE_PLAN.md), [RELEASE_NOTES_v2.3.0](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/RELEASE_NOTES_v2.3.0.md) |
 | **L4 — Developer documentation** | Where is the contract in source, how do I build it, and how do I extend it? | Source path references, real code excerpts, ports, schemas, build and test commands | [ARCHITECTURE](ARCHITECTURE.md), [BUILDING](BUILDING.md), [CUSTOM_ROM_GUIDE](CUSTOM_ROM_GUIDE.md), [CONTRIBUTING](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CONTRIBUTING.md) |
 | **L5 — Operations and trust** | How do I install, verify, recover, troubleshoot, and report securely? | Step-by-step procedures, verification commands, rollback, diagnostics, security model | [INSTALLATION](INSTALLATION.md), [FLASHING_AND_RECOVERY](FLASHING_AND_RECOVERY.md), [FAQ](FAQ.md), [SECURITY](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/SECURITY.md) |
@@ -111,9 +111,9 @@ Template files keep their short form structure and required fields; they inherit
 
 ### 5. Component-library and standards documents
 
-Examples: [DOCS_COMPONENTS](DOCS_COMPONENTS.md), this page.
+Examples: [DOCS_COMPONENTS](DOCS_COMPONENTS.md), [Design system](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/DESIGN.md), this page.
 
-Each component or rule is documented in four parts: what it is and when to use it, a live GitHub-safe example, the source in a fenced code block, and a table of what GitHub renders versus strips. CSS-only examples stay in fenced `css` blocks and never claim to be loaded by the website.
+Each component or rule is documented in four parts: what it is and when to use it, a live GitHub-safe example, the source in a fenced code block, and a table of what GitHub renders versus strips. CSS-only examples stay in fenced `css` blocks and never claim to be loaded by the website. Design tokens and illustration parts are documented as complete tables in [Design system](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/DESIGN.md).
 
 ---
 
@@ -135,19 +135,20 @@ A feature breakdown table normally has these columns: **Status**, **Capability**
 ## Diagram and visual rules
 
 1. **The animated SVG logo is the primary brand mark.** `docs/assets/logo-animated.svg` is the hero logo in every product and policy document, the docs website home, and the organization profile. Keep `docs/assets/openwsa-logo.png` as the static fallback, favicon, and social-preview image; do not overwrite or optimize it destructively.
-2. **Architecture diagrams are self-contained SVG or Mermaid.** SVG diagrams ship in `docs/assets/`, carry their own dark canvas, include a `<title>` and `<desc>` for accessibility, and are referenced with meaningful alt text. Mermaid diagrams must have a short text alternative or a table beside them, because GitHub Pages and plain-text viewers do not execute Mermaid.
-3. **Every diagram answers one question.** The title and first paragraph immediately before or after the diagram state what it explains. Do not use decorative diagrams without a caption.
-4. **No external requests for site assets.** Fonts, CSS, JavaScript, and images used by the documentation website come from the repository or the standard GitHub Pages theme. External links are allowed; third-party badge images are limited to component examples that document badges.
-5. **Respect reduced motion.** The animated logo includes a `prefers-reduced-motion` fallback. Documented CSS examples that animate must include a reduced-motion block.
+2. **Architecture and flow diagrams are Markdown-native.** Write them as fenced `mermaid` blocks inside the `.md` file, or as an ASCII map or table when Mermaid would crowd the page. Never create or embed an SVG for an architecture, flowchart, sequence, or state diagram. GitHub renders Mermaid directly; the Pages site and plain-text viewers show the source, so every Mermaid block is followed by a one-sentence text alternative and, where useful, a compact table or numbered list of the same facts.
+3. **SVG files are brand and illustration parts only.** The animated logo, the static brand parts (`docs/assets/brand/`), the four hero parts (`docs/assets/hero/`), and the composed `docs/assets/docs-hero.svg` follow the tokens and rules in [Design system](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/DESIGN.md). Each carries `<title>` and `<desc>` and uses no scripts or external references; animated assets also ship a `prefers-reduced-motion` state.
+4. **Every diagram answers one question.** The title and the caption or first paragraph next to the diagram state what it explains. Do not use decorative diagrams or artwork without a caption.
+5. **No external requests for site assets.** Fonts, CSS, JavaScript, and images used by the documentation website come from the repository or the standard GitHub Pages theme. External links are allowed; third-party badge images are limited to README headers and component examples that document badges.
+6. **Respect reduced motion.** The animated logo includes a `prefers-reduced-motion` fallback that shows the complete static mark. Documented CSS examples that animate must include a reduced-motion block.
+7. **Follow the design system.** Colors, type, radii, and illustration rules come from [Design system](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/DESIGN.md). Add a token there before using it in an asset or page.
 
 | Asset | Role | Where used |
 | :--- | :--- | :--- |
-| [logo-animated.svg](assets/logo-animated.svg) | Animated primary logo | Every Markdown hero, docs home, organization profile |
+| [logo-animated.svg](assets/logo-animated.svg) | Animated primary logo (10-second app-to-window loop) | Every Markdown hero, docs home, organization profile |
+| [brand/logo-mark.svg](assets/brand/logo-mark.svg) · [brand/logo-wordmark.svg](assets/brand/logo-wordmark.svg) · [brand/logo-lockup.svg](assets/brand/logo-lockup.svg) | Static mark, wordmark card, and horizontal lockup | Listings, organization profile, slides, static contexts |
+| [hero/hero-backdrop.svg](assets/hero/hero-backdrop.svg) · [hero/hero-message.svg](assets/hero/hero-message.svg) · [hero/hero-android-app.svg](assets/hero/hero-android-app.svg) · [hero/hero-window.svg](assets/hero/hero-window.svg) | The four separate hero parts: backdrop, message, Android app tile and beam, Windows app window | Reuse in banners, slides, and composite illustrations |
+| [docs-hero.svg](assets/docs-hero.svg) | Composed 1600 x 560 product banner built from the four hero parts | Product READMEs and docs home |
 | [openwsa-logo.png](assets/openwsa-logo.png) | Static raster fallback | Favicon, social preview, static contexts |
-| [docs-hero.svg](assets/docs-hero.svg) | Product banner | Product READMEs and docs home |
-| [architecture.svg](assets/architecture.svg) | Host/guest system architecture | READMEs, docs home, [ARCHITECTURE](ARCHITECTURE.md) |
-| [boot-flow.svg](assets/boot-flow.svg) · [display-pipeline.svg](assets/display-pipeline.svg) · [recovery-flow.svg](assets/recovery-flow.svg) | Focused flow diagrams for boot, display, and recovery | Engineering guides and the hub |
-| [doc-host-processes.svg](assets/doc-host-processes.svg) · [doc-repo-map.svg](assets/doc-repo-map.svg) | Host process map and repository map | Documentation hub and developer guides |
 
 ---
 
@@ -194,12 +195,13 @@ Before merging a Markdown change, confirm:
 - [ ] The file belongs to a PTPDA family and contains that family's required sections in order.
 - [ ] The hero has the animated SVG logo, a clear H1, and a one-sentence purpose.
 - [ ] The "In this guide" or equivalent orientation block matches the actual headings and anchors.
-- [ ] Architecture claims are backed by a diagram or table with a text alternative.
+- [ ] Architecture claims are backed by a Markdown-native diagram or table with a text alternative; no architecture or flow diagram is an SVG.
 - [ ] Every feature uses one of the four canonical status labels and no uncommitted date is promised.
 - [ ] Developer sections cite real repository paths, real identifiers, and real commands.
 - [ ] Links between `docs/` pages are relative `.md` Markdown links; links to repository-root files are absolute GitHub URLs; raw HTML links on published pages use final `.html` URLs.
 - [ ] No live `<style>`, `<script>`, inline `style="…"`, or `on*` attributes were added.
-- [ ] Images have meaningful alt text; diagrams carry titles and descriptions.
+- [ ] Images have meaningful alt text; SVGs carry `<title>` and `<desc>`; every Mermaid diagram has a text alternative.
+- [ ] Visual choices match [Design system](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/DESIGN.md).
 - [ ] Facts match the source: version `v2.3.0`, Android 15 QPR2 (API 35), Linux 6.6 LTS, Windows 11 x64 build 22000+, ports, package names, and sizes.
 - [ ] The naming policy is respected: **Open WSA Next** in prose; code and package identifiers unchanged; upstream name only in [NOTICE](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/NOTICE).
 - [ ] English is updated first; translated READMEs are refreshed in the same pull request when structure or facts change.
@@ -211,6 +213,7 @@ Before merging a Markdown change, confirm:
 
 - [Documentation hub](README.md) — all guides, reading paths, and the complete index
 - [Documentation components](DOCS_COMPONENTS.md) — live HTML, fenced CSS, GitHub render/strip rules, accessibility
+- [Design system](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/DESIGN.md) — color, type, diagram, and SVG illustration rules
 - [Documentation translations](i18n/README.md) — translation policy and README status
 - [Architecture](ARCHITECTURE.md) — the product system this documentation describes
 - [Contributing](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CONTRIBUTING.md) — repository workflow and review expectations

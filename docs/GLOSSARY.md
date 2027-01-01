@@ -51,7 +51,7 @@ flowchart LR
 | Term | What it means | Where you will see it |
 | :--- | :--- | :--- |
 | **Direct3D 11 (D3D11)** | Microsoft's low-level 3D graphics API for Windows. The host presents frames with it and shares GPU resources with the guest. | [GPU and display](GPU_AND_DISPLAY.md) |
-| **DirectComposition** | A Windows compositor API for presenting visuals with precise clipping and animation. Open WSA Next presents each app in a monitor-sized swap chain and clips it to the window with `IDCompositionVisual::SetClip`. | [Display pipeline](assets/display-pipeline.svg) |
+| **DirectComposition** | A Windows compositor API for presenting visuals with precise clipping and animation. Open WSA Next presents each app in a monitor-sized swap chain and clips it to the window with `IDCompositionVisual::SetClip`. | [GPU and display](GPU_AND_DISPLAY.md) |
 | **DisplayHost** | The component in `WsaClient.exe` (`src/Client/DisplayHost.cpp`) that owns each app window's swap chain and presents frames with Direct3D 11 + DirectComposition. | [GPU and display](GPU_AND_DISPLAY.md) |
 | **Dynamic VHDX** | A VHDX disk that grows as data is written instead of reserving its full size. Raw `.img` and Android sparse `.img` files are converted to dynamic VHDX automatically when flashed. | [Flashing and recovery](FLASHING_AND_RECOVERY.md) |
 | **Fastboot** | A protocol for writing images (boot, system, and so on) to an Android device over a cable. | [Flashing and recovery](FLASHING_AND_RECOVERY.md) |
@@ -74,7 +74,7 @@ flowchart LR
 | Term | What it means | Where you will see it |
 | :--- | :--- | :--- |
 | **Image** | A file containing a disk or partition's contents (`.img`, `.vhdx`) or the Android system files as a whole. "Flashing an image" means writing it to a partition. | [Start here](START_HERE.md) |
-| **initrd / ramdisk** | A small in-memory filesystem loaded with the kernel to start the system. Open WSA Next uses `Tools\openwsa-initrd.img` (falling back to `Tools\initrd.img`). | [Boot sequence](assets/boot-flow.svg) |
+| **initrd / ramdisk** | A small in-memory filesystem loaded with the kernel to start the system. Open WSA Next uses `Tools\openwsa-initrd.img` (falling back to `Tools\initrd.img`). | [Boot sequence](ARCHITECTURE.md#boot-sequence) |
 | **Kernel** | The core of the operating system that talks to hardware. The Android guest runs **Linux 6.6 LTS**, configured by `kernel/openwsa_x86_64.fragment`. | [Building](BUILDING.md) |
 | **Kernel fragment** | A small configuration file merged into the Linux kernel config. `kernel/openwsa_x86_64.fragment` enables Hyper-V, virtio, vsock, 9p/VirtioFS, binderfs, SELinux, and more. | [Custom ROM guide](CUSTOM_ROM_GUIDE.md) |
 | **Keyed mutex** | A Direct3D 11 synchronization object shared with Vulkan (`VK_KHR_win32_keyed_mutex`). It coordinates access to a shared texture between the host renderer (Key 0) and the display presenter (Key 1). A failed acquisition is a `kmMiss`. | [GPU compatibility plan](GPU_COMPATIBILITY_PLAN.md) |
@@ -100,7 +100,7 @@ flowchart LR
 | **SELinux** | Security-Enhanced Linux — Android's mandatory access control system. Open WSA Next runs with an enforcing policy plus custom rules in `sepolicy/`. | [Architecture](ARCHITECTURE.md) |
 | **SMTC** | System Media Transport Controls — the Windows media overlay (play/pause, track info) that Android media sessions are bridged into. | [Architecture](ARCHITECTURE.md) |
 | **Sparse image** | An Android disk image format (magic `0xED26FF3A`) that stores only used blocks. Recovery converts sparse and raw images to dynamic VHDX. | [Flashing and recovery](FLASHING_AND_RECOVERY.md) |
-| **SurfaceFlinger** | Android's system service that composites app surfaces into the final screen image. | [Display pipeline](assets/display-pipeline.svg) |
+| **SurfaceFlinger** | Android's system service that composites app surfaces into the final screen image. | [GPU and display](GPU_AND_DISPLAY.md) |
 | **Swap chain** | A set of buffers used to present frames to the screen. In Open WSA Next each app window owns a swap chain sized to the monitor's maximum size and clipped to the window. | [GPU and display](GPU_AND_DISPLAY.md) |
 | **SystemUI bridge** | The internal TCP channel on port `58532` between `OpenWsaSystemUI` (guest) and `WsaClient.exe` / `OpenWsaSettings` (host) that syncs locale, theme, volume, media metadata, and privacy state. | [Networking and bridges](NETWORKING_AND_BRIDGES.md) |
 
@@ -114,7 +114,7 @@ flowchart LR
 | **TSF** | Text Services Framework — Windows's text input and IME framework. The Open WSA Next host exposes a native TSF input method so Android text fields work with Windows typing and composition. | [Architecture](ARCHITECTURE.md) |
 | **VHDX** | Microsoft's virtual hard disk format (version 2). Open WSA Next stores every Android partition in a VHDX file. | [Architecture](ARCHITECTURE.md) |
 | **VirtioFS** | A shared-filesystem protocol between host and guest. It backs the shared folder: your Windows user folder appears in Android as `/sdcard/Windows` without copying files into a disk image. | [Networking and bridges](NETWORKING_AND_BRIDGES.md) |
-| **virtio-gpu** | The paravirtualized graphics device the Android guest sees. Guest rendering travels through it to the host. | [Display pipeline](assets/display-pipeline.svg) |
+| **virtio-gpu** | The paravirtualized graphics device the Android guest sees. Guest rendering travels through it to the host. | [GPU and display](GPU_AND_DISPLAY.md) |
 | **Virtual machine (VM)** | A contained computer running inside your real computer. The Android guest is a VM managed through Hyper-V HCS. | [Start here](START_HERE.md) |
 | **VM lifecycle** | The policy that decides when the virtual machine runs: **As needed** (starts on demand, shuts down when idle), **Partially running** (paused in memory for instant resume), or **Continuous** (always on). | [Architecture](ARCHITECTURE.md) |
 | **vsock** | Virtual socket — a host-to-guest socket channel. Open WSA Next uses vsock ports `22510` (Bluetooth bridge) and `22511` (Wi-Fi bridge). | [Networking and bridges](NETWORKING_AND_BRIDGES.md) |
@@ -124,7 +124,7 @@ flowchart LR
 | **WinUI 3 / Windows App SDK** | Microsoft's modern native UI framework for Windows. `OpenWsaSettings.exe` is built with it. | [Architecture](ARCHITECTURE.md) |
 | **WSL2** | Windows Subsystem for Linux 2 — another Hyper-V-based feature. It can run alongside Open WSA Next but shares memory with it. | [Installation](INSTALLATION.md) |
 | **Zygisk** | A Magisk feature that runs code inside Android's Zygote process. Disabled by default; enable it in Magisk → Settings. | [FAQ](FAQ.md) |
-| **Zygote** | The Android process that preloads the app runtime and from which every app process is forked. | [Boot sequence](assets/boot-flow.svg) |
+| **Zygote** | The Android process that preloads the app runtime and from which every app process is forked. | [Boot sequence](ARCHITECTURE.md#boot-sequence) |
 
 ---
 

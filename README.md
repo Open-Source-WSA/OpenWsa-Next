@@ -22,7 +22,7 @@ An independent, open-source **Android 15 QPR2 (API 35)** subsystem for **Windows
 
 **Languages:** **English** · [हिन्दी](README.hi.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md)
 
-<img src="docs/assets/docs-hero.svg" alt="Open WSA Next banner: an Android app running in a resizable Windows desktop window, built on Android 15 QPR2, Linux 6.6 LTS and a C++20 / WinUI 3 host" width="100%" />
+<img src="docs/assets/docs-hero.svg" alt="Open WSA Next hero banner: the title Open WSA Next, the tagline Android apps, native Windows windows, eight feature chips, a green Android app tile, and a live Windows app window" width="100%" />
 
 **Explore the docs »** [Start here](docs/START_HERE.md) · [Installation](docs/INSTALLATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md)
 **Found a bug?** [Report a bug](https://github.com/Open-Source-WSA/Open-WSA-Next/issues) · **Have an idea?** [Request a feature](https://github.com/Open-Source-WSA/Open-WSA-Next/issues)
@@ -151,17 +151,42 @@ Under the hood, a lightweight **Hyper-V virtual machine** runs **Android 15 QPR2
 
 ### Visual tour
 
-Animated diagrams and static maps explain the system faster than prose. They are self-contained SVGs with their own dark canvas, so they stay readable in light and dark themes.
+Diagrams are **Markdown-native** (Mermaid), so they render directly in this repository, stay searchable, and never depend on an image. The brand mark and hero artwork are separate SVGs under [`docs/assets/`](docs/assets/), split into reusable parts and styled with the [design system](DESIGN.md).
 
-| Diagram | What it shows |
-| :--- | :--- |
-| [<img src="docs/assets/architecture.svg" alt="System architecture diagram" width="220" />](docs/assets/architecture.svg) | **System architecture** — every host binary, the Android guest components, the VM boundary, and the live channel for each flow. [Read the chapter](docs/ARCHITECTURE.md). |
-| [<img src="docs/assets/boot-flow.svg" alt="Boot sequence diagram" width="220" />](docs/assets/boot-flow.svg) | **Boot sequence** — eight stages from launching Open WSA Next to the first app window, with the files involved at each stage. |
-| [<img src="docs/assets/display-pipeline.svg" alt="Display pipeline diagram" width="220" />](docs/assets/display-pipeline.svg) | **Display pipeline and live resize** — how a frame reaches your monitor, why resizing never restarts the app, and the ANGLE and multi-GPU fallbacks. |
-| [<img src="docs/assets/recovery-flow.svg" alt="Flashing and recovery flow diagram" width="220" />](docs/assets/recovery-flow.svg) | **Flashing and recovery flow** — package choice, SHA-256 verification, the rollback snapshot, partition writes, boot verification, and the rollback loop. |
-| [<img src="docs/assets/doc-host-processes.svg" alt="Host processes, ports and channels diagram" width="220" />](docs/assets/doc-host-processes.svg) | **Host processes, ports and channels** — the five Windows processes, the ports and channels they own, and the guest parts they talk to. |
-| [<img src="docs/assets/doc-repo-map.svg" alt="Repository map diagram" width="220" />](docs/assets/doc-repo-map.svg) | **Repository map** — where each source, build, release and documentation folder goes. |
-| [<img src="docs/assets/docs-hero.svg" alt="Open WSA Next hero banner" width="220" />](docs/assets/docs-hero.svg) | **Hero banner** — the product overview at a glance. |
+```mermaid
+flowchart LR
+    subgraph HOST["Windows 11 x64 host"]
+        UI["OpenWsaSettings.exe<br/>settings · widget · installer"]
+        CLIENT["WsaClient.exe<br/>windows · input · audio"]
+        DEVICE["OpenWsaDeviceHost.exe<br/>virtual displays · gfxstream"]
+        SERVICE["OpenWsaService.exe<br/>HCS VM · VHDX · WFP/HCN"]
+        RECOVERY["OpenWsaRecovery.exe<br/>bootloader · recovery · fastbootd"]
+    end
+    subgraph GUEST["Hyper-V VM · Android 15 QPR2 (API 35) · Linux 6.6 LTS"]
+        FW["system_server · Zygote · OpenWsaSystemUI"]
+        GFX["SurfaceFlinger · hwcomposer.windows.so"]
+        STORE["VirtioFS · vsock · 9p"]
+    end
+    UI -->|"named pipe"| DEVICE
+    CLIENT -->|"named pipe"| DEVICE
+    CLIENT -->|"HvSocket proxy"| SERVICE
+    SERVICE -->|"boots and stops"| GUEST
+    DEVICE -->|"virtio-gpu + gfxstream"| GFX
+    CLIENT -->|"TCP 58532 · vsock 22510 / 22511"| FW
+    SERVICE -->|"VirtioFS · HvSocket"| STORE
+```
+
+*Text alternative: `OpenWsaService.exe` boots the Android 15 guest, `OpenWsaDeviceHost.exe` streams frames through `virtio-gpu` and gfxstream, `WsaClient.exe` owns the desktop windows and the system bridges, `OpenWsaSettings.exe` configures and installs, and `OpenWsaRecovery.exe` handles the boot menu, flashing, and rollback.*
+
+| Diagram | What it explains | Where to read it |
+| :--- | :--- | :--- |
+| **System architecture** | Every host binary, the Android guest components, the VM boundary, and the live channel for each flow. | [Architecture](docs/ARCHITECTURE.md) |
+| **Boot sequence** | Eight stages from launching Open WSA Next to the first app window, with the files involved at each stage. | [Architecture: boot sequence](docs/ARCHITECTURE.md#boot-sequence) |
+| **Display pipeline and live resize** | How a frame reaches your monitor, why resizing never restarts the app, and the ANGLE and multi-GPU fallbacks. | [GPU and display](docs/GPU_AND_DISPLAY.md) |
+| **Flashing and recovery flow** | Package choice, SHA-256 verification, the rollback snapshot, partition writes, boot verification, and the rollback loop. | [Flashing and recovery](docs/FLASHING_AND_RECOVERY.md) |
+| **Host processes, ports, and channels** | The five Windows processes, the ports and channels they own, and the guest parts they talk to. | [Architecture: processes and roles](docs/ARCHITECTURE.md#processes-folders-and-roles) |
+| **Repository map** | Where each source, build, release, and documentation folder goes. | [Architecture: repository map](docs/ARCHITECTURE.md#repository-map) |
+| **Brand and hero artwork** | The animated logo, the static brand parts, and the four hero parts that compose `docs-hero.svg`. | [Design system](DESIGN.md) and [`docs/assets/`](docs/assets/) |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -418,7 +443,7 @@ Every guide in this repository explains its concepts next to the real code. Star
 | **A contributor or translator** | [Contributing](CONTRIBUTING.md) | [Translation policy](docs/i18n/README.md) · [Documentation components](docs/DOCS_COMPONENTS.md) · [Code of conduct](CODE_OF_CONDUCT.md) |
 
 - **Full documentation map:** [docs/README.md](docs/README.md)
-- **Visual overviews:** [system architecture](docs/assets/architecture.svg) · [boot sequence](docs/assets/boot-flow.svg) · [display pipeline](docs/assets/display-pipeline.svg) · [flashing and recovery](docs/assets/recovery-flow.svg) · [host processes](docs/assets/doc-host-processes.svg) · [repository map](docs/assets/doc-repo-map.svg)
+- **Visual overviews:** [architecture](docs/ARCHITECTURE.md) · [boot sequence](docs/ARCHITECTURE.md#boot-sequence) · [display pipeline](docs/GPU_AND_DISPLAY.md) · [flashing and recovery](docs/FLASHING_AND_RECOVERY.md) · [host processes](docs/ARCHITECTURE.md#processes-folders-and-roles) · [repository map](docs/ARCHITECTURE.md#repository-map) · [design system](DESIGN.md)
 - **Markdown-only documentation website:** built from `docs/` by GitHub Pages with Jekyll and a standard theme — [docs/README.md](docs/README.md) or online at [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
 - **Release notes and history:** [RELEASE_NOTES_v2.3.0.md](RELEASE_NOTES_v2.3.0.md) · [CHANGELOG.md](CHANGELOG.md)
 - **Legal and inventory:** [NOTICE](NOTICE) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [SOURCE_INVENTORY.md](SOURCE_INVENTORY.md)

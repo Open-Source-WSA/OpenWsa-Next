@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img" aria-labelledby="ow-title ow-desc">
+  <title id="ow-title">Open WSA Next hero message</title>
+  <desc id="ow-desc">Hero text block: eyebrow OPEN SOURCE - ANDROID 15 QPR2 - WINDOWS 11 x64, title Open WSA Next, tagline Android apps, native Windows windows, a two-line summary, eight feature chips, and the v2.3.0 baseline footer.</desc>
+  <defs>
+    <linearGradient id="msg-title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="0.58" stop-color="#CFFAFE"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <style>
+.eyebrow { font-family: 'Cascadia Code', 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace; font-size: 12.5px; font-weight: 600; letter-spacing: 2.2px; fill: #67E8F9; }
+    .title { font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 92px; font-weight: 700; letter-spacing: -3px; fill: url(#msg-title); }
+    .tagline { font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.4px; fill: #C7D2DE; }
+    .body { font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 17.5px; font-weight: 400; fill: #8B96A5; }
+    .chip { font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: #D5DEE9; }
+    .foot { font-family: 'Cascadia Code', 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.4px; fill: #5F6B7A; }
+  </style>
+<g transform="translate(-64,-60)">
+    <g id="msg-eyebrow">
+      <rect x="72" y="86" width="6" height="14" rx="3" fill="#22D3EE"/>
+      <text x="88" y="98" class="eyebrow">OPEN SOURCE · ANDROID 15 QPR2 · WINDOWS 11 x64</text>
+    </g>
+    <text x="68" y="196" class="title">Open WSA Next</text>
+    <text x="72" y="248" class="tagline">Android apps, native Windows windows.</text>
+    <text x="72" y="294" class="body">Run Android 15 apps in resizable desktop windows — with your GPU, your files,</text>
+    <text x="72" y="322" class="body">and your privacy under your control. No mandatory proprietary host components.</text>
+    <rect x="72" y="364" width="150" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="89" cy="381" r="4" fill="#3DDC84"/><text x="101" y="385.5" class="chip">Android 15 QPR2</text><rect x="232" y="364" width="136" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="249" cy="381" r="4" fill="#FACC15"/><text x="261" y="385.5" class="chip">Linux 6.6 LTS</text><rect x="378" y="364" width="150" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="395" cy="381" r="4" fill="#22D3EE"/><text x="407" y="385.5" class="chip">C++20 · WinUI 3</text><rect x="538" y="364" width="143" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="555" cy="381" r="4" fill="#60A5FA"/><text x="567" y="385.5" class="chip">Windows 11 x64</text><rect x="691" y="364" width="114" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="708" cy="381" r="4" fill="#FB923C"/><text x="720" y="385.5" class="chip">Apache-2.0</text><rect x="72" y="408" width="187" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="89" cy="425" r="4" fill="#34D399"/><text x="101" y="429.5" class="chip">Recovery + fastbootd</text><rect x="269" y="408" width="202" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="286" cy="425" r="4" fill="#A78BFA"/><text x="298" y="429.5" class="chip">VirtioFS shared folder</text><rect x="481" y="408" width="194" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="498" cy="425" r="4" fill="#F472B6"/><text x="510" y="429.5" class="chip">8 UI languages + Auto</text>
+    <line x1="72" y1="480" x2="764" y2="480" stroke="#1C232C" stroke-width="1"/>
+    <text x="72" y="508" class="foot">v2.3.0 baseline · Maintained by ITS Engineer · github.com/Open-Source-WSA/Open-WSA-Next</text>
+    </g>
+</svg>

@@ -22,7 +22,7 @@
 
 **语言：** [English](README.md) · [हिन्दी](README.hi.md) · **简体中文** · [Español](README.es.md)
 
-<img src="docs/assets/docs-hero.svg" alt="Open WSA Next 横幅：在可调整大小的 Windows 桌面窗口中运行的 Android 应用，基于 Android 15 QPR2、Linux 6.6 LTS 和 C++20 / WinUI 3 宿主" width="100%" />
+<img src="docs/assets/docs-hero.svg" alt="Open WSA Next 主视觉横幅：标题 Open WSA Next、标语 Android apps, native Windows windows、八个功能标签、一个绿色 Android 应用磁贴和一个实时 Windows 应用窗口" width="100%" />
 
 **浏览文档 »** [从这里开始](docs/START_HERE.md) · [安装](docs/INSTALLATION.md) · [架构](docs/ARCHITECTURE.md) · [构建](docs/BUILDING.md)
 **发现缺陷？** [报告缺陷](https://github.com/Open-Source-WSA/Open-WSA-Next/issues) · **有想法？** [请求新功能](https://github.com/Open-Source-WSA/Open-WSA-Next/issues)
@@ -151,17 +151,42 @@
 
 ### 视觉导览
 
-动画图表和静态地图比文字更快地解释系统。它们是自带深色画布的独立 SVG，在浅色与深色主题下都清晰可读。
+图表使用 **Markdown 原生**（Mermaid），因此可以直接在本仓库中渲染、可搜索，也不依赖图片。品牌标识和主视觉图是位于 [`docs/assets/`](docs/assets/) 的独立 SVG，拆分为可复用部件，并遵循[设计系统](DESIGN.md)。
 
-| 图表 | 内容 |
-| :--- | :--- |
-| [<img src="docs/assets/architecture.svg" alt="系统架构图" width="220" />](docs/assets/architecture.svg) | **系统架构**——每个宿主二进制、Android 客户机组件、虚拟机边界，以及每条数据流的实时通道。[阅读章节](docs/ARCHITECTURE.md)。 |
-| [<img src="docs/assets/boot-flow.svg" alt="启动顺序图" width="220" />](docs/assets/boot-flow.svg) | **启动顺序**——从启动 Open WSA Next 到第一个应用窗口的八个阶段，以及每个阶段涉及的文件。 |
-| [<img src="docs/assets/display-pipeline.svg" alt="显示管线图" width="220" />](docs/assets/display-pipeline.svg) | **显示管线与实时调整大小**——一帧画面如何到达显示器、为什么调整大小不会重启应用，以及 ANGLE 与多 GPU 回退。 |
-| [<img src="docs/assets/recovery-flow.svg" alt="刷写与恢复流程图" width="220" />](docs/assets/recovery-flow.svg) | **刷写与恢复流程**——选择安装包、SHA-256 校验、回滚快照、写入分区、启动验证和回滚循环。 |
-| [<img src="docs/assets/doc-host-processes.svg" alt="宿主进程、端口与通道图" width="220" />](docs/assets/doc-host-processes.svg) | **宿主进程、端口与通道**——五个 Windows 进程、它们拥有的端口和通道，以及通信的客户机组件。 |
-| [<img src="docs/assets/doc-repo-map.svg" alt="仓库地图" width="220" />](docs/assets/doc-repo-map.svg) | **仓库地图**——每个源码、构建、发布和文档目录的归属。 |
-| [<img src="docs/assets/docs-hero.svg" alt="Open WSA Next 主视觉横幅" width="220" />](docs/assets/docs-hero.svg) | **主视觉横幅**——一览产品全貌。 |
+```mermaid
+flowchart LR
+    subgraph HOST["Windows 11 x64 宿主"]
+        UI["OpenWsaSettings.exe<br/>设置 · 小部件 · 安装程序"]
+        CLIENT["WsaClient.exe<br/>窗口 · 输入 · 音频"]
+        DEVICE["OpenWsaDeviceHost.exe<br/>虚拟显示器 · gfxstream"]
+        SERVICE["OpenWsaService.exe<br/>HCS VM · VHDX · WFP/HCN"]
+        RECOVERY["OpenWsaRecovery.exe<br/>引导加载器 · 恢复 · fastbootd"]
+    end
+    subgraph GUEST["Hyper-V VM · Android 15 QPR2 (API 35) · Linux 6.6 LTS"]
+        FW["system_server · Zygote · OpenWsaSystemUI"]
+        GFX["SurfaceFlinger · hwcomposer.windows.so"]
+        STORE["VirtioFS · vsock · 9p"]
+    end
+    UI -->|"命名管道"| DEVICE
+    CLIENT -->|"命名管道"| DEVICE
+    CLIENT -->|"HvSocket 代理"| SERVICE
+    SERVICE -->|"启动与停止"| GUEST
+    DEVICE -->|"virtio-gpu + gfxstream"| GFX
+    CLIENT -->|"TCP 58532 · vsock 22510 / 22511"| FW
+    SERVICE -->|"VirtioFS · HvSocket"| STORE
+```
+
+*文字替代：`OpenWsaService.exe` 启动 Android 15 客户机，`OpenWsaDeviceHost.exe` 通过 `virtio-gpu` 和 gfxstream 传输画面，`WsaClient.exe` 负责桌面窗口和系统桥接，`OpenWsaSettings.exe` 负责配置与安装，`OpenWsaRecovery.exe` 负责启动菜单、刷写和回滚。*
+
+| 图表 | 说明内容 | 阅读位置 |
+| :--- | :--- | :--- |
+| **系统架构** | 每个宿主二进制、Android 客户机组件、虚拟机边界，以及每条数据流的实时通道。 | [架构](docs/ARCHITECTURE.md) |
+| **启动顺序** | 从启动 Open WSA Next 到第一个应用窗口的八个阶段，以及每个阶段涉及的文件。 | [架构：启动顺序](docs/ARCHITECTURE.md#boot-sequence) |
+| **显示管线与实时调整大小** | 一帧画面如何到达显示器、为什么调整大小不会重启应用，以及 ANGLE 与多 GPU 回退。 | [GPU 与显示](docs/GPU_AND_DISPLAY.md) |
+| **刷写与恢复流程** | 选择安装包、SHA-256 校验、回滚快照、写入分区、启动验证和回滚循环。 | [刷写与恢复](docs/FLASHING_AND_RECOVERY.md) |
+| **宿主进程、端口与通道** | 五个 Windows 进程、它们拥有的端口和通道，以及通信的客户机组件。 | [架构：进程与角色](docs/ARCHITECTURE.md#processes-folders-and-roles) |
+| **仓库地图** | 每个源码、构建、发布和文档目录的归属。 | [架构：仓库地图](docs/ARCHITECTURE.md#repository-map) |
+| **品牌与主视觉图** | 动画标识、静态品牌部件，以及组成 `docs-hero.svg` 的四个主视觉部件。 | [设计系统](DESIGN.md) 和 [`docs/assets/`](docs/assets/) |
 
 <p align="right">(<a href="#readme-top">返回顶部</a>)</p>
 
@@ -418,7 +443,7 @@ Open WSA Next 是两个系统通过一份刻意保持小巧的契约对话。先
 | **贡献者或译者** | [贡献指南](CONTRIBUTING.md) | [翻译政策](docs/i18n/README.md) · [文档组件](docs/DOCS_COMPONENTS.md) · [行为准则](CODE_OF_CONDUCT.md) |
 
 - **完整文档地图：** [docs/README.md](docs/README.md)
-- **视觉概览：** [系统架构](docs/assets/architecture.svg) · [启动顺序](docs/assets/boot-flow.svg) · [显示管线](docs/assets/display-pipeline.svg) · [刷写与恢复](docs/assets/recovery-flow.svg) · [宿主进程](docs/assets/doc-host-processes.svg) · [仓库地图](docs/assets/doc-repo-map.svg)
+- **视觉概览：** [架构](docs/ARCHITECTURE.md) · [启动顺序](docs/ARCHITECTURE.md#boot-sequence) · [显示管线](docs/GPU_AND_DISPLAY.md) · [刷写与恢复](docs/FLASHING_AND_RECOVERY.md) · [宿主进程](docs/ARCHITECTURE.md#processes-folders-and-roles) · [仓库地图](docs/ARCHITECTURE.md#repository-map) · [设计系统](DESIGN.md)
 - **纯 Markdown 文档网站：** 由 GitHub Pages 使用 Jekyll 和标准主题从 `docs/` 生成——[docs/README.md](docs/README.md) 或在线访问 [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
 - **发布说明与历史：** [RELEASE_NOTES_v2.3.0.md](RELEASE_NOTES_v2.3.0.md) · [CHANGELOG.md](CHANGELOG.md)
 - **法律与清单：** [NOTICE](NOTICE) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [SOURCE_INVENTORY.md](SOURCE_INVENTORY.md)

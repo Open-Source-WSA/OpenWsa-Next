@@ -8,10 +8,6 @@ This page is the map for developers and curious power users. Each section links 
   <img src="assets/logo-animated.svg" width="120" height="120" alt="Animated Open WSA Next logo" />
 </p>
 
-<img src="assets/architecture.svg" alt="Open WSA Next architecture: Windows host binaries OpenWsaSettings, WsaClient, OpenWsaDeviceHost, OpenWsaService, OpenWsaRecovery, OpenWsaMediaProxy, WsaProxy and gfxstream on the top; the VM boundary channel bus in the middle; the Android 15 guest with OpenWsaSystemUI, system_server, HALs, init and VirtioFS mount on the bottom" width="100%" />
-
-*Host, VM boundary, and guest — one channel per flow.*
-
 > [!TIP]
 > **In this guide**
 > 1. [The big picture](#the-big-picture)
@@ -74,8 +70,6 @@ This page is the map for developers and curious power users. Each section links 
 ---
 
 ## Processes, folders, and roles
-
-<img src="assets/doc-host-processes.svg" alt="Open WSA Next host processes, ports and channels: OpenWsaSettings, WsaClient, OpenWsaDeviceHost, OpenWsaService and OpenWsaRecovery, with the HvSocket, loopback TCP and VirtioFS channels they own" width="100%" />
 
 **The five host processes and where their code lives:**
 
@@ -524,8 +518,6 @@ CONFIG_PCI=y
 
 ## Boot sequence
 
-<img src="assets/boot-flow.svg" alt="Open WSA Next boot sequence in eight stages, from launching Open WSA Next on Windows through bootloader, VM start, kernel and early init, Android services, SystemUI and desktop shell, first app window, to ready; with boot-menu branches and first-boot notes" width="100%" />
-
 At a high level: the user launches an app or Open WSA Next → the service checks the bootloader state and BCB → the VM starts with the fixed disk set → the virtual bootloader loads the `ANDROID!` boot image from `boot.vhdx` and the initrd → the Linux 6.6 kernel starts Android init, `openwsa_init`, and the mount helpers → Android system services, `openwsa-system_server`, and `SystemUIApp` come up → the desktop shell and bridges connect over HvSocket → the first app window appears. Hold **<kbd>Shift</kbd>** during the cold-boot splash to open the boot menu.
 
 **The eight stages in detail:**
@@ -575,7 +567,29 @@ sequenceDiagram
 
 ## Display and input pipeline
 
-<img src="assets/display-pipeline.svg" alt="Open WSA Next display pipeline: Android app to SurfaceFlinger and hwcomposer.windows.so, to guest Vulkan or GLES, through gfxstream and virtio-gpu, to host DisplayHost Direct3D 11 and DirectComposition, to the Win32 window; with the five-step zero-rebuild live resize path and ANGLE and multi-GPU fallbacks" width="100%" />
+```mermaid
+flowchart LR
+    subgraph GUEST["Android 15 guest"]
+        APP["Android app"] --> SF["SurfaceFlinger"]
+        SF --> HWC["hwcomposer.windows.so"]
+        HWC --> GSK["GSK / gralloc buffers"]
+        GSK --> VK["Guest Vulkan<br/>or GLES"]
+    end
+    subgraph EDGE["virtio-gpu + gfxstream"]
+        GFX["gfxstream command stream<br/>host backend"]
+    end
+    subgraph HOST["Windows host"]
+        DH["OpenWsaDeviceHost.exe"] --> CL["WsaClient.exe<br/>DisplayHost"]
+        CL --> SC["Monitor-ceiling swap chain<br/>Direct3D 11"]
+        SC --> DC["DirectComposition visual<br/>SetClip(cw, ch)"]
+        DC --> WIN["Win32 app window"]
+    end
+    VK --> GFX --> DH
+    WIN -.->|"WM_SIZE / drag"| CL
+    CL -.->|"Freeform bounds update · zero hot-plug"| HWC
+```
+
+*Text alternative: an Android app renders through SurfaceFlinger, `hwcomposer.windows.so`, GSK, and guest Vulkan or GLES; the gfxstream command stream crosses `virtio-gpu` into `OpenWsaDeviceHost.exe`; `WsaClient.exe` presents the monitor-ceiling Direct3D 11 swap chain through a clipped DirectComposition visual in a Win32 window, and resizes only update the Freeform bounds and the clip rectangle.*
 
 1. The guest renders through Android **SurfaceFlinger** and the Open WSA Next hardware composer (`hwcomposer.windows.so`).
 2. Frames leave the guest as Vulkan or OpenGL ES commands through **gfxstream** over **`virtio-gpu`** into the device host.
@@ -749,8 +763,6 @@ If **Local network access** is enabled, the isolation filters are not applied (`
 
 ## Repository map
 
-<img src="assets/doc-repo-map.svg" alt="Open WSA Next repository map: src (Host C++20 and WinUI 3), OpenWsaSystemUI, guest, android, sepolicy, kernel, tools, scripts, packaging, and docs" width="100%" />
-
 | Path | Stack | Purpose |
 | :--- | :--- | :--- |
 | `src/` | C++20, WinUI 3, Win32, D3D11, HCS | Windows host binaries and shared libraries |
@@ -765,7 +777,7 @@ If **Local network access** is enabled, the isolation filters are not applied (`
 | `tools/` | PowerShell, Python, shell | ROM packaging, OTA utilities, deployment helpers |
 | `scripts/` | PowerShell, Python | Installer, release matrix builder, hotfix tools |
 | `packaging/` | XML | MSIX package manifest |
-| `docs/` | Markdown, SVG, Jekyll config | Documentation, diagrams, and the Markdown-only GitHub Pages docs site |
+| `docs/` | Markdown, SVG parts, Jekyll config | Documentation, Markdown-native diagrams, brand and hero SVGs, and the Markdown-only GitHub Pages docs site |
 
 For file and line counts, see [SOURCE_INVENTORY.md](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/SOURCE_INVENTORY.md).
 

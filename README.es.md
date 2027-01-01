@@ -22,7 +22,7 @@ Un subsistema **Android 15 QPR2 (API 35)** independiente y de código abierto pa
 
 **Idiomas:** [English](README.md) · [हिन्दी](README.hi.md) · [简体中文](README.zh-CN.md) · **Español**
 
-<img src="docs/assets/docs-hero.svg" alt="Banner de Open WSA Next: una aplicación Android ejecutándose en una ventana redimensionable de Windows, basada en Android 15 QPR2, Linux 6.6 LTS y un host C++20 / WinUI 3" width="100%" />
+<img src="docs/assets/docs-hero.svg" alt="Banner principal de Open WSA Next: el título Open WSA Next, el lema Android apps, native Windows windows, ocho etiquetas de funciones, un mosaico verde de aplicación Android y una ventana de aplicación de Windows en vivo" width="100%" />
 
 **Explora la documentación »** [Empieza aquí](docs/START_HERE.md) · [Instalación](docs/INSTALLATION.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Compilación](docs/BUILDING.md)
 **¿Encontraste un error?** [Informa de un error](https://github.com/Open-Source-WSA/Open-WSA-Next/issues) · **¿Tienes una idea?** [Solicita una función](https://github.com/Open-Source-WSA/Open-WSA-Next/issues)
@@ -151,17 +151,42 @@ Por debajo, una **máquina virtual Hyper-V** ligera ejecuta **Android 15 QPR2** 
 
 ### Recorrido visual
 
-Los diagramas animados y los mapas estáticos explican el sistema más rápido que la prosa. Son SVG autónomos con su propio lienzo oscuro, así que se mantienen legibles en temas claros y oscuros.
+Los diagramas son **nativos de Markdown** (Mermaid), así que se renderizan directamente en este repositorio, se pueden buscar y no dependen de una imagen. La marca y la ilustración principal son SVG independientes en [`docs/assets/`](docs/assets/), divididos en partes reutilizables y diseñados con el [sistema de diseño](DESIGN.md).
 
-| Diagrama | Qué muestra |
-| :--- | :--- |
-| [<img src="docs/assets/architecture.svg" alt="Diagrama de arquitectura del sistema" width="220" />](docs/assets/architecture.svg) | **Arquitectura del sistema**: cada binario del anfitrión, los componentes del invitado Android, la frontera de la VM y el canal en vivo de cada flujo. [Lee el capítulo](docs/ARCHITECTURE.md). |
-| [<img src="docs/assets/boot-flow.svg" alt="Diagrama de la secuencia de arranque" width="220" />](docs/assets/boot-flow.svg) | **Secuencia de arranque**: ocho etapas desde que se inicia Open WSA Next hasta la primera ventana de aplicación, con los archivos implicados en cada etapa. |
-| [<img src="docs/assets/display-pipeline.svg" alt="Diagrama de la tubería de visualización" width="220" />](docs/assets/display-pipeline.svg) | **Tubería de visualización y redimensionado en vivo**: cómo llega un fotograma a tu monitor, por qué redimensionar nunca reinicia la aplicación y las alternativas ANGLE y multi-GPU. |
-| [<img src="docs/assets/recovery-flow.svg" alt="Diagrama del flujo de flasheo y recuperación" width="220" />](docs/assets/recovery-flow.svg) | **Flujo de flasheo y recuperación**: elección del paquete, verificación SHA-256, instantánea de reversión, escritura de particiones, verificación de arranque y bucle de reversión. |
-| [<img src="docs/assets/doc-host-processes.svg" alt="Diagrama de procesos del anfitrión, puertos y canales" width="220" />](docs/assets/doc-host-processes.svg) | **Procesos del anfitrión, puertos y canales**: los cinco procesos de Windows, los puertos y canales que poseen y las partes del invitado con las que hablan. |
-| [<img src="docs/assets/doc-repo-map.svg" alt="Diagrama del mapa del repositorio" width="220" />](docs/assets/doc-repo-map.svg) | **Mapa del repositorio**: dónde va cada carpeta de código fuente, compilación, publicación y documentación. |
-| [<img src="docs/assets/docs-hero.svg" alt="Banner principal de Open WSA Next" width="220" />](docs/assets/docs-hero.svg) | **Banner principal**: la descripción general del producto de un vistazo. |
+```mermaid
+flowchart LR
+    subgraph HOST["Anfitrión Windows 11 x64"]
+        UI["OpenWsaSettings.exe<br/>ajustes · widget · instalador"]
+        CLIENT["WsaClient.exe<br/>ventanas · entrada · audio"]
+        DEVICE["OpenWsaDeviceHost.exe<br/>pantallas virtuales · gfxstream"]
+        SERVICE["OpenWsaService.exe<br/>VM HCS · VHDX · WFP/HCN"]
+        RECOVERY["OpenWsaRecovery.exe<br/>cargador de arranque · recuperación · fastbootd"]
+    end
+    subgraph GUEST["VM Hyper-V · Android 15 QPR2 (API 35) · Linux 6.6 LTS"]
+        FW["system_server · Zygote · OpenWsaSystemUI"]
+        GFX["SurfaceFlinger · hwcomposer.windows.so"]
+        STORE["VirtioFS · vsock · 9p"]
+    end
+    UI -->|"tubería con nombre"| DEVICE
+    CLIENT -->|"tubería con nombre"| DEVICE
+    CLIENT -->|"proxy HvSocket"| SERVICE
+    SERVICE -->|"arranca y detiene"| GUEST
+    DEVICE -->|"virtio-gpu + gfxstream"| GFX
+    CLIENT -->|"TCP 58532 · vsock 22510 / 22511"| FW
+    SERVICE -->|"VirtioFS · HvSocket"| STORE
+```
+
+*Alternativa en texto: `OpenWsaService.exe` arranca el invitado Android 15, `OpenWsaDeviceHost.exe` envía fotogramas mediante `virtio-gpu` y gfxstream, `WsaClient.exe` gestiona las ventanas de escritorio y los puentes del sistema, `OpenWsaSettings.exe` configura e instala, y `OpenWsaRecovery.exe` gestiona el menú de arranque, el flasheo y la reversión.*
+
+| Diagrama | Qué explica | Dónde leerlo |
+| :--- | :--- | :--- |
+| **Arquitectura del sistema** | Cada binario del anfitrión, los componentes del invitado Android, la frontera de la VM y el canal activo de cada flujo. | [Arquitectura](docs/ARCHITECTURE.md) |
+| **Secuencia de arranque** | Ocho etapas desde que se inicia Open WSA Next hasta la primera ventana de aplicación, con los archivos implicados en cada etapa. | [Arquitectura: secuencia de arranque](docs/ARCHITECTURE.md#boot-sequence) |
+| **Tubería de visualización y redimensionado en vivo** | Cómo llega un fotograma a tu monitor, por qué redimensionar no reinicia la aplicación y las alternativas ANGLE y multi-GPU. | [GPU y pantalla](docs/GPU_AND_DISPLAY.md) |
+| **Flujo de flasheo y recuperación** | Elección del paquete, verificación SHA-256, instantánea de reversión, escritura de particiones, verificación de arranque y bucle de reversión. | [Flasheo y recuperación](docs/FLASHING_AND_RECOVERY.md) |
+| **Procesos del anfitrión, puertos y canales** | Los cinco procesos de Windows, los puertos y canales que poseen, y las partes del invitado con las que hablan. | [Arquitectura: procesos y roles](docs/ARCHITECTURE.md#processes-folders-and-roles) |
+| **Mapa del repositorio** | Dónde va cada carpeta de código fuente, compilación, publicación y documentación. | [Arquitectura: mapa del repositorio](docs/ARCHITECTURE.md#repository-map) |
+| **Marca e ilustración principal** | El logotipo animado, las partes estáticas de marca y las cuatro partes que componen `docs-hero.svg`. | [Sistema de diseño](DESIGN.md) y [`docs/assets/`](docs/assets/) |
 
 <p align="right">(<a href="#readme-top">volver arriba</a>)</p>
 
@@ -418,7 +443,7 @@ Cada guía de este repositorio explica sus conceptos junto al código real. Empi
 | **Un colaborador o traductor** | [Contribuir](CONTRIBUTING.md) | [Política de traducción](docs/i18n/README.md) · [Componentes de documentación](docs/DOCS_COMPONENTS.md) · [Código de conducta](CODE_OF_CONDUCT.md) |
 
 - **Mapa completo de la documentación:** [docs/README.md](docs/README.md)
-- **Resúmenes visuales:** [arquitectura del sistema](docs/assets/architecture.svg) · [secuencia de arranque](docs/assets/boot-flow.svg) · [tubería de visualización](docs/assets/display-pipeline.svg) · [flasheo y recuperación](docs/assets/recovery-flow.svg) · [procesos del anfitrión](docs/assets/doc-host-processes.svg) · [mapa del repositorio](docs/assets/doc-repo-map.svg)
+- **Resúmenes visuales:** [arquitectura](docs/ARCHITECTURE.md) · [secuencia de arranque](docs/ARCHITECTURE.md#boot-sequence) · [tubería de visualización](docs/GPU_AND_DISPLAY.md) · [flasheo y recuperación](docs/FLASHING_AND_RECOVERY.md) · [procesos del anfitrión](docs/ARCHITECTURE.md#processes-folders-and-roles) · [mapa del repositorio](docs/ARCHITECTURE.md#repository-map) · [sistema de diseño](DESIGN.md)
 - **Sitio web de documentación solo Markdown:** generado desde `docs/` por GitHub Pages con Jekyll y un tema estándar — [docs/README.md](docs/README.md) o en línea en [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
 - **Notas de la versión e historial:** [RELEASE_NOTES_v2.3.0.md](RELEASE_NOTES_v2.3.0.md) · [CHANGELOG.md](CHANGELOG.md)
 - **Legal e inventario:** [NOTICE](NOTICE) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [SOURCE_INVENTORY.md](SOURCE_INVENTORY.md)

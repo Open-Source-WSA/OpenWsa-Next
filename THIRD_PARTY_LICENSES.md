@@ -177,8 +177,9 @@ The documentation and repository templates also build on the work of other open-
 | Work | Author | License | How it is used |
 | :--- | :--- | :--- | :--- |
 | **Best-README-Template** | [othneildrew](https://github.com/othneildrew) | Unlicense | README structure inspired by it |
+| **awesome-design-md** | [VoltAgent](https://github.com/VoltAgent/awesome-design-md) | MIT | The plain-text `DESIGN.md` format inspired [DESIGN.md](DESIGN.md); no text, tokens, fonts, or artwork were copied |
 
-> **README structure inspired by Best-README-Template by othneildrew, Unlicense. The documentation website uses the standard GitHub Pages `jekyll-theme-slate` theme and contains no adapted third-party site template.**
+> **README structure inspired by Best-README-Template by othneildrew, Unlicense. The `DESIGN.md` format is inspired by VoltAgent/awesome-design-md (MIT); no text, brand assets, fonts, or design tokens from that collection were copied. The documentation website uses the standard GitHub Pages `jekyll-theme-slate` theme and contains no adapted third-party site template.**
 
 These credits apply only to the layout and structure of the documentation; they do not change the licensing of Open WSA Next source code, which remains Apache-2.0.
 
@@ -195,6 +196,11 @@ These credits apply only to the layout and structure of the documentation; they 
     <td>Inspired by <strong>Best-README-Template</strong> by othneildrew (Unlicense)</td>
     <td><code>README.md</code>, <code>README.hi.md</code>, <code>README.zh-CN.md</code>, <code>README.es.md</code></td>
   </tr>
+  <tr>
+    <td>Design system format</td>
+    <td>Inspired by <strong>awesome-design-md</strong> by VoltAgent (MIT); no assets copied</td>
+    <td><code>DESIGN.md</code></td>
+  </tr>
 </table>
 
 **The HTML source of that credits table:**
@@ -210,6 +216,11 @@ These credits apply only to the layout and structure of the documentation; they 
     <td>README structure</td>
     <td>Inspired by <strong>Best-README-Template</strong> by othneildrew (Unlicense)</td>
     <td><code>README.md</code>, <code>README.hi.md</code>, <code>README.zh-CN.md</code>, <code>README.es.md</code></td>
+  </tr>
+  <tr>
+    <td>Design system format</td>
+    <td>Inspired by <strong>awesome-design-md</strong> by VoltAgent (MIT); no assets copied</td>
+    <td><code>DESIGN.md</code></td>
   </tr>
 </table>
 ```
@@ -280,4 +291,5 @@ If you are unsure how a particular use interacts with these licenses, open an is
 - [SECURITY.md](SECURITY.md) — signing and reporting policy
 - [RELEASE_NOTES_v2.3.0.md](RELEASE_NOTES_v2.3.0.md) — what each release archive contains
 - [Documentation components](docs/DOCS_COMPONENTS.md) — the HTML and CSS kit used in this page
+- [Design system](DESIGN.md) — visual tokens, diagram rules, and asset credits
 - [PTPDA](docs/PTPDA.md) — the documentation architecture every project Markdown file follows

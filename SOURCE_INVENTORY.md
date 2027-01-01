@@ -145,7 +145,19 @@ flowchart LR
 
 **Source tree at a glance:**
 
-<img src="docs/assets/doc-repo-map.svg" alt="Open WSA Next repository map: src (Host C++20 and WinUI 3), OpenWsaSystemUI, guest, android, sepolicy, kernel, tools, scripts, packaging, and docs" width="100%" />
+```text
+src/                 C++20 host binaries: App, UI, Backend, Client, DeviceHost, Service, Recovery, MediaProxy, Proxy, Common
+OpenWsaSystemUI/     Java Android 15 SystemUI shell and host bridge (SystemUIApp.apk)
+guest/               framework/ (system_server JAR), hals/, init/, tools/, overlays/
+android/             Java bridge classes (WsaBridge)
+sepolicy/            Android 15 SELinux policy modules (CIL)
+kernel/              Linux 6.6 LTS kernel configuration fragment
+tools/               ROM packaging, OTA helpers, deployment scripts
+scripts/             installer, release matrix builder, hotfix tools
+packaging/           MSIX package manifest (AppxManifest.OpenWsa.xml)
+docs/                Markdown guides, brand and hero SVG parts, Jekyll site config
+.github/             issue and pull request templates, workflows
+```
 
 ---
 

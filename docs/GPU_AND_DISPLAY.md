@@ -6,9 +6,7 @@
   <img src="assets/logo-animated.svg" width="120" height="120" alt="Animated Open WSA Next logo" />
 </p>
 
-<img src="assets/display-pipeline.svg" alt="Open WSA Next display pipeline: Android app to SurfaceFlinger and hwcomposer.windows.so, to guest Vulkan or GLES, through gfxstream and virtio-gpu, to host DisplayHost Direct3D 11 and DirectComposition, to the Win32 window; with the five-step zero-rebuild live resize path and ANGLE and multi-GPU fallbacks" width="100%" />
-
-*The whole path at a glance. Details below.*
+*The whole path at a glance is drawn in Markdown in [The pipeline, step by step](#the-pipeline-step-by-step). Details below.*
 
 **In this guide**
 

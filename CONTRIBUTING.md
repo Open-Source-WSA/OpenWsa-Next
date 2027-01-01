@@ -85,13 +85,9 @@
 | `android/` | Java | Android-side bridge classes |
 | `sepolicy/` | SELinux CIL | Android 15 custom SELinux policy rules |
 | `tools/`, `scripts/`, `packaging/`, `kernel/` | PowerShell, Python, XML, config | ROM/OTA tooling, installer and release matrix, MSIX manifest, kernel fragment |
-| `docs/` | Markdown, SVG, Jekyll config | Guides, diagrams, and the Markdown-only GitHub Pages docs site |
+| `docs/` | Markdown, SVG parts, Jekyll config | Guides, Markdown-native diagrams, brand and hero SVGs, and the Markdown-only GitHub Pages docs site |
 
 For detailed per-module file and line counts, see [SOURCE_INVENTORY.md](SOURCE_INVENTORY.md). For how the pieces fit together at runtime, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-**Repository map:**
-
-<img src="docs/assets/doc-repo-map.svg" alt="Open WSA Next repository map: src (Host C++20 and WinUI 3), OpenWsaSystemUI, guest, android, sepolicy, kernel, tools, scripts, packaging, and docs" width="100%" />
 
 ---
 
@@ -194,12 +190,14 @@ The v2.3.0 baseline is 243 UI strings × 8 languages = 1,944 verified translatio
 - Verify every relative link resolves, and that facts match the source (ports, file names, package names, limits).
 - Do not add upstream individual developer names to docs. See the attribution rules in [NOTICE](NOTICE).
 - The documentation website is **Markdown-only**: GitHub Pages renders the `.md` files in `docs/` with Jekyll and a standard theme. Do not add hand-written site HTML, CSS, or JavaScript files; put safe HTML and fenced CSS examples inside Markdown instead. The component library is in [docs/DOCS_COMPONENTS.md](docs/DOCS_COMPONENTS.md).
-- The primary brand logo in every Markdown file is `docs/assets/logo-animated.svg` (from files in `docs/`, `assets/logo-animated.svg`). Do not add a second stacked logo in the hero.
+- **Architecture and flow diagrams are Markdown-native**: write them as fenced `mermaid` blocks (or ASCII maps and tables) with a one-sentence text alternative. Do not add or embed an SVG for a diagram.
+- **SVG files are brand and hero parts only**: `docs/assets/logo-animated.svg`, `docs/assets/brand/*`, `docs/assets/hero/*`, and the composed `docs/assets/docs-hero.svg`, following [DESIGN.md](DESIGN.md). The primary brand logo in every Markdown file is `docs/assets/logo-animated.svg` (from files in `docs/`, `assets/logo-animated.svg`). Do not add a second stacked logo in the hero.
+- Visual choices - color, type, diagrams, illustration parts - follow [DESIGN.md](DESIGN.md).
 
 **Documentation pull request checklist:**
 
 - [ ] The file follows its PTPDA document family and includes the required sections (see [docs/PTPDA.md](docs/PTPDA.md)).
-- [ ] Markdown preview on GitHub shows every component as intended.
+- [ ] Markdown preview on GitHub shows every component as intended; architecture and flow diagrams are Markdown-native with a text alternative, and SVG files are brand or hero parts.
 - [ ] All relative links resolve on GitHub and on the published GitHub Pages site; all `#anchor` links match a heading or `<a id="…">`.
 - [ ] Code fences carry a language tag (`powershell`, `cpp`, `c`, `java`, `json`, `xml`, `bash`, `text`, `mermaid`, `html`, `css`).
 - [ ] Facts match the source; every capability uses a canonical status label (`Available in v2.3.0`, `Planned / in progress`, `Research / evaluation`, `Not supported`).

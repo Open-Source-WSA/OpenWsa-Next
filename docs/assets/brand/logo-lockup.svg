@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="lk-title-id lk-desc-id">
+  <title id="lk-title-id">Open WSA Next — horizontal lockup</title>
+  <desc id="lk-desc-id">Horizontal Open WSA Next lockup on a dark rounded card: the three-panel logo mark with six app tiles on the left, a hairline divider, and on the right the eyebrow OPEN SOURCE - ANDROID 15 QPR2 - WINDOWS 11 x64, the title Open WSA Next, the tagline Android apps, native Windows windows, and the line Maintained by ITS Engineer - Apache-2.0 - github.com/Open-Source-WSA/Open-WSA-Next.</desc>
+  <defs>
+    <linearGradient id="wm-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090B0F"/>
+      <stop offset="1" stop-color="#06070A"/>
+    </linearGradient>
+    <radialGradient id="wm-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="wm-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="wm-title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="0.6" stop-color="#CFFAFE"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="wm-edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="lw-gradGreen" gradientUnits="userSpaceOnUse" x1="262" y1="360" x2="330" y2="744">
+      <stop offset="0" stop-color="#34D399"/>
+      <stop offset="0.45" stop-color="#10B981"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="lw-gradCyan" gradientUnits="userSpaceOnUse" x1="440" y1="318" x2="600" y2="800">
+      <stop offset="0" stop-color="#67E8F9"/>
+      <stop offset="0.3" stop-color="#22D3EE"/>
+      <stop offset="0.72" stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="lw-gradViolet" gradientUnits="userSpaceOnUse" x1="660" y1="380" x2="820" y2="740">
+      <stop offset="0" stop-color="#818CF8"/>
+      <stop offset="0.5" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <radialGradient id="lw-greenLight" gradientUnits="userSpaceOnUse" cx="270" cy="384" r="210">
+      <stop offset="0" stop-color="#D1FAE5" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#A7F3D0" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#A7F3D0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lw-cyanLight" gradientUnits="userSpaceOnUse" cx="410" cy="342" r="250">
+      <stop offset="0" stop-color="#ECFEFF" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#CFFAFE" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#CFFAFE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lw-violetLight" gradientUnits="userSpaceOnUse" cx="800" cy="400" r="200">
+      <stop offset="0" stop-color="#E0E7FF" stop-opacity="0.45"/>
+      <stop offset="0.6" stop-color="#C7D2FE" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#C7D2FE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lw-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lw-bottomShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.55" stop-color="#001428" stop-opacity="0"/>
+      <stop offset="1" stop-color="#001428" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="lw-rimGreen" gradientUnits="userSpaceOnUse" x1="246" y1="360" x2="436" y2="740">
+      <stop offset="0" stop-color="#D1FAE5" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#6EE7B7" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#065F46" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="lw-rimCyan" gradientUnits="userSpaceOnUse" x1="374" y1="318" x2="670" y2="800">
+      <stop offset="0" stop-color="#ECFEFF" stop-opacity="0.98"/>
+      <stop offset="0.4" stop-color="#A5F3FC" stop-opacity="0.55"/>
+      <stop offset="0.75" stop-color="#38BDF8" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#0369A1" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="lw-rimViolet" gradientUnits="userSpaceOnUse" x1="650" y1="380" x2="824" y2="740">
+      <stop offset="0" stop-color="#E0E7FF" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#A5B4FC" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#4C1D95" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="lw-sheen" gradientUnits="userSpaceOnUse" x1="-58" y1="0" x2="58" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lw-ambient" gradientUnits="userSpaceOnUse" cx="540" cy="540" r="400">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#22D3EE" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lw-groundShadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="lw-clipGreen"><rect x="246" y="364" width="190" height="372" rx="38"/></clipPath>
+    <clipPath id="lw-clipCyan"><rect x="374" y="320" width="296" height="476" rx="50"/></clipPath>
+    <clipPath id="lw-clipViolet"><rect x="650" y="384" width="174" height="352" rx="38"/></clipPath>
+    <filter id="lw-tileShadow" x="-40%" y="-35%" width="180%" height="190%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/>
+      <feOffset in="b" dx="0" dy="6" result="o"/>
+      <feFlood flood-color="#000000" flood-opacity="0.30" result="c"/>
+      <feComposite in="c" in2="o" operator="in" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="lw-winBlur" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <style>
+    .eyebrow { font-family: 'Cascadia Code', 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace; font-size: 12.5px; font-weight: 600; letter-spacing: 2.2px; fill: #67E8F9; }
+    .title { font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 82px; font-weight: 700; letter-spacing: -2.6px; fill: url(#wm-title); }
+    .tagline { font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 25px; font-weight: 600; letter-spacing: -0.3px; fill: #C7D2DE; }
+    .meta { font-family: 'Cascadia Code', 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace; font-size: 13px; font-weight: 500; fill: #6B7788; }
+    .lw-sheen { opacity: 0; }
+  </style>
+
+  <rect x="0" y="0" width="1200" height="440" rx="28" fill="url(#wm-bg)"/>
+  <rect x="0" y="0" width="1200" height="440" rx="28" fill="url(#wm-grid)"/>
+  <circle cx="1070" cy="70" r="340" fill="url(#wm-glow)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="438.5" rx="27.25" fill="none" stroke="url(#wm-edge)" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1200" height="440" rx="28" fill="none" stroke="#232830" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1200" height="2" fill="url(#wm-edge)"/>
+  <g transform="translate(6 -40) scale(0.52)">
+    <g class="lw-antenna">
+      <line x1="450" y1="336" x2="384" y2="254" stroke="#0E7490" stroke-width="20" stroke-linecap="round"/>
+      <line x1="588" y1="336" x2="654" y2="254" stroke="#0E7490" stroke-width="20" stroke-linecap="round"/>
+      <line x1="447" y1="330" x2="385" y2="253" stroke="#67E8F9" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+      <line x1="591" y1="330" x2="653" y2="253" stroke="#67E8F9" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+      <circle cx="384" cy="254" r="10" fill="#22D3EE"/>
+      <circle cx="654" cy="254" r="10" fill="#22D3EE"/>
+      <circle cx="381" cy="251" r="4" fill="#ECFEFF" opacity="0.8"/>
+      <circle cx="651" cy="251" r="4" fill="#ECFEFF" opacity="0.8"/>
+    </g>
+    <g class="lw-panels">
+      <!-- left green panel -->
+      <rect x="246" y="364" width="190" height="372" rx="38" fill="url(#lw-gradGreen)"/>
+      <g clip-path="url(#lw-clipGreen)">
+        <rect x="246" y="364" width="190" height="372" fill="url(#lw-greenLight)"/>
+        <rect x="246" y="364" width="190" height="372" fill="url(#lw-bottomShade)"/>
+        <rect x="262" y="380" width="158" height="62" rx="30" fill="url(#lw-glass)" opacity="0.55"/>
+      </g>
+      <rect x="247.25" y="365.25" width="187.5" height="369.5" rx="36.75" fill="none" stroke="url(#lw-rimGreen)" stroke-width="2.5"/>
+      <!-- right violet panel -->
+      <rect x="650" y="384" width="174" height="352" rx="38" fill="url(#lw-gradViolet)"/>
+      <g clip-path="url(#lw-clipViolet)">
+        <rect x="650" y="384" width="174" height="352" fill="url(#lw-violetLight)"/>
+        <rect x="650" y="384" width="174" height="352" fill="url(#lw-bottomShade)"/>
+        <rect x="666" y="400" width="142" height="58" rx="28" fill="url(#lw-glass)" opacity="0.5"/>
+      </g>
+      <rect x="651.25" y="385.25" width="171.5" height="349.5" rx="36.75" fill="none" stroke="url(#lw-rimViolet)" stroke-width="2.5"/>
+      <g class="lw-chev">
+        <path d="M718 516 L758 560 L718 604" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" opacity="0.94"/>
+        <path d="M718 516 L758 560 L718 604" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+      </g>
+      <!-- centre cyan panel -->
+      <rect x="374" y="320" width="296" height="476" rx="50" fill="url(#lw-gradCyan)"/>
+      <g clip-path="url(#lw-clipCyan)">
+        <rect x="374" y="320" width="296" height="476" fill="url(#lw-cyanLight)"/>
+        <rect x="374" y="320" width="296" height="476" fill="url(#lw-bottomShade)"/>
+        <rect x="394" y="338" width="256" height="74" rx="37" fill="url(#lw-glass)" opacity="0.6"/>
+        <g class="lw-sheen"><rect x="-58" y="300" width="116" height="520" fill="url(#lw-sheen)" transform="skewX(-16)"/></g>
+      </g>
+      <rect x="375.25" y="321.25" width="293.5" height="473.5" rx="48.75" fill="none" stroke="url(#lw-rimCyan)" stroke-width="2.5"/>
+      <!-- face: subtle shade underneath for depth -->
+      <g fill="#075985" opacity="0.28" transform="translate(0 5)">
+        <ellipse cx="470" cy="470" rx="23" ry="27"/>
+        <ellipse cx="590" cy="470" rx="23" ry="27"/>
+        <path d="M458 546 Q530 608 602 546" fill="none" stroke="#075985" stroke-width="19" stroke-linecap="round"/>
+      </g>
+      <g class="lw-eyes">
+        <ellipse class="lw-eye" cx="470" cy="470" rx="23" ry="27" fill="#FFFFFF"/>
+        <ellipse class="lw-eye" cx="590" cy="470" rx="23" ry="27" fill="#FFFFFF"/>
+      </g>
+      <path class="lw-smile" d="M458 546 Q530 608 602 546" fill="none" stroke="#FFFFFF" stroke-width="19" stroke-linecap="round"/>
+    </g>
+  <g id="lw-tiles">
+    <g transform="translate(152 282)">
+      <g class="lw-tile" style="--dx:204px;--dy:103px;--d:0.0s">
+        <g class="lw-bob" style="--bd:-0.00s">
+          <g filter="url(#lw-tileShadow)">
+            <rect x="-36" y="-36" width="72" height="72" rx="20" fill="#22D3EE"/>
+          </g>
+          <rect x="-36" y="-36" width="72" height="72" rx="20" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.5"/>
+          <path d="M-36 -16 A20 20 0 0 1 -16 -36 H16 A20 20 0 0 1 36 -16 V-18 H-36 Z" fill="#FFFFFF" opacity="0.18"/>
+          <path d="M-10 -15 L17 0 L-10 15 Z" fill="#FFFFFF"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(286 268)">
+      <g class="lw-tile" style="--dx:130px;--dy:111px;--d:0.18s">
+        <g class="lw-bob" style="--bd:-0.35s">
+          <g filter="url(#lw-tileShadow)">
+            <rect x="-36" y="-36" width="72" height="72" rx="20" fill="#F43F5E"/>
+          </g>
+          <rect x="-36" y="-36" width="72" height="72" rx="20" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.5"/>
+          <path d="M-36 -16 A20 20 0 0 1 -16 -36 H16 A20 20 0 0 1 36 -16 V-18 H-36 Z" fill="#FFFFFF" opacity="0.18"/>
+          <g fill="#FFFFFF"><circle cx="-9" cy="13" r="7"/><circle cx="11" cy="8" r="7"/><rect x="-14" y="-17" width="4.5" height="30" rx="2"/><rect x="6" y="-22" width="4.5" height="30" rx="2"/><path d="M-14 -17 L10.5 -22 L10.5 -12 L-14 -7 Z"/></g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(96 408)">
+      <g class="lw-tile" style="--dx:234px;--dy:34px;--d:0.1s">
+        <g class="lw-bob" style="--bd:-0.70s">
+          <g filter="url(#lw-tileShadow)">
+            <rect x="-36" y="-36" width="72" height="72" rx="20" fill="#22C55E"/>
+          </g>
+          <rect x="-36" y="-36" width="72" height="72" rx="20" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.5"/>
+          <path d="M-36 -16 A20 20 0 0 1 -16 -36 H16 A20 20 0 0 1 36 -16 V-18 H-36 Z" fill="#FFFFFF" opacity="0.18"/>
+          <g fill="#FFFFFF"><rect x="-19" y="-17" width="38" height="28" rx="11"/><path d="M-8 8 L-14 20 L2 9 Z"/></g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(222 398)">
+      <g class="lw-tile" style="--dx:165px;--dy:40px;--d:0.3s">
+        <g class="lw-bob" style="--bd:-1.05s">
+          <g filter="url(#lw-tileShadow)">
+            <rect x="-36" y="-36" width="72" height="72" rx="20" fill="#F59E0B"/>
+          </g>
+          <rect x="-36" y="-36" width="72" height="72" rx="20" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.5"/>
+          <path d="M-36 -16 A20 20 0 0 1 -16 -36 H16 A20 20 0 0 1 36 -16 V-18 H-36 Z" fill="#FFFFFF" opacity="0.18"/>
+          <g fill="#FFFFFF"><rect x="-22" y="-13" width="44" height="26" rx="13"/></g><g fill="#F59E0B"><rect x="-15" y="-2.5" width="12" height="4" rx="1.5"/><rect x="-11.5" y="-6" width="4" height="12" rx="1.5"/><circle cx="10" cy="-4" r="2.6"/><circle cx="15" cy="1.5" r="2.6"/></g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(112 534)">
+      <g class="lw-tile" style="--dx:226px;--dy:-35px;--d:0.24s">
+        <g class="lw-bob" style="--bd:-1.40s">
+          <g filter="url(#lw-tileShadow)">
+            <rect x="-36" y="-36" width="72" height="72" rx="20" fill="#6366F1"/>
+          </g>
+          <rect x="-36" y="-36" width="72" height="72" rx="20" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.5"/>
+          <path d="M-36 -16 A20 20 0 0 1 -16 -36 H16 A20 20 0 0 1 36 -16 V-18 H-36 Z" fill="#FFFFFF" opacity="0.18"/>
+          <g fill="#FFFFFF"><circle cx="-5" cy="-11" r="8.5"/><path d="M-21 16 C-21 3 -11 0 -5 0 C1 0 11 3 11 16 Z"/><circle cx="12" cy="-6" r="6"/><path d="M12 3 C14 3 21 5.5 21 16 L12 16 Z"/></g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(250 522)">
+      <g class="lw-tile" style="--dx:150px;--dy:-29px;--d:0.42s">
+        <g class="lw-bob" style="--bd:-1.75s">
+          <g filter="url(#lw-tileShadow)">
+            <rect x="-36" y="-36" width="72" height="72" rx="20" fill="#A855F7"/>
+          </g>
+          <rect x="-36" y="-36" width="72" height="72" rx="20" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.5"/>
+          <path d="M-36 -16 A20 20 0 0 1 -16 -36 H16 A20 20 0 0 1 36 -16 V-18 H-36 Z" fill="#FFFFFF" opacity="0.18"/>
+          <path d="M0 -21 C3 -8 8 -3 21 0 C8 3 3 8 0 21 C-3 8 -8 3 -21 0 C-8 -3 -3 -8 0 -21 Z" fill="#FFFFFF"/><circle cx="15" cy="-15" r="3" fill="#FFFFFF"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  </g>
+  <line x1="452" y1="88" x2="452" y2="352" stroke="#1E2732" stroke-width="1.5"/>
+  <g transform="translate(492 104)">
+    <rect x="0" y="0" width="6" height="14" rx="3" fill="#22D3EE"/>
+    <text x="16" y="12" class="eyebrow">OPEN SOURCE · ANDROID 15 QPR2 · WINDOWS 11 x64</text>
+  </g>
+  <text x="488" y="232" class="title">Open WSA Next</text>
+  <text x="492" y="282" class="tagline">Android apps, native Windows windows.</text>
+  <text x="492" y="328" class="meta">Maintained by ITS Engineer · Apache-2.0 · github.com/Open-Source-WSA/Open-WSA-Next</text>
+</svg>

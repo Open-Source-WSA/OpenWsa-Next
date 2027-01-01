@@ -22,7 +22,7 @@
 
 **भाषाएँ:** [English](README.md) · **हिन्दी** · [简体中文](README.zh-CN.md) · [Español](README.es.md)
 
-<img src="docs/assets/docs-hero.svg" alt="Open WSA Next बैनर: एक रीसाइज़ होने वाली Windows डेस्कटॉप विंडो में चलता Android ऐप, Android 15 QPR2, Linux 6.6 LTS और C++20 / WinUI 3 होस्ट पर आधारित" width="100%" />
+<img src="docs/assets/docs-hero.svg" alt="Open WSA Next हीरो बैनर: शीर्षक Open WSA Next, टैगलाइन Android apps, native Windows windows, आठ फ़ीचर चिप्स, एक हरा Android ऐप टाइल और एक लाइव Windows ऐप विंडो" width="100%" />
 
 **दस्तावेज़ देखें »** [शुरुआत करें](docs/START_HERE.md) · [इंस्टॉलेशन](docs/INSTALLATION.md) · [आर्किटेक्चर](docs/ARCHITECTURE.md) · [बिल्डिंग](docs/BUILDING.md)
 **बग मिला?** [बग रिपोर्ट करें](https://github.com/Open-Source-WSA/Open-WSA-Next/issues) · **कोई विचार है?** [फ़ीचर का अनुरोध करें](https://github.com/Open-Source-WSA/Open-WSA-Next/issues)
@@ -151,17 +151,42 @@
 
 ### विज़ुअल टूर
 
-एनिमेटेड आरेख और स्टैटिक मैप सिस्टम को गद्य से तेज़ समझाते हैं। ये स्व-निहित SVG हैं जिनका अपना गहरा कैनवास है, इसलिए लाइट और डार्क थीम दोनों में पढ़े जा सकते हैं।
+आरेख **Markdown-मूल के** (Mermaid) हैं, इसलिए वे सीधे इस रिपॉज़िटरी में रेंडर होते हैं, खोजे जा सकते हैं, और किसी छवि पर निर्भर नहीं करते। ब्रांड मार्क और हीरो आर्टवर्क अलग-अलग SVG हैं जो [`docs/assets/`](docs/assets/) में रखे हैं, पुन: प्रयोग योग्य हिस्सों में विभाजित हैं, और [डिज़ाइन सिस्टम](DESIGN.md) का पालन करते हैं।
 
-| आरेख | यह क्या दिखाता है |
-| :--- | :--- |
-| [<img src="docs/assets/architecture.svg" alt="सिस्टम आर्किटेक्चर आरेख" width="220" />](docs/assets/architecture.svg) | **सिस्टम आर्किटेक्चर** — हर होस्ट बाइनरी, Android गेस्ट कंपोनेंट, VM सीमा, और हर प्रवाह का लाइव चैनल। [अध्याय पढ़ें](docs/ARCHITECTURE.md)। |
-| [<img src="docs/assets/boot-flow.svg" alt="बूट अनुक्रम आरेख" width="220" />](docs/assets/boot-flow.svg) | **बूट अनुक्रम** — Open WSA Next शुरू करने से पहली ऐप विंडो तक आठ चरण, हर चरण की फ़ाइलों के साथ। |
-| [<img src="docs/assets/display-pipeline.svg" alt="डिस्प्ले पाइपलाइन आरेख" width="220" />](docs/assets/display-pipeline.svg) | **डिस्प्ले पाइपलाइन और लाइव रीसाइज़** — फ़्रेम आपके मॉनिटर तक कैसे पहुँचता है, रीसाइज़ पर ऐप रीस्टार्ट क्यों नहीं होता, और ANGLE व मल्टी-GPU फ़ॉलबैक। |
-| [<img src="docs/assets/recovery-flow.svg" alt="फ़्लैशिंग और रिकवरी प्रवाह आरेख" width="220" />](docs/assets/recovery-flow.svg) | **फ़्लैशिंग और रिकवरी प्रवाह** — पैकेज चयन, SHA-256 सत्यापन, रोलबैक स्नैपशॉट, पार्टीशन लेखन, बूट सत्यापन, और रोलबैक लूप। |
-| [<img src="docs/assets/doc-host-processes.svg" alt="होस्ट प्रोसेस, पोर्ट और चैनल आरेख" width="220" />](docs/assets/doc-host-processes.svg) | **होस्ट प्रोसेस, पोर्ट और चैनल** — पाँच Windows प्रोसेस, उनके पोर्ट और चैनल, और जिन गेस्ट हिस्सों से वे बात करते हैं। |
-| [<img src="docs/assets/doc-repo-map.svg" alt="रिपॉज़िटरी मैप आरेख" width="220" />](docs/assets/doc-repo-map.svg) | **रिपॉज़िटरी मैप** — हर स्रोत, बिल्ड, रिलीज़ और दस्तावेज़ फ़ोल्डर कहाँ जाता है। |
-| [<img src="docs/assets/docs-hero.svg" alt="Open WSA Next हीरो बैनर" width="220" />](docs/assets/docs-hero.svg) | **हीरो बैनर** — एक नज़र में उत्पाद का अवलोकन। |
+```mermaid
+flowchart LR
+    subgraph HOST["Windows 11 x64 होस्ट"]
+        UI["OpenWsaSettings.exe<br/>सेटिंग्स · विजेट · इंस्टॉलर"]
+        CLIENT["WsaClient.exe<br/>विंडो · इनपुट · ऑडियो"]
+        DEVICE["OpenWsaDeviceHost.exe<br/>वर्चुअल डिस्प्ले · gfxstream"]
+        SERVICE["OpenWsaService.exe<br/>HCS VM · VHDX · WFP/HCN"]
+        RECOVERY["OpenWsaRecovery.exe<br/>बूटलोडर · रिकवरी · fastbootd"]
+    end
+    subgraph GUEST["Hyper-V VM · Android 15 QPR2 (API 35) · Linux 6.6 LTS"]
+        FW["system_server · Zygote · OpenWsaSystemUI"]
+        GFX["SurfaceFlinger · hwcomposer.windows.so"]
+        STORE["VirtioFS · vsock · 9p"]
+    end
+    UI -->|"नेम्ड पाइप"| DEVICE
+    CLIENT -->|"नेम्ड पाइप"| DEVICE
+    CLIENT -->|"HvSocket प्रॉक्सी"| SERVICE
+    SERVICE -->|"बूट और स्टॉप"| GUEST
+    DEVICE -->|"virtio-gpu + gfxstream"| GFX
+    CLIENT -->|"TCP 58532 · vsock 22510 / 22511"| FW
+    SERVICE -->|"VirtioFS · HvSocket"| STORE
+```
+
+*पाठ्य विकल्प: `OpenWsaService.exe` Android 15 गेस्ट को बूट करता है, `OpenWsaDeviceHost.exe` `virtio-gpu` और gfxstream के ज़रिए फ़्रेम भेजता है, `WsaClient.exe` डेस्कटॉप विंडो और सिस्टम ब्रिज संभालता है, `OpenWsaSettings.exe` कॉन्फ़िगर और इंस्टॉल करता है, और `OpenWsaRecovery.exe` बूट मेनू, फ़्लैशिंग और रोलबैक संभालता है।*
+
+| आरेख | यह क्या समझाता है | कहाँ पढ़ें |
+| :--- | :--- | :--- |
+| **सिस्टम आर्किटेक्चर** | हर होस्ट बाइनरी, Android गेस्ट कंपोनेंट, VM सीमा, और हर प्रवाह का लाइव चैनल। | [आर्किटेक्चर](docs/ARCHITECTURE.md) |
+| **बूट अनुक्रम** | Open WSA Next शुरू करने से पहली ऐप विंडो तक आठ चरण, हर चरण की फ़ाइलों के साथ। | [आर्किटेक्चर: बूट अनुक्रम](docs/ARCHITECTURE.md#boot-sequence) |
+| **डिस्प्ले पाइपलाइन और लाइव रीसाइज़** | फ़्रेम आपके मॉनिटर तक कैसे पहुँचता है, रीसाइज़ पर ऐप रीस्टार्ट क्यों नहीं होता, और ANGLE व मल्टी-GPU फ़ॉलबैक। | [GPU और डिस्प्ले](docs/GPU_AND_DISPLAY.md) |
+| **फ़्लैशिंग और रिकवरी प्रवाह** | पैकेज चयन, SHA-256 सत्यापन, रोलबैक स्नैपशॉट, पार्टीशन लेखन, बूट सत्यापन, और रोलबैक लूप। | [फ़्लैशिंग और रिकवरी](docs/FLASHING_AND_RECOVERY.md) |
+| **होस्ट प्रोसेस, पोर्ट और चैनल** | पाँच Windows प्रोसेस, उनके पोर्ट और चैनल, और जिन गेस्ट हिस्सों से वे बात करते हैं। | [आर्किटेक्चर: प्रोसेस और भूमिकाएँ](docs/ARCHITECTURE.md#processes-folders-and-roles) |
+| **रिपॉज़िटरी मैप** | हर स्रोत, बिल्ड, रिलीज़ और दस्तावेज़ फ़ोल्डर कहाँ जाता है। | [आर्किटेक्चर: रिपॉज़िटरी मैप](docs/ARCHITECTURE.md#repository-map) |
+| **ब्रांड और हीरो आर्टवर्क** | एनिमेटेड लोगो, स्टैटिक ब्रांड हिस्से, और `docs-hero.svg` बनाने वाले चार हीरो हिस्से। | [डिज़ाइन सिस्टम](DESIGN.md) और [`docs/assets/`](docs/assets/) |
 
 <p align="right">(<a href="#readme-top">वापस ऊपर</a>)</p>
 
@@ -418,7 +443,7 @@ Open WSA Next दो सिस्टम हैं जो जानबूझक�
 | **योगदानकर्ता या अनुवादक** | [योगदान](CONTRIBUTING.md) | [अनुवाद नीति](docs/i18n/README.md) · [दस्तावेज़ कंपोनेंट](docs/DOCS_COMPONENTS.md) · [आचार संहिता](CODE_OF_CONDUCT.md) |
 
 - **पूरा दस्तावेज़ नक्शा:** [docs/README.md](docs/README.md)
-- **विज़ुअल अवलोकन:** [सिस्टम आर्किटेक्चर](docs/assets/architecture.svg) · [बूट अनुक्रम](docs/assets/boot-flow.svg) · [डिस्प्ले पाइपलाइन](docs/assets/display-pipeline.svg) · [फ़्लैशिंग और रिकवरी](docs/assets/recovery-flow.svg) · [होस्ट प्रोसेस](docs/assets/doc-host-processes.svg) · [रिपॉज़िटरी मैप](docs/assets/doc-repo-map.svg)
+- **विज़ुअल अवलोकन:** [आर्किटेक्चर](docs/ARCHITECTURE.md) · [बूट अनुक्रम](docs/ARCHITECTURE.md#boot-sequence) · [डिस्प्ले पाइपलाइन](docs/GPU_AND_DISPLAY.md) · [फ़्लैशिंग और रिकवरी](docs/FLASHING_AND_RECOVERY.md) · [होस्ट प्रोसेस](docs/ARCHITECTURE.md#processes-folders-and-roles) · [रिपॉज़िटरी मैप](docs/ARCHITECTURE.md#repository-map) · [डिज़ाइन सिस्टम](DESIGN.md)
 - **Markdown-आधारित दस्तावेज़ वेबसाइट:** GitHub Pages द्वारा `docs/` से Jekyll और मानक थीम के साथ बनाई गई — [docs/README.md](docs/README.md) या ऑनलाइन [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
 - **रिलीज़ नोट्स और इतिहास:** [RELEASE_NOTES_v2.3.0.md](RELEASE_NOTES_v2.3.0.md) · [CHANGELOG.md](CHANGELOG.md)
 - **कानूनी और सूची:** [NOTICE](NOTICE) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [SOURCE_INVENTORY.md](SOURCE_INVENTORY.md)
