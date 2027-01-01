@@ -60,4 +60,4 @@ foreach ($lf in $logCandidates) {
 
 $lines | Set-Content -Path $outFile -Encoding UTF8
 Write-Host "诊断报告已保存至桌面: $outFile" -ForegroundColor Green
-Write-Host "你可以检查无误后将其粘贴到 GitHub Issue: https://github.com/Open-Source-WSA/OpenWsa-Next/issues" -ForegroundColor Cyan
+Write-Host "你可以检查无误后将其粘贴到 GitHub Issue: https://github.com/Open-Source-WSA/Open-WSA-Next/issues" -ForegroundColor Cyan

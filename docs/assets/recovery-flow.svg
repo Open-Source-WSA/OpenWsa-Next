@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="rfTitle rfDesc" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
-  <title id="rfTitle">OpenWsa Next flashing and recovery flow</title>
-  <desc id="rfDesc">Six steps of flashing on OpenWsa Next: choose an openwsa-rom-v1 zip, VHDX partition image, raw or sparse img, or boot.img through the Recovery GUI, ADB sideload on port 58526 or fastboot on port 5554; verify every SHA-256 hash and size in manifest.json; snapshot affected partitions to the rollback store; convert images to dynamic VHDX and validate the boot image; write boot, system, vendor, system_ext and product with an unlocked bootloader; reboot and verify, with an automatic rollback loop on failure. Side panels list the boot menu, command line and sideload examples, lock-state rules, and recovery options when an update fails.</desc>
+  <title id="rfTitle">Open WSA Next flashing and recovery flow</title>
+  <desc id="rfDesc">Six steps of flashing on Open WSA Next: choose an openwsa-rom-v1 zip, VHDX partition image, raw or sparse img, or boot.img through the Recovery GUI, ADB sideload on port 58526 or fastboot on port 5554; verify every SHA-256 hash and size in manifest.json; snapshot affected partitions to the rollback store; convert images to dynamic VHDX and validate the boot image; write boot, system, vendor, system_ext and product with an unlocked bootloader; reboot and verify, with an automatic rollback loop on failure. Side panels list the boot menu, command line and sideload examples, lock-state rules, and recovery options when an update fails.</desc>
 
   <defs>
     <linearGradient id="rfBg" x1="0" y1="0" x2="1" y2="1">
@@ -55,7 +55,7 @@
   <rect x="8" y="8" width="1584" height="884" rx="22" fill="none" stroke="#14283f" stroke-width="1.5"/>
 
   <!-- header -->
-  <text x="42" y="46" class="title" font-size="30">OpenWsa Next — Flashing &amp; Recovery</text>
+  <text x="42" y="46" class="title" font-size="30">Open WSA Next — Flashing &amp; Recovery</text>
   <text x="42" y="72" class="meta" font-size="14">What happens when you flash a boot image, add-on or custom ROM — and how the rollback snapshot keeps a way back.</text>
   <g transform="translate(1150,24)">
     <rect x="0" y="0" width="410" height="30" rx="15" fill="#0d2138" stroke="#22496f"/>

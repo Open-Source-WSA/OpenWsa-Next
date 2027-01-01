@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="dpTitle dpDesc" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
-  <title id="dpTitle">OpenWsa Next display pipeline and live resize</title>
+  <title id="dpTitle">Open WSA Next display pipeline and live resize</title>
   <desc id="dpDesc">How one Android frame reaches a native Windows window: an Android app draws into a Surface, SurfaceFlinger and the hwcomposer HAL composite it, composer3 and gralloc/mapper allocate and present buffers, guest Vulkan or GLES over virtio-gpu sends frames to OpenWsaDeviceHost running gfxstream, WsaClient DisplayHost presents them in a monitor-ceiling DirectComposition swap chain clipped with SetClip, and Windows DWM composites the native window. A live-resize panel shows dragging a window edge, updating SetClip, sending Freeform bounds to Android at up to 40 Hz, reflowing in place without restart, and presenting the next frame. Fallback and multi-GPU panels explain Vulkan driver None with ANGLE and High performance, Power saving or a specific GPU selection.</desc>
 
   <defs>
@@ -51,7 +51,7 @@
   <rect x="8" y="8" width="1584" height="884" rx="22" fill="none" stroke="#14283f" stroke-width="1.5"/>
 
   <!-- header -->
-  <text x="40" y="46" class="title" font-size="30">OpenWsa Next — Display Pipeline &amp; Live Resize</text>
+  <text x="40" y="46" class="title" font-size="30">Open WSA Next — Display Pipeline &amp; Live Resize</text>
   <text x="40" y="72" class="meta" font-size="14">How one Android frame reaches a Windows window — and why dragging the window edge never restarts your app.</text>
   <g transform="translate(1286,24)">
     <rect x="0" y="0" width="274" height="30" rx="15" fill="#0d2138" stroke="#22496f"/>

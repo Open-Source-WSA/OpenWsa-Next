@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" width="1600" height="560" role="img" aria-labelledby="heroTitle heroDesc" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
-  <title id="heroTitle">OpenWsa Next — Android apps, native Windows windows</title>
-  <desc id="heroDesc">OpenWsa Next banner: the product name and tagline beside an illustration of an Android app running in a resizable Windows desktop window. Feature chips list Android 15 QPR2 (API 35), Linux 6.6 LTS, C++20 / WinUI 3, Windows 11 x64 and 8 UI languages plus Follow Windows. Animated traces run from an Android app tile into the window, and the window shows a live-resize handle.</desc>
+  <title id="heroTitle">Open WSA Next — Android apps, native Windows windows</title>
+  <desc id="heroDesc">Open WSA Next banner: the product name and tagline beside an illustration of an Android app running in a resizable Windows desktop window. Feature chips list Android 15 QPR2 (API 35), Linux 6.6 LTS, C++20 / WinUI 3, Windows 11 x64 and 8 UI languages plus Follow Windows. Animated traces run from an Android app tile into the window, and the window shows a live-resize handle.</desc>
 
   <defs>
     <linearGradient id="hBg" x1="0" y1="0" x2="1" y2="1">
@@ -79,7 +79,7 @@
 
   <!-- ============ LEFT: copy ============ -->
   <text x="68" y="92" class="eyebrow">OPEN-SOURCE ANDROID 15 SUBSYSTEM FOR WINDOWS 11</text>
-  <text x="64" y="192" font-size="94" font-weight="800" fill="url(#hTitle)" letter-spacing="-2">OpenWsa Next</text>
+  <text x="64" y="192" font-size="94" font-weight="800" fill="url(#hTitle)" letter-spacing="-2">Open WSA Next</text>
   <text x="68" y="246" class="tag" font-weight="600" fill="#d7e6f7">Android apps, native Windows windows.</text>
   <text x="68" y="284" class="lead">Run Android 15 apps in resizable desktop windows — with your GPU, your files,</text>
   <text x="68" y="308" class="lead">and your privacy under your control. No mandatory proprietary host components.</text>
@@ -111,7 +111,7 @@
     <circle cx="616" cy="408" r="4" fill="#a78bfa"/><text x="628" y="413" class="chipT">8 UI languages + Auto</text>
   </g>
 
-  <text x="68" y="500" class="foot">v2.3.0 baseline  ·  Maintained by ITS Engineer  ·  github.com/Open-Source-WSA/OpenWsa-Next</text>
+  <text x="68" y="500" class="foot">v2.3.0 baseline  ·  Maintained by ITS Engineer  ·  github.com/Open-Source-WSA/Open-WSA-Next</text>
 
   <!-- ============ RIGHT: window illustration ============ -->
   <!-- back card -->

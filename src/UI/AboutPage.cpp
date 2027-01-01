@@ -9,8 +9,8 @@ namespace OpenWsaSettings::UI
 {
     namespace
     {
-        constexpr wchar_t const* kGitHubRepoUrl = L"https://github.com/Open-Source-WSA/OpenWsa-Next";
-        constexpr wchar_t const* kGitHubIssuesUrl = L"https://github.com/Open-Source-WSA/OpenWsa-Next/issues";
+        constexpr wchar_t const* kGitHubRepoUrl = L"https://github.com/Open-Source-WSA/Open-WSA-Next";
+        constexpr wchar_t const* kGitHubIssuesUrl = L"https://github.com/Open-Source-WSA/Open-WSA-Next/issues";
 
         void OpenUrlInDefaultBrowser(wchar_t const* url)
         {
@@ -28,7 +28,7 @@ namespace OpenWsaSettings::UI
         {
             Controls::StackPanel mid;
             mid.Spacing(4.0);
-            mid.Children().Append(MakeTitleText(L"OpenWsa Next"));
+            mid.Children().Append(MakeTitleText(L"Open WSA Next"));
             mid.Children().Append(MakeSubtitleText(
                 openwsa::i18n::Tr(L"面向 Windows 的独立开源 Android 运行环境（Android 15 QPR2 · Linux 6.6 LTS · OpenWsaService / OpenWsaClient / OpenWsaSettings）")));
 
@@ -90,7 +90,7 @@ namespace OpenWsaSettings::UI
                 e.tabTitle = openwsa::i18n::Tr(L"关于");
                 e.title = openwsa::i18n::Tr(L"GitHub 开源仓库");
                 e.subtitle = openwsa::i18n::Tr(L"打开 OpenWsa GitHub 仓库（Star 与源码）");
-                e.keywords = ToLowerCopy(L"github star repo open source code open-source-wsa openwsa next itsengineer 仓库 开源 源码 星标");
+                e.keywords = ToLowerCopy(L"github star repo open source code open-source-wsa open wsa next itsengineer 仓库 开源 源码 星标");
                 e.glyph = L"\uE734";
                 e.targetElement = card;
                 outSearch->push_back(std::move(e));
@@ -140,11 +140,11 @@ namespace OpenWsaSettings::UI
             copyTb.Margin(Xaml::Thickness{ 0, kMediumMargin, 0, kSmallMargin });
             root.Children().Append(copyTb);
 
-            std::wstring verText = L"OpenWsa Next v2.3.0 (Android 15 QPR2 API 35 · WinUI 3 · Apache-2.0)";
+            std::wstring verText = L"Open WSA Next v2.3.0 (Android 15 QPR2 API 35 · WinUI 3 · Apache-2.0)";
             try
             {
                 auto ver = winrt::Windows::ApplicationModel::Package::Current().Id().Version();
-                verText = L"OpenWsa Next v2.3.0 (Package " + std::to_wstring(ver.Major) + L"." + std::to_wstring(ver.Minor) +
+                verText = L"Open WSA Next v2.3.0 (Package " + std::to_wstring(ver.Major) + L"." + std::to_wstring(ver.Minor) +
                           L"." + std::to_wstring(ver.Build) + L"." + std::to_wstring(ver.Revision) +
                           L" · Apache-2.0)";
             }

@@ -17,7 +17,7 @@ param(
 $ErrorActionPreference = 'Continue'
 Write-Host "=================================================================" -ForegroundColor Cyan
 Write-Host "  OpenWsa v2.3.0 Startup Hotfix Patch 1 / 启动问题急救补丁" -ForegroundColor Cyan
-Write-Host "  GitHub: https://github.com/Open-Source-WSA/OpenWsa-Next" -ForegroundColor Cyan
+Write-Host "  GitHub: https://github.com/Open-Source-WSA/Open-WSA-Next" -ForegroundColor Cyan
 Write-Host "=================================================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -166,4 +166,4 @@ if (-not $NoLaunch) {
 }
 Write-Host ""
 Write-Host "如果仍然无法启动，请运行同目录的 Collect-OpenWsa-Diag.ps1 生成诊断报告，" -ForegroundColor Cyan
-Write-Host "并提交到 GitHub Issues: https://github.com/Open-Source-WSA/OpenWsa-Next/issues" -ForegroundColor Cyan
+Write-Host "并提交到 GitHub Issues: https://github.com/Open-Source-WSA/Open-WSA-Next/issues" -ForegroundColor Cyan

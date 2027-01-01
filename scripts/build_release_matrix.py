@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 OpenWsa v2.3.0 Final Release Matrix Builder (Signed + Multi-Language + GitHub)
-Repository: https://github.com/Open-Source-WSA/OpenWsa-Next (Apache-2.0)
+Repository: https://github.com/Open-Source-WSA/Open-WSA-Next (Apache-2.0)
 
 Builds:
   1. OpenWSA-v2.3.0-Stock-x64.zip            (No-GMS + Stock Boot)
@@ -21,7 +21,7 @@ import zipfile
 from pathlib import Path
 
 VERSION = "v2.3.0"
-REPO_URL = "https://github.com/Open-Source-WSA/OpenWsa-Next"
+REPO_URL = "https://github.com/Open-Source-WSA/Open-WSA-Next"
 CERT_THUMBPRINT = "BA9CDD33F937F4DC41C05C72512557AAD21499E6"
 
 OUT_DIR = Path(r"F:\OpenWSA_Release_v2.3.0")
@@ -40,14 +40,14 @@ INSTALL_PS1 = r'''#Requires -RunAsAdministrator
 <#
 .SYNOPSIS
     OpenWsa v2.3.0 One-Click Installer (Certificate Trust + MSIX Registration)
-    GitHub: https://github.com/Open-Source-WSA/OpenWsa-Next
+    GitHub: https://github.com/Open-Source-WSA/Open-WSA-Next
 #>
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 Write-Host "=====================================================" -ForegroundColor Cyan
 Write-Host "  OpenWsa v2.3.0 Installer (Apache-2.0)" -ForegroundColor Cyan
-Write-Host "  https://github.com/Open-Source-WSA/OpenWsa-Next" -ForegroundColor Cyan
+Write-Host "  https://github.com/Open-Source-WSA/Open-WSA-Next" -ForegroundColor Cyan
 Write-Host "=====================================================" -ForegroundColor Cyan
 
 # 1. Trust CN=OpenWsa code-signing certificate
@@ -109,7 +109,7 @@ Start-Process -FilePath "explorer.exe" -ArgumentList "wsa-settings:"
 Start-Sleep -Seconds 1
 Start-Process -FilePath "explorer.exe" -ArgumentList "wsa://com.android.settings"
 Write-Host ""
-Write-Host "Done! OpenWsa v2.3.0 is installed. Star us on GitHub: https://github.com/Open-Source-WSA/OpenWsa-Next" -ForegroundColor Green
+Write-Host "Done! OpenWsa v2.3.0 is installed. Star us on GitHub: https://github.com/Open-Source-WSA/Open-WSA-Next" -ForegroundColor Green
 '''
 
 RUN_INSTALL_CMD = '''@echo off

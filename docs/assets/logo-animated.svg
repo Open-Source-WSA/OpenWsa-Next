@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="lwa-title lwa-desc">
-  <title id="lwa-title">OpenWsa Next — animated logo</title>
-  <desc id="lwa-desc">Animated vector version of the OpenWsa Next logo: three glossy Android-style panels (green left, cyan face in the centre with blinking eyes and a smile, violet right with a nudging chevron), two swaying antennae with travelling signal pulses, seven floating app icons, a warm sparkle trail and glass sheen sweeps.</desc>
+  <title id="lwa-title">Open WSA Next — animated logo</title>
+  <desc id="lwa-desc">Animated vector version of the Open WSA Next logo: three glossy Android-style panels (green left, cyan face in the centre with blinking eyes and a smile, violet right with a nudging chevron), two swaying antennae with travelling signal pulses, seven floating app icons, a warm sparkle trail and glass sheen sweeps.</desc>
 
   <defs>
     <!-- ====================== FILTERS ====================== -->
@@ -194,7 +194,7 @@
 
   <style>
     /* ============================================================
-       OpenWsa Next — animated logo
+       Open WSA Next — animated logo
        Motion vocabulary is taken only from the logo itself:
        the device floats, antennae sway and carry signal pulses,
        the glass panels catch light sweeps, the face blinks and

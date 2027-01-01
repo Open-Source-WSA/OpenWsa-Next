@@ -18,7 +18,7 @@
             Version="2.2.0.0"
             ProcessorArchitecture="x64" />
   <Properties>
-    <DisplayName>OpenWsa Next</DisplayName>
+    <DisplayName>Open WSA Next</DisplayName>
     <PublisherDisplayName>ITS Engineer</PublisherDisplayName>
     <Logo>Images\StoreLogo.png</Logo>
     <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
@@ -40,8 +40,8 @@
   </Resources>
   <Applications>
     <Application Id="App" Executable="WsaClient\WsaClient.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="OpenWsa Next"
-                          Description="OpenWsa Next Android 15 Subsystem for Windows"
+      <uap:VisualElements DisplayName="Open WSA Next"
+                          Description="Open WSA Next Android 15 Subsystem for Windows"
                           BackgroundColor="transparent"
                           Square150x150Logo="Images\MedTile.png"
                           Square44x44Logo="Images\AppList.png"
@@ -106,8 +106,8 @@
       </Extensions>
     </Application>
     <Application Id="SettingsApp" Executable="OpenWsaSettings\OpenWsaSettings.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="OpenWsa Next"
-                          Description="OpenWsa Next Settings"
+      <uap:VisualElements DisplayName="Open WSA Next"
+                          Description="Open WSA Next Settings"
                           Square150x150Logo="Images\MedTile.png"
                           Square44x44Logo="Images\AppList.png"
                           BackgroundColor="transparent">
