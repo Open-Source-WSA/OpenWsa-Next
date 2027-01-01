@@ -2,6 +2,8 @@
 
 This page collects common questions and fixes for **OpenWsa Next** on Windows 11 x64.
 
+> **New to OpenWsa Next?** Start with the [plain-language guide](START_HERE.md) for a non-developer overview and glossary.
+
 ## General
 
 ### What is OpenWsa Next?

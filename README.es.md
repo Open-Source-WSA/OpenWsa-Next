@@ -22,7 +22,11 @@ Continuación mantenida por la comunidad del proyecto OpenWsa.
 
 ## Descripción general
 
-**OpenWsa Next** es un subsistema **Android 15 QPR2 (API 35)** independiente y de código abierto para **Windows 11 x64**. Ejecuta Android en una máquina virtual ligera basada en Hyper-V y presenta las aplicaciones Android como ventanas nativas del escritorio de Windows.
+**OpenWsa Next** te permite ejecutar aplicaciones Android en un PC con Windows 11 en ventanas de escritorio normales y redimensionables, junto a tus aplicaciones de Windows.
+
+Técnicamente, es un subsistema **Android 15 QPR2 (API 35)** independiente y de código abierto para **Windows 11 x64**. Ejecuta Android en una máquina virtual ligera basada en Hyper-V y presenta las aplicaciones Android como ventanas nativas del escritorio de Windows.
+
+**¿Eres nuevo?** Lee la [guía en lenguaje sencillo](docs/START_HERE.md): explica qué es OpenWsa Next, qué descarga elegir, las tareas diarias, la seguridad y los términos comunes sin dar por hecho que eres desarrollador.
 
 El proyecto combina:
 
@@ -102,6 +106,7 @@ Verifica cada descarga con el archivo `SHA256SUMS.txt` correspondiente.
 
 | Documento | Contenido |
 | :--- | :--- |
+| [Empieza aquí](docs/START_HERE.md) | Guía en lenguaje sencillo: qué es, qué descarga elegir, tareas diarias, seguridad, glosario |
 | [Índice de documentación](docs/README.md) | Mapa completo de guías y política de idiomas |
 | [Instalación](docs/INSTALLATION.md) | Requisitos, configuración, actualizaciones y desinstalación |
 | [Arquitectura](docs/ARCHITECTURE.md) | Componentes de host e invitado, pila de VM y flujo de datos |

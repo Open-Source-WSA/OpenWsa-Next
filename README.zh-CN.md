@@ -22,7 +22,11 @@ OpenWsa 项目的社区维护延续版本。
 
 ## 概览
 
-**OpenWsa Next** 是一个独立、开源的 **Android 15 QPR2（API 35）** 子系统，面向 **Windows 11 x64**。它基于轻量级 Hyper-V 虚拟机运行 Android，并将 Android 应用以原生 Windows 桌面窗口的形式呈现。
+**OpenWsa Next** 让你在 Windows 11 电脑上以普通、可调整大小的桌面窗口运行 Android 应用，与你的 Windows 应用并排使用。
+
+从技术上讲，它是一个独立、开源的 **Android 15 QPR2（API 35）** 子系统，面向 **Windows 11 x64**。它基于轻量级 Hyper-V 虚拟机运行 Android，并将 Android 应用以原生 Windows 桌面窗口的形式呈现。
+
+**初次使用？** 请阅读[简明指南](docs/START_HERE.md) —— 用通俗语言说明 OpenWsa Next 是什么、该选哪个下载包、日常操作、安全事项和常见术语，无需开发背景也能看懂。
 
 项目由以下部分组成：
 
@@ -102,6 +106,7 @@ OpenWsa Next 由 **[ITS Engineer](https://github.com/itsengineer)** 在 **[Open-
 
 | 文档 | 内容 |
 | :--- | :--- |
+| [从这里开始](docs/START_HERE.md) | 简明指南：这是什么、如何选择下载包、日常操作、安全说明、术语表 |
 | [文档索引](docs/README.md) | 完整指南地图与语言政策 |
 | [安装](docs/INSTALLATION.md) | 系统要求、安装、更新与卸载 |
 | [架构](docs/ARCHITECTURE.md) | 宿主机与客户机组件、虚拟机栈与数据流 |

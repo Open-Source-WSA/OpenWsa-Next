@@ -2,6 +2,8 @@
 
 This guide covers a clean installation of OpenWsa Next on Windows 11 x64, first-run behavior, updates, and clean uninstall.
 
+> **New to OpenWsa Next?** Read the [plain-language guide](START_HERE.md) first for a simple overview, download chooser, and glossary.
+
 ## Requirements
 
 | Component | Minimum | Recommended |
