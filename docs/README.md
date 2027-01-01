@@ -338,17 +338,17 @@ These guides are plain `.md` files. On GitHub they rely on GitHub's support for 
     <td width="33%" valign="top">
       <h3>New here?</h3>
       <p>Start with the plain-language guide, then install.</p>
-      <p><a href="START_HERE.md">Start here →</a></p>
+      <p><a href="https://open-source-wsa.github.io/Open-WSA-Next/START_HERE.html">Start here →</a></p>
     </td>
     <td width="33%" valign="top">
       <h3>Building something?</h3>
       <p>Read the architecture and build the host in minutes.</p>
-      <p><a href="ARCHITECTURE.md">Architecture →</a></p>
+      <p><a href="https://open-source-wsa.github.io/Open-WSA-Next/ARCHITECTURE.html">Architecture →</a></p>
     </td>
     <td width="33%" valign="top">
       <h3>Writing docs?</h3>
       <p>Copy a component instead of inventing a layout.</p>
-      <p><a href="DOCS_COMPONENTS.md">Components →</a></p>
+      <p><a href="https://open-source-wsa.github.io/Open-WSA-Next/DOCS_COMPONENTS.html">Components →</a></p>
     </td>
   </tr>
 </table>

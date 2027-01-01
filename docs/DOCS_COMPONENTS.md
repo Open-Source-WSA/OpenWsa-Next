@@ -380,7 +380,7 @@ A full-width diagram uses the same idea with `width="100%"`:
     <td>
       <h4>Before you flash</h4>
       <p>Unlocking the bootloader <strong>wipes user data</strong>. Copy <code>LocalCache\userdata.vhdx</code> while Open WSA Next is stopped, or back up inside Android first.</p>
-      <p><a href="FLASHING_AND_RECOVERY.md#safety-checklist">Read the safety checklist →</a></p>
+      <p><a href="https://open-source-wsa.github.io/Open-WSA-Next/FLASHING_AND_RECOVERY.html#safety-checklist">Read the safety checklist →</a></p>
     </td>
   </tr>
 </table>
@@ -503,12 +503,12 @@ A full-width diagram uses the same idea with `width="100%"`:
     <td width="50%" valign="top">
       <h3>Real Windows windows</h3>
       <p>Every app gets its own resizable window with a title bar, taskbar entry, and Alt+Tab support.</p>
-      <p><a href="GPU_AND_DISPLAY.md">Display pipeline →</a></p>
+      <p><a href="https://open-source-wsa.github.io/Open-WSA-Next/GPU_AND_DISPLAY.html">Display pipeline →</a></p>
     </td>
     <td width="50%" valign="top">
       <h3>Zero-copy graphics</h3>
       <p>Guest Vulkan, ANGLE, and host Direct3D 11 share textures through WDDM NT handles.</p>
-      <p><a href="GPU_COMPATIBILITY_PLAN.md">GPU compatibility →</a></p>
+      <p><a href="https://open-source-wsa.github.io/Open-WSA-Next/GPU_COMPATIBILITY_PLAN.html">GPU compatibility →</a></p>
     </td>
   </tr>
 </table>
