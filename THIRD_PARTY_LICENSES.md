@@ -178,7 +178,7 @@ The documentation and repository templates also build on the work of other open-
 | :--- | :--- | :--- | :--- |
 | **Best-README-Template** | [othneildrew](https://github.com/othneildrew) | Unlicense | README structure inspired by it |
 
-> **README structure inspired by Best-README-Template by othneildrew, Unlicense. The documentation website uses the standard GitHub Pages `jekyll-theme-cayman` theme and contains no adapted third-party site template.**
+> **README structure inspired by Best-README-Template by othneildrew, Unlicense. The documentation website uses the standard GitHub Pages `jekyll-theme-slate` theme and contains no adapted third-party site template.**
 
 These credits apply only to the layout and structure of the documentation; they do not change the licensing of Open WSA Next source code, which remains Apache-2.0.
 
@@ -258,7 +258,7 @@ These credits apply only to the layout and structure of the documentation; they 
 
 ## 6. Summary and questions
 
-**The one-paragraph version:** everything in this repository is Apache-2.0 unless a file says otherwise. Release archives bundle other people's software under their own licenses: permissive open-source components (with license texts in `Licenses/`), the Linux kernel under GPL-2.0-only, Magisk under GPL-3.0-only when included, and optional proprietary Minimal GMS and Intel Houdini binaries in the specific archives that list them. The README structure is inspired by Best-README-Template (Unlicense), and the docs website uses the standard GitHub Pages Cayman theme with no adapted third-party site template.
+**The one-paragraph version:** everything in this repository is Apache-2.0 unless a file says otherwise. Release archives bundle other people's software under their own licenses: permissive open-source components (with license texts in `Licenses/`), the Linux kernel under GPL-2.0-only, Magisk under GPL-3.0-only when included, and optional proprietary Minimal GMS and Intel Houdini binaries in the specific archives that list them. The README structure is inspired by Best-README-Template (Unlicense), and the docs website uses the standard GitHub Pages Slate theme with no adapted third-party site template.
 
 **Licensing questions:**
 

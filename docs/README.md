@@ -1,17 +1,100 @@
 # Open WSA Next documentation
 
-**Welcome to the official documentation for Open WSA Next** — an independent, open-source **Android 15 QPR2 (API 35)** subsystem for **Windows 11 x64** that runs Android apps in normal, resizable desktop windows.
-
 <p align="center">
-  <img src="assets/logo-animated.svg" width="120" height="120" alt="Animated Open WSA Next logo" />
+  <img src="assets/logo-animated.svg" width="132" height="132" alt="Animated Open WSA Next logo" />
 </p>
 
-<img src="assets/docs-hero.svg" alt="Open WSA Next — Android apps, native Windows windows" width="100%" />
+<img src="assets/docs-hero.svg" alt="Open WSA Next — Android apps in native, resizable Windows desktop windows" width="100%" />
 
-This page is the map. Pick the path that matches who you are, and you will never have to guess which guide to read next. Every project Markdown file follows the **Premium Technical Product Documentation Architecture (PTPDA)** — see [PTPDA](PTPDA.md) for the standard and the reviewer checklist.
+**Welcome to the official documentation for Open WSA Next** — an independent, open-source **Android 15 QPR2 (API 35)** subsystem for **Windows 11 x64** (build 22000 or later) that runs Android apps in normal, resizable desktop windows. It is maintained by **ITS Engineer** and licensed under **Apache-2.0**.
+
+<p align="center">
+  <sub>Android 15 QPR2 (API 35) · Linux 6.6 LTS · Windows 11 x64 · C++20 / WinUI 3 · Apache-2.0</sub>
+</p>
+
+This page is the documentation home **and** the map. Pick the path that matches who you are, and you will never have to guess which guide to read next. Every project Markdown file follows the **Premium Technical Product Documentation Architecture (PTPDA)** — see [PTPDA](PTPDA.md) for the standard and the reviewer checklist.
+
+**This website is generated directly from Markdown.** GitHub Pages renders these `.md` files with Jekyll and a standard theme; there is no hand-written site HTML, CSS, or JavaScript. The same files render in the GitHub repository.
+
+> [!IMPORTANT]
+> **Release status:** the v2.3.0 packages are described in the [v2.3.0 release notes](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/RELEASE_NOTES_v2.3.0.md) and [Changelog](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CHANGELOG.md), but the archives have not yet been uploaded to the new repository's [Releases](https://github.com/Open-Source-WSA/Open-WSA-Next/releases) page.
 
 > [!TIP]
-> **In this guide:** you will find (1) a reading path for your role, (2) a complete index of every guide in the repository, (3) the visual assets and what each diagram shows, (4) the conventions every page follows, and (5) how the Markdown-only documentation website is built and published.
+> **In this guide:** (1) a quick start table, (2) the feature breakdown, (3) the architecture at a glance, (4) reading paths for your role, (5) the complete index of every guide, (6) the honest status roadmap, (7) compatibility limits, (8) visual assets, (9) conventions and baseline, and (10) how the Markdown-only website is built.
+
+---
+
+## Start here
+
+| If you are… | Start with | Then read |
+| :--- | :--- | :--- |
+| **A new user** | [Start here](START_HERE.md) — what the product is and what you need | [Installation](INSTALLATION.md) → [FAQ](FAQ.md) |
+| **Troubleshooting** | [FAQ and troubleshooting](FAQ.md) | [GPU and display](GPU_AND_DISPLAY.md) → [Logs to collect](INSTALLATION.md#logs-to-collect-before-reporting) |
+| **A power user or ROM builder** | [Flashing and recovery](FLASHING_AND_RECOVERY.md) | [Custom ROM guide](CUSTOM_ROM_GUIDE.md) → [GPU compatibility plan](GPU_COMPATIBILITY_PLAN.md) |
+| **A developer** | [Architecture](ARCHITECTURE.md) — the host/guest contract | [Building from source](BUILDING.md) → [Networking and bridges](NETWORKING_AND_BRIDGES.md) |
+| **A documentation writer** | [PTPDA](PTPDA.md) — the documentation architecture | [Documentation components](DOCS_COMPONENTS.md) → [Translations](i18n/README.md) |
+| **A translator** | [Documentation translations](i18n/README.md) | [Contributing](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CONTRIBUTING.md) |
+
+---
+
+## Feature breakdown
+
+<p><strong>Status:</strong> everything below is <strong>Available in v2.3.0</strong>. For planned and research work, see <a href="#what-is-shipped-what-is-planned-and-what-is-research">What is shipped, what is planned, and what is research</a>.</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Native Windows windows</h3>
+      <p>Each Android app runs in a resizable Windows window with a title bar, taskbar entry, and normal Alt+Tab behavior.</p>
+      <p><a href="https://open-source-wsa.github.io/Open-WSA-Next/ARCHITECTURE.html">How the host and guest fit together →</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Zero-rebuild live resize</h3>
+      <p>The virtual display is created once at the monitor's maximum size. Resizing clips and reflows the app in place.</p>
+      <p><a href="https://open-source-wsa.github.io/Open-WSA-Next/GPU_AND_DISPLAY.html">Display pipeline →</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Graphics with fallbacks</h3>
+      <p>Guest Vulkan and ANGLE feed a Direct3D 11 presenter that shares textures through WDDM NT handles, with multi-GPU selection and an ANGLE fallback.</p>
+      <p><a href="https://open-source-wsa.github.io/Open-WSA-Next/GPU_COMPATIBILITY_PLAN.html">GPU compatibility →</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Recovery built in</h3>
+      <p>A virtual bootloader, AOSP Recovery, fastbootd, a boot menu, and rollback snapshots ship with the product.</p>
+      <p><a href="https://open-source-wsa.github.io/Open-WSA-Next/FLASHING_AND_RECOVERY.html">Flashing and recovery →</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Private by default</h3>
+      <p>Windows Filtering Platform (WFP) isolation blocks host and LAN access by default. Local network access is an explicit switch.</p>
+      <p><a href="https://open-source-wsa.github.io/Open-WSA-Next/NETWORKING_AND_BRIDGES.html">Networking and bridges →</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Custom ROM packages</h3>
+      <p>The openwsa-rom-v1 format packages boot images, kernel modules, and properties for a repeatable install and rollback path.</p>
+      <p><a href="https://open-source-wsa.github.io/Open-WSA-Next/CUSTOM_ROM_GUIDE.html">Custom ROM guide →</a></p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Architecture at a glance
+
+<img src="assets/architecture.svg" alt="Open WSA Next architecture: host binaries, the Windows VM boundary, live channels, and the Android 15 guest" width="100%" />
+
+The host side has five cooperating processes: `OpenWsaSettings.exe` and the desktop widget, `WsaClient.exe`, `OpenWsaDeviceHost.exe`, `OpenWsaService.exe`, and `OpenWsaRecovery.exe`. They talk to the Android guest over HCS sockets, shared memory, vsock, and loopback ports. Read the full contract, boot sequence, storage layout, and security model in [Architecture](ARCHITECTURE.md).
+
+| Diagram | What it explains |
+| :--- | :--- |
+| [Host processes and channels](assets/doc-host-processes.svg) | Every host binary, the ports it owns, and the guest endpoints it reaches |
+| [Boot sequence](assets/boot-flow.svg) | The eight stages from launching the app to the first Android window |
+| [Display pipeline](assets/display-pipeline.svg) | How a frame travels from an Android app to a Windows window |
+| [Recovery and rollback](assets/recovery-flow.svg) | Verification, image preparation, partition writes, and rollback |
+| [Repository map](assets/doc-repo-map.svg) | Where each source, build, release, and documentation folder lives |
 
 **How the guides fit together:**
 
@@ -29,9 +112,24 @@ flowchart TD
     ARCH --> NET["NETWORKING_AND_BRIDGES<br/>WFP · ports · VirtioFS"]
     NET --> BT["BLUETOOTH_AND_WIFI_BRIDGE_PLAN<br/>host bridges · Stage 1F"]
     FAQ --> COMP["DOCS_COMPONENTS<br/>HTML + CSS in Markdown"]
+    COMP --> PTPDA["PTPDA<br/>documentation architecture"]
 ```
 
 *Solid arrows show the recommended reading order. Every guide is linked in the index below.*
+
+---
+
+## Current baseline
+
+| | |
+| :--- | :--- |
+| **Product version** | v2.3.0 (published 2026-11-29) |
+| **Android** | 15 QPR2 (API 35), `x86_64` guest with ARM binary translation in release bundles |
+| **Kernel** | Linux 6.6 LTS with [`kernel/openwsa_x86_64.fragment`](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/kernel/openwsa_x86_64.fragment) |
+| **Host** | C++20 / WinUI 3, Windows 11 x64 only (build 22000 or later) |
+| **Release matrix** | 7 packages: Stock, GMS, Magisk, GMS-Magisk, Boot-Tools, Addon-MinimalGMS, Addon-RemoveGMS |
+| **UI languages** | 8 plus Follow Windows: English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español |
+| **License** | Apache-2.0 for original source; see [THIRD_PARTY_LICENSES.md](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/THIRD_PARTY_LICENSES.md) |
 
 ---
 
@@ -64,6 +162,7 @@ flowchart TD
 | [Architecture](ARCHITECTURE.md) | The full host/guest contract: every component, the channels between them, data flows, storage, boot, and security. Start here. |
 | [Building from source](BUILDING.md) | Prerequisites, building the Windows host with MSBuild, building guest components with the Android NDK, kernel configuration, signing, and release packaging. |
 | [Source inventory](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/SOURCE_INVENTORY.md) | Modules, file counts, lines of code, build targets, and which source directory produces which binary. |
+| [PTPDA](PTPDA.md) | The documentation architecture: layers, document templates, diagram rules, feature status labels, and the developer documentation contract. |
 | [Documentation components](DOCS_COMPONENTS.md) | The copy-paste library of HTML and CSS that works inside GitHub Markdown — and what GitHub strips. |
 | [Contributing](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CONTRIBUTING.md) | Repository tour, coding rules, how to add a UI language, pull request expectations, and licensing. |
 | [Security policy](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/SECURITY.md) | Code-signing details, how to verify downloads, how to report a vulnerability privately, and the security model. |
@@ -86,7 +185,7 @@ Every Markdown guide in the repository, in one table. The **Language** column te
 
 | Guide | Audience | Language | What it covers |
 | :--- | :--- | :---: | :--- |
-| [docs/README.md](README.md) | Everyone | EN | This hub: reading paths, index, visual assets, conventions. |
+| [docs/README.md](./) | Everyone | EN | This hub and documentation home: reading paths, index, visuals, baseline, conventions. |
 | [docs/START_HERE.md](START_HERE.md) | New users | EN | The plain-language guide: what it is, what you need, which package, day-one tasks, safety, words you might hear. |
 | [docs/INSTALLATION.md](INSTALLATION.md) | New users | EN | Step-by-step installation, checksum and signature verification, first boot, updates, clean uninstall, troubleshooting. |
 | [docs/FAQ.md](FAQ.md) | Everyone | EN | Direct answers to real questions: startup errors, GPU fixes, Play Store, Magisk, networking, performance, reporting. |
@@ -99,7 +198,7 @@ Every Markdown guide in the repository, in one table. The **Language** column te
 | [docs/BLUETOOTH_AND_WIFI_BRIDGE_PLAN.md](BLUETOOTH_AND_WIFI_BRIDGE_PLAN.md) | Developers | EN | Host bridge design, Bluetooth modes, Wi-Fi mirroring, staged guest-side plan. |
 | [docs/ARCHITECTURE.md](ARCHITECTURE.md) | Developers | EN | Processes, source folders, channels, ports, boot sequence, storage, security, a ten-minute code tour. |
 | [docs/BUILDING.md](BUILDING.md) | Developers, contributors | EN | Host build, guest build, kernel, localization self-test, signing, release verification. |
-| [docs/PTPDA.md](PTPDA.md) | Writers, contributors | EN | Premium Technical Product Documentation Architecture: layers, document-family templates, diagrams, features, developer contract, review checklist. |
+| [docs/PTPDA.md](PTPDA.md) | Writers, contributors | EN | Premium Technical Product Documentation Architecture: layers, document-family templates, diagrams, feature status language, developer contract, review checklist. |
 | [docs/DOCS_COMPONENTS.md](DOCS_COMPONENTS.md) | Writers, contributors | EN | HTML and CSS inside Markdown: live examples, source, optional CSS tokens, accessibility, checklist. |
 | [docs/i18n/README.md](i18n/README.md) | Translators | EN | Translation policy, README language status, how to add or refresh a translation. |
 | [README.md](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/README.md) | Everyone | EN · HI · ZH-CN · ES | Product overview, package chooser, quick start, code showcase, roadmap. |
@@ -111,6 +210,36 @@ Every Markdown guide in the repository, in one table. The **Language** column te
 | [SOURCE_INVENTORY.md](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/SOURCE_INVENTORY.md) | Developers | EN | Module breakdown, language statistics, build targets, content policy. |
 | [THIRD_PARTY_LICENSES.md](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/THIRD_PARTY_LICENSES.md) | Everyone | EN | What Apache-2.0 covers, third-party licenses, optional proprietary binaries, template credits. |
 | [NOTICE](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/NOTICE) | Everyone | EN | Required copyright and attribution notices. |
+
+---
+
+## What is shipped, what is planned, and what is research
+
+| Status | Item | Details |
+| :--- | :--- | :--- |
+| **Available in v2.3.0** | Zero-rebuild live resize | The display is sized once at the monitor maximum; resizing never restarts the app. |
+| **Available in v2.3.0** | Multi-GPU selection | Choose the adapter used for rendering in Settings; see [GPU and display](GPU_AND_DISPLAY.md). |
+| **Available in v2.3.0** | 8-language UI and Follow Windows | English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español. |
+| **Available in v2.3.0** | 7-package release matrix | Stock, GMS, Magisk, GMS-Magisk, Boot-Tools, and two Recovery add-ons, signed with `CN=OpenWsa`. |
+| **Available in v2.3.0** | Built-in recovery stack | Virtual bootloader, AOSP Recovery, fastbootd, boot menu, and rollback snapshots. |
+| **Planned / in progress** | LineageOS Android 17 and 18 port | Planned against the OpenWsa virtual-hardware contract with GitHub Actions builds; no release date. |
+| **Planned / in progress** | AMD Radeon and Intel Arc improvements | Mixed-DPI and multi-monitor polish tracked in [GPU compatibility plan](GPU_COMPATIBILITY_PLAN.md). |
+| **Planned / in progress** | Bluetooth and Wi-Fi guest bridge, Stage 1F | Host-side bridges exist; guest-side integration is [still planned](BLUETOOTH_AND_WIFI_BRIDGE_PLAN.md). |
+| **Planned / in progress** | Camera, gamepad, and key mapping | No release date. |
+| **Planned / in progress** | Automated CI and reproducible builds | No release date. |
+| **Research only** | Windows on ARM64 host | Evaluated only; there is no ARM64 host build or release. |
+| **Research only** | Attestation inside the VM | Play Integrity and hardware-backed attestation are limited by virtualization; not promised. |
+
+The full roadmap, package table, and compatibility notes are in the [project README](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/README.md#roadmap).
+
+---
+
+## Compatibility and honest limits
+
+- **Host:** Windows 11 x64 (build 22000 or later) with virtualization enabled. Windows 10, 32-bit Windows, and ARM64 Windows hosts are **not supported**.
+- **VM limits:** Play Integrity or hardware-backed attestation, Widevine L1, and some anti-cheat systems may reject or degrade inside a virtual machine.
+- **Release availability:** v2.3.0 archives are still being prepared for this repository's Releases page; package names and sizes are documented in the [release notes](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/RELEASE_NOTES_v2.3.0.md).
+- **What is not supported:** Any feature not marked **Available in v2.3.0** is not shipped. Items marked planned, in progress, or research are not commitments or dates.
 
 ---
 
@@ -161,20 +290,6 @@ Every guide follows the same conventions so that a page you learn to read once i
   | `> [!WARNING]` | Something that can lose data or break an installation. |
 
 - **Three visual states** are used consistently for features: **Available in v2.3.0**, **Planned / research**, and **Not supported**. Anything not marked as available is not shipped.
-
----
-
-## Current baseline
-
-| | |
-| :--- | :--- |
-| **Product version** | v2.3.0 (published 2026-11-29) |
-| **Android** | 15 QPR2 (API 35), `x86_64` guest with ARM binary translation in release bundles |
-| **Kernel** | Linux 6.6 LTS with [`kernel/openwsa_x86_64.fragment`](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/kernel/openwsa_x86_64.fragment) |
-| **Host** | C++20 / WinUI 3, Windows 11 x64 only (build 22000 or later) |
-| **Release matrix** | 7 packages: Stock, GMS, Magisk, GMS-Magisk, Boot-Tools, Addon-MinimalGMS, Addon-RemoveGMS |
-| **UI languages** | 8 plus Follow Windows: English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español |
-| **License** | Apache-2.0 for original source; see [THIRD_PARTY_LICENSES.md](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/THIRD_PARTY_LICENSES.md) |
 
 ---
 
@@ -293,12 +408,12 @@ These guides are plain `.md` files. On GitHub they rely on GitHub's support for 
 
 ## Markdown-only documentation website
 
-The [`docs/`](index.md) folder is published as a Markdown-only website by GitHub Pages:
+The `docs/` folder is published as a Markdown-only website by GitHub Pages:
 
-- **[Open the documentation home](index.md)** — hero, feature breakdown, architecture at a glance, roadmap status, compatibility limits, and links to every guide.
-- **One source, two outputs:** GitHub renders the `.md` files in the repository; GitHub Pages renders the same files with Jekyll and the standard `jekyll-theme-cayman` theme. There are no hand-written website `.html`, `.css`, or `.js` files — only Markdown, SVG/PNG assets, and [`_config.yml`](_config.yml).
-- Jekyll renders every Markdown page, converts relative `.md` links to `.html`, extracts titles from the first heading, and generates the sitemap. Links to repository-root files use full GitHub URLs so they resolve on both outputs.
-- All site asset paths are relative, so the site works from the project subpath `/Open-WSA-Next/`. The theme and assets make no third-party font, CSS, or JavaScript requests.
+- **Open the documentation home** — this page: hero, feature breakdown, architecture at a glance, roadmap status, compatibility limits, and links to every guide.
+- **One source, two outputs:** GitHub renders the `.md` files in the repository; GitHub Pages renders the same files with Jekyll and the standard `jekyll-theme-slate` theme. There are no hand-written website `.html`, `.css`, or `.js` files — only Markdown, SVG/PNG assets, and `docs/_config.yml`.
+- Jekyll renders every Markdown page, rewrites relative `.md` links, extracts titles from the first heading, and generates the sitemap. Links to repository-root files use full GitHub URLs so they resolve on both outputs.
+- All site asset paths are relative, so the site works from the project subpath `/Open-WSA-Next/`. The README document is published as the site index.
 - Publishing settings: **Settings → Pages → Source: Deploy from a branch → `main` → `/docs`**.
 - Online at [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/).
 

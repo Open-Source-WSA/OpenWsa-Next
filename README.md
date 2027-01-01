@@ -419,7 +419,7 @@ Every guide in this repository explains its concepts next to the real code. Star
 
 - **Full documentation map:** [docs/README.md](docs/README.md)
 - **Visual overviews:** [system architecture](docs/assets/architecture.svg) · [boot sequence](docs/assets/boot-flow.svg) · [display pipeline](docs/assets/display-pipeline.svg) · [flashing and recovery](docs/assets/recovery-flow.svg) · [host processes](docs/assets/doc-host-processes.svg) · [repository map](docs/assets/doc-repo-map.svg)
-- **Markdown-only documentation website:** built from `docs/` by GitHub Pages with Jekyll and a standard theme — [docs/index.md](docs/index.md) or online at [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
+- **Markdown-only documentation website:** built from `docs/` by GitHub Pages with Jekyll and a standard theme — [docs/README.md](docs/README.md) or online at [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
 - **Release notes and history:** [RELEASE_NOTES_v2.3.0.md](RELEASE_NOTES_v2.3.0.md) · [CHANGELOG.md](CHANGELOG.md)
 - **Legal and inventory:** [NOTICE](NOTICE) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [SOURCE_INVENTORY.md](SOURCE_INVENTORY.md)
 

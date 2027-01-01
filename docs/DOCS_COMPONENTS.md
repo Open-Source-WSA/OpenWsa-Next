@@ -1476,7 +1476,7 @@ These classes are defined by the optional CSS snippets on this page. They have n
 
 ### How a page loads its stylesheet
 
-GitHub strips `<link>` and `<style>` from Markdown, and this repository intentionally ships no hand-written site HTML, CSS, or JavaScript: GitHub Pages renders `docs/*.md` with Jekyll and `jekyll-theme-cayman`. The `ow-*` rules in this guide are optional copyable CSS for your own renderer. A minimal host page that links a stylesheet you control looks like this (example only — this file is not part of the repository):
+GitHub strips `<link>` and `<style>` from Markdown, and this repository intentionally ships no hand-written site HTML, CSS, or JavaScript: GitHub Pages renders `docs/*.md` with Jekyll and `jekyll-theme-slate`. The `ow-*` rules in this guide are optional copyable CSS for your own renderer. A minimal host page that links a stylesheet you control looks like this (example only — this file is not part of the repository):
 
 ```html
 <!DOCTYPE html>
@@ -1556,7 +1556,7 @@ Before you open a documentation pull request:
 
 ## Related guides
 
-- [Documentation home](index.md) — the Markdown-only docs website rendered by GitHub Pages
+- [Documentation home](README.md) — the Markdown-only docs website rendered by GitHub Pages
 - [PTPDA](PTPDA.md) — the documentation architecture this page supports
 - [Documentation hub](README.md) — every guide, organized by audience
 - [Translation policy](i18n/README.md) — how README translations are maintained

@@ -419,7 +419,7 @@ Open WSA Next दो सिस्टम हैं जो जानबूझक�
 
 - **पूरा दस्तावेज़ नक्शा:** [docs/README.md](docs/README.md)
 - **विज़ुअल अवलोकन:** [सिस्टम आर्किटेक्चर](docs/assets/architecture.svg) · [बूट अनुक्रम](docs/assets/boot-flow.svg) · [डिस्प्ले पाइपलाइन](docs/assets/display-pipeline.svg) · [फ़्लैशिंग और रिकवरी](docs/assets/recovery-flow.svg) · [होस्ट प्रोसेस](docs/assets/doc-host-processes.svg) · [रिपॉज़िटरी मैप](docs/assets/doc-repo-map.svg)
-- **Markdown-आधारित दस्तावेज़ वेबसाइट:** GitHub Pages द्वारा `docs/` से Jekyll और मानक थीम के साथ बनाई गई — [docs/index.md](docs/index.md) या ऑनलाइन [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
+- **Markdown-आधारित दस्तावेज़ वेबसाइट:** GitHub Pages द्वारा `docs/` से Jekyll और मानक थीम के साथ बनाई गई — [docs/README.md](docs/README.md) या ऑनलाइन [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
 - **रिलीज़ नोट्स और इतिहास:** [RELEASE_NOTES_v2.3.0.md](RELEASE_NOTES_v2.3.0.md) · [CHANGELOG.md](CHANGELOG.md)
 - **कानूनी और सूची:** [NOTICE](NOTICE) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [SOURCE_INVENTORY.md](SOURCE_INVENTORY.md)
 

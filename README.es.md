@@ -419,7 +419,7 @@ Cada guía de este repositorio explica sus conceptos junto al código real. Empi
 
 - **Mapa completo de la documentación:** [docs/README.md](docs/README.md)
 - **Resúmenes visuales:** [arquitectura del sistema](docs/assets/architecture.svg) · [secuencia de arranque](docs/assets/boot-flow.svg) · [tubería de visualización](docs/assets/display-pipeline.svg) · [flasheo y recuperación](docs/assets/recovery-flow.svg) · [procesos del anfitrión](docs/assets/doc-host-processes.svg) · [mapa del repositorio](docs/assets/doc-repo-map.svg)
-- **Sitio web de documentación solo Markdown:** generado desde `docs/` por GitHub Pages con Jekyll y un tema estándar — [docs/index.md](docs/index.md) o en línea en [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
+- **Sitio web de documentación solo Markdown:** generado desde `docs/` por GitHub Pages con Jekyll y un tema estándar — [docs/README.md](docs/README.md) o en línea en [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
 - **Notas de la versión e historial:** [RELEASE_NOTES_v2.3.0.md](RELEASE_NOTES_v2.3.0.md) · [CHANGELOG.md](CHANGELOG.md)
 - **Legal e inventario:** [NOTICE](NOTICE) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [SOURCE_INVENTORY.md](SOURCE_INVENTORY.md)
 

@@ -419,7 +419,7 @@ Open WSA Next 是两个系统通过一份刻意保持小巧的契约对话。先
 
 - **完整文档地图：** [docs/README.md](docs/README.md)
 - **视觉概览：** [系统架构](docs/assets/architecture.svg) · [启动顺序](docs/assets/boot-flow.svg) · [显示管线](docs/assets/display-pipeline.svg) · [刷写与恢复](docs/assets/recovery-flow.svg) · [宿主进程](docs/assets/doc-host-processes.svg) · [仓库地图](docs/assets/doc-repo-map.svg)
-- **纯 Markdown 文档网站：** 由 GitHub Pages 使用 Jekyll 和标准主题从 `docs/` 生成——[docs/index.md](docs/index.md) 或在线访问 [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
+- **纯 Markdown 文档网站：** 由 GitHub Pages 使用 Jekyll 和标准主题从 `docs/` 生成——[docs/README.md](docs/README.md) 或在线访问 [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
 - **发布说明与历史：** [RELEASE_NOTES_v2.3.0.md](RELEASE_NOTES_v2.3.0.md) · [CHANGELOG.md](CHANGELOG.md)
 - **法律与清单：** [NOTICE](NOTICE) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [SOURCE_INVENTORY.md](SOURCE_INVENTORY.md)
 

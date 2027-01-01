@@ -36,9 +36,9 @@ flowchart TD
 | Layer | Question it answers | Primary artifacts | Where it appears |
 | :--- | :--- | :--- | :--- |
 | **L0 — Hero and orientation** | What is this page, who is it for, and where do I start? | Animated logo, H1, one-sentence pitch, status line, "In this guide" | Every product, guide, policy, and release document |
-| **L1 — Product context** | What is Open WSA Next, what baseline is documented, and what is out of scope? | Product overview, current baseline table, audience paths | [README](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/README.md), [docs home](index.md), [START_HERE](START_HERE.md), [Documentation hub](README.md) |
+| **L1 — Product context** | What is Open WSA Next, what baseline is documented, and what is out of scope? | Product overview, current baseline table, audience paths | [README](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/README.md), [docs home](README.md), [START_HERE](START_HERE.md), [Documentation hub](README.md) |
 | **L2 — Architecture and systems** | How do the host, the VM, and the Android guest fit together? | SVG diagrams, Mermaid flowcharts with text alternatives, component and channel tables | [ARCHITECTURE](ARCHITECTURE.md), [GPU_AND_DISPLAY](GPU_AND_DISPLAY.md), [NETWORKING_AND_BRIDGES](NETWORKING_AND_BRIDGES.md) |
-| **L3 — Feature breakdown** | What is actually shipped, what is planned or research, and what are the limits? | Status tables using the four canonical labels, capability comparisons | Root READMEs, [docs home](index.md), [GPU_COMPATIBILITY_PLAN](GPU_COMPATIBILITY_PLAN.md), [BLUETOOTH_AND_WIFI_BRIDGE_PLAN](BLUETOOTH_AND_WIFI_BRIDGE_PLAN.md), [RELEASE_NOTES_v2.3.0](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/RELEASE_NOTES_v2.3.0.md) |
+| **L3 — Feature breakdown** | What is actually shipped, what is planned or research, and what are the limits? | Status tables using the four canonical labels, capability comparisons | Root READMEs, [docs home](README.md), [GPU_COMPATIBILITY_PLAN](GPU_COMPATIBILITY_PLAN.md), [BLUETOOTH_AND_WIFI_BRIDGE_PLAN](BLUETOOTH_AND_WIFI_BRIDGE_PLAN.md), [RELEASE_NOTES_v2.3.0](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/RELEASE_NOTES_v2.3.0.md) |
 | **L4 — Developer documentation** | Where is the contract in source, how do I build it, and how do I extend it? | Source path references, real code excerpts, ports, schemas, build and test commands | [ARCHITECTURE](ARCHITECTURE.md), [BUILDING](BUILDING.md), [CUSTOM_ROM_GUIDE](CUSTOM_ROM_GUIDE.md), [CONTRIBUTING](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CONTRIBUTING.md) |
 | **L5 — Operations and trust** | How do I install, verify, recover, troubleshoot, and report securely? | Step-by-step procedures, verification commands, rollback, diagnostics, security model | [INSTALLATION](INSTALLATION.md), [FLASHING_AND_RECOVERY](FLASHING_AND_RECOVERY.md), [FAQ](FAQ.md), [SECURITY](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/SECURITY.md) |
 | **L6 — Reference and governance** | What do the terms mean, what changed, who owns decisions, and how do I contribute? | Glossary, changelog, roadmap, policies, templates, legal notices, related links | [GLOSSARY](GLOSSARY.md), [CHANGELOG](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CHANGELOG.md), [CONTRIBUTING](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CONTRIBUTING.md), [THIRD_PARTY_LICENSES](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/THIRD_PARTY_LICENSES.md) |
@@ -51,7 +51,7 @@ PTPDA is a shared architecture, not a single rigid template. Every Markdown file
 
 ### 1. Product and landing documents
 
-Examples: root `README.md` and translations, [docs home](index.md), [START_HERE](START_HERE.md), [Documentation hub](README.md).
+Examples: root `README.md` and translations, [docs home](README.md), [START_HERE](START_HERE.md), [Documentation hub](README.md).
 
 | Order | Section | What it must contain |
 | :---: | :--- | :--- |
@@ -128,7 +128,7 @@ Every capability named in a project Markdown file must use one of four canonical
 | **Research / evaluation** | Being investigated; may never ship | State the open question and the current limitation |
 | **Not supported** | Deliberately unsupported or blocked | State the reason or workaround, for example Windows 10, 32-bit, or ARM64 hosts |
 
-A feature breakdown table normally has these columns: **Status**, **Capability**, **What it does**, and **Where to read more**. [docs home](index.md#what-is-shipped-what-is-planned-and-what-is-research) and [README](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/README.md#roadmap) follow this pattern.
+A feature breakdown table normally has these columns: **Status**, **Capability**, **What it does**, and **Where to read more**. [docs home](README.md#what-is-shipped-what-is-planned-and-what-is-research) and [README](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/README.md#roadmap) follow this pattern.
 
 ---
 
