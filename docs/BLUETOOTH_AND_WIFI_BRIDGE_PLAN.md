@@ -1,6 +1,13 @@
 # Bluetooth and Wi-Fi host bridge plan
 
-Status: **Host-side `HostBluetoothBridge` (vsock:22510) and `HostWifiBridge` (vsock:22511) are implemented and verified on live hardware** (`/W4 /WX`, 0 warnings, 0 errors; host network uplink untouched).
+**Status:** **Host-side `HostBluetoothBridge` (vsock `22510`) and `HostWifiBridge` (vsock `22511`) are implemented and verified on live hardware** (`/W4 /WX`, 0 warnings, 0 errors; host network uplink untouched).
+
+This page is the design and delivery record for bringing Windows Bluetooth and Wi-Fi into Android apps. The host bridges are done; the guest-side HAL and daemon, and the Settings toggles that opt into advanced modes, are planned in Stage 1F. For the user-facing summary, see [Networking and bridges](NETWORKING_AND_BRIDGES.md).
+
+> [!NOTE]
+> Until Stage 1F lands, Android's Bluetooth stack runs on the AOSP simulated HAL (`/vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim`), and the host bridges can be exercised directly with `WsaClient.exe --test-bridges` and `WsaClient.exe --self-test`.
+
+---
 
 ## 1. Baseline
 
@@ -21,7 +28,7 @@ Windows and Android share the same Bluetooth adapter simultaneously, so headphon
 
 ```text
 Android App (BluetoothManager / GATT / RFCOMM / Audio)
-  -> OpenWSA Bluetooth HAL (android.hardware.bluetooth@1.1-service.openwsa / AIDL)
+  -> OpenWsa Bluetooth HAL (android.hardware.bluetooth@1.1-service.openwsa / AIDL)
        -> HvSocket VSOCK channel: port 22510, length-prefixed HCI/binary bridge
 Windows OpenWsaClient / OpenWsaService (HostBluetoothBridge)
   -> WinRT Windows.Devices.Bluetooth.Advertisement (BLE scan/advertise)
@@ -30,7 +37,7 @@ Windows OpenWsaClient / OpenWsaService (HostBluetoothBridge)
   -> Audio routing integration (WASAPI endpoint, A2DP/HFP device state and metadata)
 ```
 
-Why Mode A first:
+Why Mode A comes first:
 
 - Does not disconnect existing Windows Bluetooth headphones, mice, or keyboards.
 - Works with standard Windows laptop/desktop Bluetooth adapters (Intel, Realtek, Qualcomm, MediaTek) with no custom kernel driver or WinUSB swap.
@@ -38,7 +45,7 @@ Why Mode A first:
 
 ### Mode B — Exclusive raw HCI / virtio-BT passthrough (optional power-user mode)
 
-For users with a dedicated USB Bluetooth dongle (or who choose to dedicate the radio to Android) and need raw L2CAP/BLE advertising/proprietary HCI packets:
+For users with a dedicated USB Bluetooth dongle (or who choose to dedicate the radio to Android) and need raw L2CAP/BLE advertising or proprietary HCI packets:
 
 ```text
 Android Bluetooth stack (Fluoride / Gabeldorsche)
@@ -46,7 +53,7 @@ Android Bluetooth stack (Fluoride / Gabeldorsche)
        -> OpenWsaService (WinUSB / USB-HCI bridge -> dedicated USB BT dongle)
 ```
 
-Reuses `VirtioPciTransport` (`src/Service/VirtioPciTransport.{h,cpp}`) with `VirtioDeviceId() = 40` (`VIRTIO_ID_BT`, PCI `0x1068`) and kernel options `CONFIG_BT=y`, `CONFIG_BT_VIRTIO=y` (or `CONFIG_BT_VHCI=y`).
+This reuses `VirtioPciTransport` (`src/Service/VirtioPciTransport.{h,cpp}`) with `VirtioDeviceId() = 40` (`VIRTIO_ID_BT`, PCI `0x1068`) and kernel options `CONFIG_BT=y`, `CONFIG_BT_VIRTIO=y` (or `CONFIG_BT_VHCI=y`).
 
 ## 3. Host Wi-Fi mirroring and bidirectional networking (opt-in)
 
@@ -59,12 +66,12 @@ Designed as opt-in toggles in `OpenWsaSettings → System / Advanced Networking`
 
 ### 3.2 Bidirectional internal ↔ external networking (opt-in)
 
-1. **Internal → external (Android accesses Windows host and LAN):**
-   - Default NAT (`HcnNetworkManager`): Android reaches the internet and host gateway.
-   - Optional `LocalNetworkAccess` + host loopback reflection: routes LAN subnets and forwards selected host services via HvSocket bridge (opt-in loopback allowlist). Optional mDNS (`224.0.0.251:5353`) / SSDP (`239.255.255.250:1900`) relay for Cast/DLNA/printers/smart devices.
+1. **Internal → external (Android accesses the Windows host and LAN):**
+   - Default NAT (`HcnNetworkManager`): Android reaches the internet and the host gateway.
+   - Optional `LocalNetworkAccess` + host loopback reflection: routes LAN subnets and forwards selected host services via the HvSocket bridge (opt-in loopback allowlist). Optional mDNS (`224.0.0.251:5353`) / SSDP (`239.255.255.250:1900`) relay for Cast/DLNA/printers/smart devices.
 2. **External → internal (Windows and LAN access Android services):**
    - **Loopback mode (default, safe):** ADB (`127.0.0.1:58526`) and user-configured port rules bind strictly to `127.0.0.1` / `[::1]` and relay over HvSocket.
-   - **LAN / mirrored mode (opt-in):** user enables `ExposePortsToLan` (per-port rules) or `MirroredNetworkingMode` (shared IPv4/IPv6 space via HCN mirrored endpoint + Windows Firewall allowlist rules). All exposed rules remain visible and revocable in `OpenWsaSettings`.
+   - **LAN / mirrored mode (opt-in):** user enables `ExposePortsToLan` (per-port rules) or `MirroredNetworkingMode` (shared IPv4/IPv6 space via an HCN mirrored endpoint + Windows Firewall allowlist rules). All exposed rules remain visible and revocable in `OpenWsaSettings`.
 
 ## 4. Delivery order
 
@@ -75,3 +82,10 @@ Designed as opt-in toggles in `OpenWsaSettings → System / Advanced Networking`
    - Wired into `VmHostSession` lifecycle, `OpenWsaClient.exe --self-test`, and `OpenWsaClient.exe --test-bridges`.
 3. **Stage 1F (guest-side HAL/daemon and Settings UI — planned):**
    - Build Android guest `openwsa-bt-bridge` / Bluetooth HAL client connecting to `vsock:22510` and `openwsa-wifi-bridge` syncing `vsock:22511` into `virt_wifi` (`phy0` / `wlan0`), plus Settings toggles for opt-in bidirectional LAN/port forwarding.
+
+## Related guides
+
+- [Networking and bridges](NETWORKING_AND_BRIDGES.md) — ports, isolation, shared folder, and test commands
+- [Architecture](ARCHITECTURE.md) — where the bridges sit in the host/guest channel map
+- [Building from source](BUILDING.md) — building host and guest components
+- [Glossary](GLOSSARY.md) — HvSocket, vsock, HCN, VirtioFS

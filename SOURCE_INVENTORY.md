@@ -1,8 +1,12 @@
 # Source code inventory
 
-- **Repository:** https://github.com/Open-Source-WSA/OpenWsa-Next (`Apache-2.0`)
-- **Scope:** Host C++20/WinUI 3 stack and Android guest source, excluding `bin/`, `obj/`, `third_party/`, `local_nuget/`, and `backups/`.
-- **Total original source:** **258 source files · 103,818 lines of code (LOC) · 4.28 MB plain text**
+**How big is OpenWsa Next, and what is it made of?** This page is the factual inventory of the repository's original source code: modules, languages, build targets, and the content policy.
+
+| | |
+| :--- | :--- |
+| **Repository** | https://github.com/Open-Source-WSA/OpenWsa-Next (`Apache-2.0`) |
+| **Scope** | Host C++20/WinUI 3 stack and Android guest source, excluding `bin/`, `obj/`, `third_party/`, `local_nuget/`, and `backups/` |
+| **Total original source** | **258 source files · 103,818 lines of code (LOC) · 4.28 MB plain text** |
 
 ## Module breakdown
 
@@ -69,3 +73,9 @@
 - **Committed to Git:** source files and documentation only (no `.vhdx`, `.img`, `.pfx`, `.pdb`, `bin/`, `obj/`, `local_nuget/`).
 - **Published as GitHub Releases:** release archives, `SHA256SUMS.txt`, and `OpenWsa.cer`.
 - **Never committed or published:** self-signed code-signing private keys (`*.pfx`) and private key notes; these are listed in `.gitignore`.
+
+## Related documents
+
+- [Architecture](docs/ARCHITECTURE.md) — how these modules fit together
+- [Building from source](docs/BUILDING.md) — build targets and toolchains
+- [Contributing](CONTRIBUTING.md) — repository layout and coding rules

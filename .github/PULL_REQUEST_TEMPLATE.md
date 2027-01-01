@@ -1,8 +1,32 @@
 ## Summary
-Describe what this PR changes and why.
+
+<!-- What does this PR change, and why? Link the related issue if there is one (e.g. "Fixes #123"). -->
+
+## Type of change
+
+- [ ] Bug fix
+- [ ] New feature or integration
+- [ ] Documentation or translation
+- [ ] Graphics / display
+- [ ] Build, packaging, or release tooling
+
+## How it was tested
+
+<!-- Describe the setup and steps. Include live test notes, screenshots, or log snippets for UI, rendering, input, audio, networking, or VM lifecycle changes. -->
+
+- **OpenWsa Next version / variant:**
+- **Windows build:**
+- **GPU / driver:**
+- **Test steps and result:**
 
 ## Checklist
+
 - [ ] Builds cleanly on Windows 11 x64 (`Release|x64`) with zero errors or warnings
-- [ ] Tested live on OpenWsa Next (attach screenshot or log snippet if UI/rendering related)
+- [ ] Tested live on OpenWsa Next (screenshot or log snippet attached if UI/rendering related)
 - [ ] If adding or modifying UI text, updated `src/Common/OpenWsaI18n.cpp` across all supported languages and passed `--i18n-selftest`
-- [ ] No private keys (`.pfx`), large disk images (`.vhdx`/`.img`), or build outputs (`bin/`/`obj/`) committed
+- [ ] If changing graphics or display code, ran the validation checklist in `docs/GPU_COMPATIBILITY_PLAN.md`
+- [ ] Documentation updated in English first (and translations refreshed where practical)
+- [ ] No private keys (`.pfx`, `.key`), large disk images (`.vhdx`, `.img`, `.apk`), or build outputs (`bin/`, `obj/`) committed
+- [ ] Followed the [Code of Conduct](https://github.com/Open-Source-WSA/OpenWsa-Next/blob/main/CODE_OF_CONDUCT.md) and [Contributing guide](https://github.com/Open-Source-WSA/OpenWsa-Next/blob/main/CONTRIBUTING.md)
+
+> **Security issues:** do not open a public PR or issue — report privately per [SECURITY.md](https://github.com/Open-Source-WSA/OpenWsa-Next/blob/main/SECURITY.md).

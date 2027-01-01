@@ -9,19 +9,19 @@ Copyright 2026 Chanyouhi (https://github.com/Chanyouhi/OpenWsa)
 This repository's original source code, scripts, and documentation are licensed
 under the Apache License, Version 2.0 (see LICENSE).
 
-Third-Party Licenses & Trademarks (see THIRD_PARTY_LICENSES.md for full details):
-- Third-party open-source components distributed in Release archives remain
-  governed by their respective original licenses and are NOT relicensed under
+Third-party licenses and trademarks (see THIRD_PARTY_LICENSES.md for full details):
+- Third-party open-source components distributed in release archives remain
+  governed by their respective original licenses and are not relicensed under
   Apache-2.0:
   * Android Open Source Project (AOSP), gfxstream, Vulkan-Loader: Apache-2.0
   * ANGLE: BSD-3-Clause; Windows App SDK / WinUI 3: MIT
-  * Linux 6.6 LTS Kernel: GPL-2.0-only (kernel.org / AOSP kernel/common; config
+  * Linux 6.6 LTS kernel: GPL-2.0-only (kernel.org / AOSP kernel/common; config
     fragment included in kernel/openwsa_x86_64.fragment)
   * Magisk v31.1 (Magisk / Boot-Tools builds only): GPL-3.0-only
     (https://github.com/topjohnwu/Magisk)
-- Optional third-party proprietary binaries included in certain Release archives
+- Optional third-party proprietary binaries included in certain release archives
   (such as Minimal Google Mobile Services / Google Play by Google LLC and Intel
-  Houdini by Intel Corporation) are NOT open source and remain the property of
+  Houdini by Intel Corporation) are not open source and remain the property of
   their respective copyright holders. Zero proprietary binaries are included in
   this Git source repository.
 - Android and Google Play are trademarks of Google LLC. Linux is the registered

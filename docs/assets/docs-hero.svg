@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" width="1600" height="560" role="img" aria-labelledby="heroTitle heroDesc" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+  <title id="heroTitle">OpenWsa Next — Android apps, native Windows windows</title>
+  <desc id="heroDesc">OpenWsa Next banner: the product name and tagline beside an illustration of an Android app running in a resizable Windows desktop window. Feature chips list Android 15 QPR2 (API 35), Linux 6.6 LTS, C++20 / WinUI 3, Windows 11 x64 and 8 UI languages plus Follow Windows. Animated traces run from an Android app tile into the window, and the window shows a live-resize handle.</desc>
+
+  <defs>
+    <linearGradient id="hBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060c17"/>
+      <stop offset="0.5" stop-color="#081527"/>
+      <stop offset="1" stop-color="#0a1c30"/>
+    </linearGradient>
+    <radialGradient id="hGlowC" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hGlowE" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hGlowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hTitle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4fbff"/>
+      <stop offset="0.55" stop-color="#b9f3ea"/>
+      <stop offset="1" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <linearGradient id="hWindow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11233c"/>
+      <stop offset="1" stop-color="#0b1729"/>
+    </linearGradient>
+    <linearGradient id="hHeader" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f766e" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#0e7490" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="hTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="hFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#22d3ee" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0.2"/>
+    </linearGradient>
+    <pattern id="hDots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#3b6ea5" opacity="0.28"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .tag { fill: #a9bfd9; font-size: 27px; }
+    .lead { fill: #7e99b8; font-size: 15.5px; }
+    .chipT { fill: #cfe6ff; font-size: 13.5px; font-weight: 600; }
+    .eyebrow { fill: #7fe3d4; font-size: 12.5px; font-weight: 700; letter-spacing: 3px; }
+    .foot { fill: #64809f; font-size: 13px; }
+    .winTitle { fill: #9fc0e2; font-size: 12.5px; }
+    .badge { fill: #8fe8cd; font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px; }
+    .trace { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 6 8; animation: march 1.4s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -28; } }
+    @keyframes breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+    .breathe { animation: breathe 3s ease-in-out infinite; }
+    @keyframes floaty { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    .floaty { animation: floaty 5.5s ease-in-out infinite; }
+    .floaty2 { animation: floaty 6.5s ease-in-out infinite; animation-delay: -2s; }
+    @media (prefers-reduced-motion: reduce) {
+      .trace { animation: none; }
+      .breathe { animation: none; }
+      .floaty, .floaty2 { animation: none; }
+      animateMotion { display: none; }
+    }
+  </style>
+
+  <rect width="1600" height="560" fill="url(#hBg)"/>
+  <rect x="0" y="0" width="800" height="560" fill="url(#hDots)" opacity="0.55"/>
+  <circle cx="1280" cy="250" r="380" fill="url(#hGlowC)"/>
+  <circle cx="220" cy="520" r="360" fill="url(#hGlowE)"/>
+  <circle cx="900" cy="80" r="280" fill="url(#hGlowB)"/>
+  <rect x="10" y="10" width="1580" height="540" rx="26" fill="none" stroke="#132a42" stroke-width="1.5"/>
+
+  <!-- ============ LEFT: copy ============ -->
+  <text x="68" y="92" class="eyebrow">OPEN-SOURCE ANDROID 15 SUBSYSTEM FOR WINDOWS 11</text>
+  <text x="64" y="192" font-size="94" font-weight="800" fill="url(#hTitle)" letter-spacing="-2">OpenWsa Next</text>
+  <text x="68" y="246" class="tag" font-weight="600" fill="#d7e6f7">Android apps, native Windows windows.</text>
+  <text x="68" y="284" class="lead">Run Android 15 apps in resizable desktop windows — with your GPU, your files,</text>
+  <text x="68" y="308" class="lead">and your privacy under your control. No mandatory proprietary host components.</text>
+
+  <!-- chips -->
+  <g>
+    <rect x="68" y="344" width="152" height="36" rx="18" fill="#0d2338" stroke="#1f4c6f"/>
+    <circle cx="88" cy="362" r="4" fill="#34d399"/><text x="100" y="367" class="chipT">Android 15 QPR2</text>
+
+    <rect x="230" y="344" width="126" height="36" rx="18" fill="#0d2338" stroke="#1f4c6f"/>
+    <circle cx="250" cy="362" r="4" fill="#facc15"/><text x="262" y="367" class="chipT">Linux 6.6 LTS</text>
+
+    <rect x="366" y="344" width="144" height="36" rx="18" fill="#0d2338" stroke="#1f4c6f"/>
+    <circle cx="386" cy="362" r="4" fill="#22d3ee"/><text x="398" y="367" class="chipT">C++20 · WinUI 3</text>
+
+    <rect x="520" y="344" width="142" height="36" rx="18" fill="#0d2338" stroke="#1f4c6f"/>
+    <circle cx="540" cy="362" r="4" fill="#60a5fa"/><text x="552" y="367" class="chipT">Windows 11 x64</text>
+
+    <rect x="68" y="390" width="152" height="36" rx="18" fill="#0d2338" stroke="#1f4c6f"/>
+    <circle cx="88" cy="408" r="4" fill="#fb923c"/><text x="100" y="413" class="chipT">Apache-2.0</text>
+
+    <rect x="230" y="390" width="176" height="36" rx="18" fill="#0d2338" stroke="#1f4c6f"/>
+    <circle cx="250" cy="408" r="4" fill="#34d399"/><text x="262" y="413" class="chipT">Recovery + fastbootd</text>
+
+    <rect x="416" y="390" width="170" height="36" rx="18" fill="#0d2338" stroke="#1f4c6f"/>
+    <circle cx="436" cy="408" r="4" fill="#f472b6"/><text x="448" y="413" class="chipT">VirtioFS shared folder</text>
+
+    <rect x="596" y="390" width="182" height="36" rx="18" fill="#0d2338" stroke="#1f4c6f"/>
+    <circle cx="616" cy="408" r="4" fill="#a78bfa"/><text x="628" y="413" class="chipT">8 UI languages + Auto</text>
+  </g>
+
+  <text x="68" y="500" class="foot">v2.3.0 baseline  ·  Maintained by ITS Engineer  ·  github.com/Open-Source-WSA/OpenWsa-Next</text>
+
+  <!-- ============ RIGHT: window illustration ============ -->
+  <!-- back card -->
+  <g class="floaty2" opacity="0.85">
+    <rect x="960" y="78" width="540" height="330" rx="20" fill="#0a1729" stroke="#183656" stroke-width="1.4"/>
+    <circle cx="984" cy="102" r="5" fill="#274766"/><circle cx="1002" cy="102" r="5" fill="#274766"/><circle cx="1020" cy="102" r="5" fill="#274766"/>
+    <rect x="1050" y="94" width="130" height="14" rx="7" fill="#14304d"/>
+  </g>
+
+  <!-- app tile / source -->
+  <g class="floaty">
+    <rect x="808" y="286" width="76" height="76" rx="22" fill="url(#hTile)"/>
+    <rect x="808" y="286" width="76" height="76" rx="22" fill="none" stroke="#a7f3d0" stroke-opacity="0.5"/>
+    <g fill="#04231c">
+      <rect x="825" y="303" width="16" height="16" rx="4"/>
+      <rect x="851" y="303" width="16" height="16" rx="4"/>
+      <rect x="825" y="329" width="16" height="16" rx="4"/>
+      <rect x="851" y="329" width="16" height="16" rx="4"/>
+    </g>
+    <text x="846" y="388" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8fe8cd" letter-spacing="1">ANDROID APP</text>
+  </g>
+
+  <!-- traces from tile to window -->
+  <path d="M 884 306 C 930 306 940 250 1000 250" class="trace" stroke="#34d399"/>
+  <path d="M 884 322 C 946 322 952 330 1010 330" class="trace" stroke="#22d3ee"/>
+  <path d="M 884 340 C 930 340 944 412 1000 412" class="trace" stroke="#60a5fa"/>
+
+  <!-- main window -->
+  <g class="floaty">
+    <rect x="900" y="140" width="600" height="372" rx="20" fill="url(#hWindow)" stroke="#2a5a85" stroke-width="1.6"/>
+    <!-- title bar -->
+    <circle cx="930" cy="168" r="5.5" fill="#fb7185"/><circle cx="950" cy="168" r="5.5" fill="#fbbf24"/><circle cx="970" cy="168" r="5.5" fill="#34d399"/>
+    <text x="992" y="173" class="winTitle" font-weight="600">Android app — live window</text>
+    <line x1="1428" y1="168" x2="1442" y2="168" stroke="#6b8fb3" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="1458" y="163" width="11" height="11" rx="2" fill="none" stroke="#6b8fb3" stroke-width="1.8"/>
+    <path d="M 1480 163 L 1492 175 M 1492 163 L 1480 175" stroke="#6b8fb3" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="916" y1="188" x2="1484" y2="188" stroke="#1c3a59"/>
+
+    <!-- sidebar -->
+    <rect x="916" y="202" width="118" height="292" rx="12" fill="#0b1a2d" stroke="#1c3a59"/>
+    <g>
+      <rect x="930" y="220" width="18" height="18" rx="5" fill="#34d399"/><rect x="958" y="226" width="58" height="7" rx="3.5" fill="#2d5478"/>
+      <rect x="930" y="250" width="18" height="18" rx="5" fill="#22d3ee"/><rect x="958" y="256" width="46" height="7" rx="3.5" fill="#2d5478"/>
+      <rect x="930" y="280" width="18" height="18" rx="5" fill="#60a5fa"/><rect x="958" y="286" width="52" height="7" rx="3.5" fill="#2d5478"/>
+      <rect x="930" y="310" width="18" height="18" rx="5" fill="#a78bfa"/><rect x="958" y="316" width="40" height="7" rx="3.5" fill="#2d5478"/>
+      <rect x="930" y="340" width="18" height="18" rx="5" fill="#fbbf24"/><rect x="958" y="346" width="48" height="7" rx="3.5" fill="#2d5478"/>
+      <rect x="930" y="370" width="18" height="18" rx="5" fill="#fb7185"/><rect x="958" y="376" width="36" height="7" rx="3.5" fill="#2d5478"/>
+      <rect x="930" y="462" width="92" height="8" rx="4" fill="#173352"/>
+      <rect x="930" y="476" width="62" height="8" rx="4" fill="#173352"/>
+    </g>
+
+    <!-- header block -->
+    <rect x="1050" y="202" width="434" height="82" rx="12" fill="url(#hHeader)"/>
+    <rect x="1066" y="220" width="150" height="12" rx="6" fill="#e6fffa" opacity="0.9"/>
+    <rect x="1066" y="242" width="248" height="8" rx="4" fill="#b6f0e6" opacity="0.55"/>
+    <rect x="1066" y="258" width="188" height="8" rx="4" fill="#b6f0e6" opacity="0.4"/>
+    <circle cx="1436" cy="243" r="22" fill="#0b2f33" stroke="#5eead4" stroke-opacity="0.55"/>
+    <path d="M 1436 233 L 1445 249 H 1427 Z" fill="#5eead4" opacity="0.9"/>
+
+    <!-- task cards -->
+    <g>
+      <rect x="1050" y="300" width="136" height="98" rx="12" fill="#0d1f35" stroke="#1f4467"/>
+      <circle cx="1074" cy="326" r="12" fill="#34d399" opacity="0.9"/><rect x="1096" y="320" width="62" height="8" rx="4" fill="#2d5478"/>
+      <rect x="1066" y="352" width="104" height="7" rx="3.5" fill="#1f4467"/>
+      <rect x="1066" y="368" width="76" height="7" rx="3.5" fill="#1f4467"/>
+
+      <rect x="1199" y="300" width="136" height="98" rx="12" fill="#0d1f35" stroke="#1f4467"/>
+      <circle cx="1223" cy="326" r="12" fill="#22d3ee" opacity="0.9"/><rect x="1245" y="320" width="62" height="8" rx="4" fill="#2d5478"/>
+      <rect x="1215" y="352" width="104" height="7" rx="3.5" fill="#1f4467"/>
+      <rect x="1215" y="368" width="76" height="7" rx="3.5" fill="#1f4467"/>
+
+      <rect x="1348" y="300" width="136" height="98" rx="12" fill="#0d1f35" stroke="#1f4467"/>
+      <circle cx="1372" cy="326" r="12" fill="#a78bfa" opacity="0.9"/><rect x="1394" y="320" width="62" height="8" rx="4" fill="#2d5478"/>
+      <rect x="1364" y="352" width="104" height="7" rx="3.5" fill="#1f4467"/>
+      <rect x="1364" y="368" width="76" height="7" rx="3.5" fill="#1f4467"/>
+    </g>
+
+    <!-- live resize bars -->
+    <rect x="1050" y="418" width="250" height="10" rx="5" fill="#1c3d5e"/>
+    <rect x="1050" y="438" width="180" height="10" rx="5" fill="#173352"/>
+    <rect x="1050" y="458" width="214" height="10" rx="5" fill="#173352"/>
+
+    <!-- live resize badge -->
+    <rect x="1316" y="430" width="168" height="30" rx="15" fill="#0c2f2a" stroke="#1f6f60"/>
+    <circle cx="1334" cy="445" r="4" fill="#5eead4" class="breathe"/>
+    <text x="1346" y="449" class="badge">live resize · 0 restarts</text>
+
+    <!-- resize handle -->
+    <g stroke="#5b8db8" stroke-width="2" stroke-linecap="round">
+      <line x1="1486" y1="486" x2="1474" y2="498"/>
+      <line x1="1486" y1="474" x2="1462" y2="498"/>
+      <line x1="1486" y1="496" x2="1486" y2="498"/>
+    </g>
+  </g>
+
+  <!-- animated pulses on traces -->
+  <g>
+    <circle r="4" fill="#34d399"><animateMotion path="M 884 306 C 930 306 940 250 1000 250" dur="2.4s" repeatCount="indefinite" begin="0s"/></circle>
+    <circle r="4" fill="#34d399"><animateMotion path="M 884 306 C 930 306 940 250 1000 250" dur="2.4s" repeatCount="indefinite" begin="1.2s"/></circle>
+    <circle r="4" fill="#22d3ee"><animateMotion path="M 884 322 C 946 322 952 330 1010 330" dur="2s" repeatCount="indefinite" begin="0.4s"/></circle>
+    <circle r="4" fill="#22d3ee"><animateMotion path="M 884 322 C 946 322 952 330 1010 330" dur="2s" repeatCount="indefinite" begin="1.4s"/></circle>
+    <circle r="4" fill="#60a5fa"><animateMotion path="M 884 340 C 930 340 944 412 1000 412" dur="2.6s" repeatCount="indefinite" begin="0.8s"/></circle>
+  </g>
+</svg>

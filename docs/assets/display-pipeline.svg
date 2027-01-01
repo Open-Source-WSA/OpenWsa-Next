@@ -1,0 +1,339 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="dpTitle dpDesc" font-family="'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+  <title id="dpTitle">OpenWsa Next display pipeline and live resize</title>
+  <desc id="dpDesc">How one Android frame reaches a native Windows window: an Android app draws into a Surface, SurfaceFlinger and the hwcomposer HAL composite it, composer3 and gralloc/mapper allocate and present buffers, guest Vulkan or GLES over virtio-gpu sends frames to OpenWsaDeviceHost running gfxstream, WsaClient DisplayHost presents them in a monitor-ceiling DirectComposition swap chain clipped with SetClip, and Windows DWM composites the native window. A live-resize panel shows dragging a window edge, updating SetClip, sending Freeform bounds to Android at up to 40 Hz, reflowing in place without restart, and presenting the next frame. Fallback and multi-GPU panels explain Vulkan driver None with ANGLE and High performance, Power saving or a specific GPU selection.</desc>
+
+  <defs>
+    <linearGradient id="dpBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070e1a"/>
+      <stop offset="0.55" stop-color="#091425"/>
+      <stop offset="1" stop-color="#0a1a2e"/>
+    </linearGradient>
+    <radialGradient id="dpGlowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dpGlowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dpNode" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#102139"/>
+      <stop offset="1" stop-color="#0c182b"/>
+    </linearGradient>
+    <linearGradient id="dpPanel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1b2f"/>
+      <stop offset="1" stop-color="#0a1627"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .node { fill: url(#dpNode); stroke: #21415f; stroke-width: 1.2; }
+    .title { fill: #f2f8ff; font-weight: 700; }
+    .body { fill: #a9bfd9; font-size: 12.8px; }
+    .mono { fill: #7fd8c8; font-family: 'Cascadia Code', 'Consolas', 'SFMono-Regular', monospace; font-size: 10.4px; }
+    .meta { fill: #6f89a8; font-size: 12.6px; }
+    .kicker { font-size: 10px; font-weight: 700; letter-spacing: 1.3px; }
+    .conn { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 7 7; animation: march 1.3s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -28; } }
+    @keyframes breathe { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+    .breathe { animation: breathe 2.8s ease-in-out infinite; }
+    .stepNum { font-size: 14px; font-weight: 700; fill: #06121f; }
+    @media (prefers-reduced-motion: reduce) {
+      .conn { animation: none; }
+      .breathe { animation: none; }
+      animateMotion { display: none; }
+    }
+  </style>
+
+  <rect width="1600" height="900" fill="url(#dpBg)"/>
+  <circle cx="1400" cy="140" r="320" fill="url(#dpGlowA)"/>
+  <circle cx="180" cy="480" r="330" fill="url(#dpGlowB)"/>
+  <rect x="8" y="8" width="1584" height="884" rx="22" fill="none" stroke="#14283f" stroke-width="1.5"/>
+
+  <!-- header -->
+  <text x="40" y="46" class="title" font-size="30">OpenWsa Next — Display Pipeline &amp; Live Resize</text>
+  <text x="40" y="72" class="meta" font-size="14">How one Android frame reaches a Windows window — and why dragging the window edge never restarts your app.</text>
+  <g transform="translate(1286,24)">
+    <rect x="0" y="0" width="274" height="30" rx="15" fill="#0d2138" stroke="#22496f"/>
+    <circle cx="20" cy="15" r="4" fill="#34d399"/><text x="32" y="19" class="meta" font-size="11.5">guest side</text>
+    <circle cx="126" cy="15" r="4" fill="#22d3ee"/><text x="138" y="19" class="meta" font-size="11.5">host side</text>
+    <circle cx="226" cy="15" r="4" fill="#60a5fa"/><text x="238" y="19" class="meta" font-size="11.5">frames</text>
+  </g>
+
+  <!-- ================= PIPELINE NODES ================= -->
+  <!-- 1 -->
+  <g>
+    <rect x="40" y="140" width="172" height="170" rx="12" class="node"/>
+    <rect x="40" y="140" width="172" height="4" rx="2" fill="#34d399"/>
+    <rect x="52" y="152" width="56" height="18" rx="9" fill="#0c2f2a" stroke="#1f6f60"/>
+    <text x="80" y="165" class="kicker" fill="#6ee7b7" text-anchor="middle">GUEST</text>
+    <text x="52" y="196" class="title" font-size="16">Android app</text>
+    <line x1="52" y1="206" x2="200" y2="206" stroke="#1c3754"/>
+    <text x="52" y="228" class="body">Draws into a Surface</text>
+    <text x="52" y="247" class="body">as an Android</text>
+    <text x="52" y="266" class="body">Freeform task</text>
+    <text x="52" y="294" class="mono">app process</text>
+  </g>
+  <!-- 2 -->
+  <g>
+    <rect x="230" y="140" width="172" height="170" rx="12" class="node"/>
+    <rect x="230" y="140" width="172" height="4" rx="2" fill="#34d399"/>
+    <rect x="242" y="152" width="56" height="18" rx="9" fill="#0c2f2a" stroke="#1f6f60"/>
+    <text x="270" y="165" class="kicker" fill="#6ee7b7" text-anchor="middle">GUEST</text>
+    <text x="242" y="196" class="title" font-size="15.5">SurfaceFlinger</text>
+    <line x1="242" y1="206" x2="390" y2="206" stroke="#1c3754"/>
+    <text x="242" y="228" class="body">Composites layers</text>
+    <text x="242" y="247" class="body">with hwcomposer</text>
+    <text x="242" y="266" class="body">(hwc2 HAL)</text>
+    <text x="242" y="294" class="mono">openwsa_hwc2.c</text>
+  </g>
+  <!-- 3 -->
+  <g>
+    <rect x="420" y="140" width="172" height="170" rx="12" class="node"/>
+    <rect x="420" y="140" width="172" height="4" rx="2" fill="#34d399"/>
+    <rect x="432" y="152" width="56" height="18" rx="9" fill="#0c2f2a" stroke="#1f6f60"/>
+    <text x="460" y="165" class="kicker" fill="#6ee7b7" text-anchor="middle">GUEST</text>
+    <text x="432" y="196" class="title" font-size="15.5">HWC3 + gralloc</text>
+    <line x1="432" y1="206" x2="580" y2="206" stroke="#1c3754"/>
+    <text x="432" y="228" class="body">composer3 service,</text>
+    <text x="432" y="247" class="body">gralloc/mapper5</text>
+    <text x="432" y="266" class="body">allocate buffers</text>
+    <text x="432" y="290" class="mono">composer3_service.c</text>
+    <text x="432" y="302" class="mono">openwsa_mapper5.c</text>
+  </g>
+  <!-- 4 -->
+  <g>
+    <rect x="610" y="140" width="172" height="170" rx="12" class="node"/>
+    <rect x="610" y="140" width="172" height="4" rx="2" fill="#34d399"/>
+    <rect x="622" y="152" width="56" height="18" rx="9" fill="#0c2f2a" stroke="#1f6f60"/>
+    <text x="650" y="165" class="kicker" fill="#6ee7b7" text-anchor="middle">GUEST</text>
+    <text x="622" y="196" class="title" font-size="14.2">Vulkan · virtio-gpu</text>
+    <line x1="622" y1="206" x2="770" y2="206" stroke="#1c3754"/>
+    <text x="622" y="228" class="body">Guest Vulkan talks</text>
+    <text x="622" y="247" class="body">to virtio-gpu; GLES</text>
+    <text x="622" y="266" class="body">is the fallback</text>
+    <text x="622" y="294" class="mono">kernel fragment</text>
+  </g>
+  <!-- 5 -->
+  <g>
+    <rect x="800" y="140" width="172" height="170" rx="12" class="node"/>
+    <rect x="800" y="140" width="172" height="4" rx="2" fill="#22d3ee"/>
+    <rect x="812" y="152" width="48" height="18" rx="9" fill="#0c2a3a" stroke="#1f5f7a"/>
+    <text x="836" y="165" class="kicker" fill="#7dd3fc" text-anchor="middle">HOST</text>
+    <text x="812" y="196" class="title" font-size="14.2">OpenWsaDeviceHost</text>
+    <line x1="812" y1="206" x2="960" y2="206" stroke="#1c3754"/>
+    <text x="812" y="228" class="body">VirtualDisplay-</text>
+    <text x="812" y="247" class="body">Manager plus the</text>
+    <text x="812" y="266" class="body">gfxstream backend</text>
+    <text x="812" y="294" class="mono">gfxstream_backend.dll</text>
+  </g>
+  <!-- 6 -->
+  <g>
+    <rect x="990" y="140" width="172" height="170" rx="12" class="node"/>
+    <rect x="990" y="140" width="172" height="4" rx="2" fill="#22d3ee"/>
+    <rect x="1002" y="152" width="48" height="18" rx="9" fill="#0c2a3a" stroke="#1f5f7a"/>
+    <text x="1026" y="165" class="kicker" fill="#7dd3fc" text-anchor="middle">HOST</text>
+    <text x="1002" y="196" class="title" font-size="16">WsaClient</text>
+    <text x="1002" y="214" class="title" font-size="13" fill="#7dd3fc">DisplayHost</text>
+    <line x1="1002" y1="224" x2="1150" y2="224" stroke="#1c3754"/>
+    <text x="1002" y="244" class="body" font-size="12.2">Monitor-ceiling swap</text>
+    <text x="1002" y="261" class="body" font-size="12.2">chain, SetClip per</text>
+    <text x="1002" y="278" class="body" font-size="12.2">window, 40 Hz reflow</text>
+    <text x="1002" y="298" class="mono">DisplayHost.cpp</text>
+  </g>
+  <!-- 7 -->
+  <g>
+    <rect x="1180" y="140" width="172" height="170" rx="12" class="node"/>
+    <rect x="1180" y="140" width="172" height="4" rx="2" fill="#60a5fa"/>
+    <rect x="1192" y="152" width="48" height="18" rx="9" fill="#0c2238" stroke="#1f4c7a"/>
+    <text x="1216" y="165" class="kicker" fill="#93c5fd" text-anchor="middle">HOST</text>
+    <text x="1192" y="196" class="title" font-size="14.6">DirectComposition</text>
+    <line x1="1192" y1="206" x2="1340" y2="206" stroke="#1c3754"/>
+    <text x="1192" y="228" class="body">Windows DWM</text>
+    <text x="1192" y="247" class="body">composites the</text>
+    <text x="1192" y="266" class="body">clipped app visual</text>
+    <text x="1192" y="294" class="mono">DComp visual tree</text>
+  </g>
+  <!-- 8 -->
+  <g>
+    <rect x="1370" y="140" width="172" height="170" rx="12" class="node"/>
+    <rect x="1370" y="140" width="172" height="4" rx="2" fill="#60a5fa"/>
+    <rect x="1382" y="152" width="48" height="18" rx="9" fill="#0c2238" stroke="#1f4c7a"/>
+    <text x="1406" y="165" class="kicker" fill="#93c5fd" text-anchor="middle">HOST</text>
+    <text x="1382" y="196" class="title" font-size="15.5">Windows window</text>
+    <line x1="1382" y1="206" x2="1530" y2="206" stroke="#1c3754"/>
+    <text x="1382" y="228" class="body">Native window on</text>
+    <text x="1382" y="247" class="body">your monitor, any</text>
+    <text x="1382" y="266" class="body">size or position</text>
+    <text x="1382" y="294" class="mono">Win32 window</text>
+  </g>
+
+  <!-- pipeline connectors -->
+  <g>
+    <path d="M 212 225 H 226" class="conn" stroke="#34d399"/>
+    <path d="M 402 225 H 416" class="conn" stroke="#34d399"/>
+    <path d="M 592 225 H 606" class="conn" stroke="#34d399"/>
+    <path d="M 782 225 H 796" class="conn" stroke="#22d3ee"/>
+    <path d="M 972 225 H 986" class="conn" stroke="#22d3ee"/>
+    <path d="M 1162 225 H 1176" class="conn" stroke="#22d3ee"/>
+    <path d="M 1352 225 H 1366" class="conn" stroke="#60a5fa"/>
+    <polygon points="222,220 222,230 231,225" fill="#34d399"/>
+    <polygon points="412,220 412,230 421,225" fill="#34d399"/>
+    <polygon points="602,220 602,230 611,225" fill="#34d399"/>
+    <polygon points="792,220 792,230 801,225" fill="#22d3ee"/>
+    <polygon points="982,220 982,230 991,225" fill="#22d3ee"/>
+    <polygon points="1172,220 1172,230 1181,225" fill="#22d3ee"/>
+    <polygon points="1362,220 1362,230 1371,225" fill="#60a5fa"/>
+  </g>
+  <g>
+    <circle r="3.8" fill="#6ee7b7"><animateMotion path="M 212 225 H 230" dur="0.9s" repeatCount="indefinite" begin="0s"/></circle>
+    <circle r="3.8" fill="#6ee7b7"><animateMotion path="M 402 225 H 420" dur="0.9s" repeatCount="indefinite" begin="0.15s"/></circle>
+    <circle r="3.8" fill="#6ee7b7"><animateMotion path="M 592 225 H 610" dur="0.9s" repeatCount="indefinite" begin="0.3s"/></circle>
+    <circle r="3.8" fill="#67e8f9"><animateMotion path="M 782 225 H 800" dur="0.9s" repeatCount="indefinite" begin="0.45s"/></circle>
+    <circle r="3.8" fill="#67e8f9"><animateMotion path="M 972 225 H 990" dur="0.9s" repeatCount="indefinite" begin="0.6s"/></circle>
+    <circle r="3.8" fill="#67e8f9"><animateMotion path="M 1162 225 H 1180" dur="0.9s" repeatCount="indefinite" begin="0.75s"/></circle>
+    <circle r="3.8" fill="#93c5fd"><animateMotion path="M 1352 225 H 1370" dur="0.9s" repeatCount="indefinite" begin="0.9s"/></circle>
+  </g>
+
+  <!-- ================= LIVE RESIZE PANEL ================= -->
+  <rect x="40" y="336" width="1520" height="268" rx="16" fill="url(#dpPanel)" stroke="#1f4c7a" stroke-width="1.3"/>
+  <rect x="40" y="336" width="1520" height="4" rx="2" fill="#22d3ee"/>
+  <text x="64" y="366" class="kicker" fill="#7dd3fc" style="letter-spacing:1.6px">LIVE RESIZE — ZERO REBUILD</text>
+  <text x="1536" y="366" class="meta" text-anchor="end" font-size="11.8">no display hot-plug · no activity restart · swap chain fixed at monitor ceiling</text>
+
+  <!-- step 1 -->
+  <g>
+    <rect x="64" y="388" width="276" height="196" rx="12" fill="#0e1f35" stroke="#21415f"/>
+    <circle cx="92" cy="420" r="15" fill="#22d3ee"/>
+    <text x="92" y="425" class="stepNum" text-anchor="middle">1</text>
+    <text x="116" y="426" class="title" font-size="15.5">Drag the window edge</text>
+    <line x1="80" y1="438" x2="324" y2="438" stroke="#1c3754"/>
+    <text x="80" y="464" class="body" font-size="13.2">Windows sends a resize to</text>
+    <text x="80" y="485" class="body" font-size="13.2">WsaClient. The HWND changes</text>
+    <text x="80" y="506" class="body" font-size="13.2">size as you drag.</text>
+    <text x="80" y="534" class="mono" font-size="11">WsaClient.exe · WM_SIZE</text>
+    <text x="80" y="556" class="meta" font-size="11.4">milliseconds, every drag event</text>
+  </g>
+  <!-- step 2 -->
+  <g>
+    <rect x="362" y="388" width="276" height="196" rx="12" fill="#0e1f35" stroke="#21415f"/>
+    <circle cx="390" cy="420" r="15" fill="#22d3ee"/>
+    <text x="390" y="425" class="stepNum" text-anchor="middle">2</text>
+    <text x="414" y="426" class="title" font-size="15.5">Clip, don't reallocate</text>
+    <line x1="378" y1="438" x2="622" y2="438" stroke="#1c3754"/>
+    <text x="378" y="464" class="body" font-size="13.2">DisplayHost calls</text>
+    <text x="378" y="485" class="body" font-size="13.2">IDCompositionVisual::SetClip.</text>
+    <text x="378" y="506" class="body" font-size="13.2">The swap chain stays put.</text>
+    <text x="378" y="534" class="mono" font-size="11">src/Client/DisplayHost.cpp</text>
+    <text x="378" y="556" class="meta" font-size="11.4">no ResizeBuffers allocation churn</text>
+  </g>
+  <!-- step 3 -->
+  <g>
+    <rect x="660" y="388" width="276" height="196" rx="12" fill="#0e1f35" stroke="#21415f"/>
+    <circle cx="688" cy="420" r="15" fill="#22d3ee"/>
+    <text x="688" y="425" class="stepNum" text-anchor="middle">3</text>
+    <text x="712" y="426" class="title" font-size="15.5">Send Android new bounds</text>
+    <line x1="676" y1="438" x2="920" y2="438" stroke="#1c3754"/>
+    <text x="676" y="464" class="body" font-size="13.2">New Freeform bounds go to</text>
+    <text x="676" y="485" class="body" font-size="13.2">Android at up to 40 Hz. The</text>
+    <text x="676" y="506" class="body" font-size="13.2">display is never hot-plugged.</text>
+    <text x="676" y="534" class="mono" font-size="11">OpenWsaShellManager.java</text>
+    <text x="676" y="556" class="meta" font-size="11.4">same display, same task, same window</text>
+  </g>
+  <!-- step 4 -->
+  <g>
+    <rect x="958" y="388" width="276" height="196" rx="12" fill="#0e1f35" stroke="#21415f"/>
+    <circle cx="986" cy="420" r="15" fill="#34d399"/>
+    <text x="986" y="425" class="stepNum" text-anchor="middle">4</text>
+    <text x="1010" y="426" class="title" font-size="15.5">The app reflows in place</text>
+    <line x1="974" y1="438" x2="1218" y2="438" stroke="#1c3754"/>
+    <text x="974" y="464" class="body" font-size="13.2">Android reflows the activity</text>
+    <text x="974" y="485" class="body" font-size="13.2">as you drag — no hot-plug,</text>
+    <text x="974" y="506" class="body" font-size="13.2">no restart, no black frame.</text>
+    <text x="974" y="534" class="mono" font-size="11">OpenWsaShellManager.java</text>
+    <text x="974" y="556" class="meta" font-size="11.4">Android Freeform bounds update</text>
+  </g>
+  <!-- step 5 -->
+  <g>
+    <rect x="1256" y="388" width="280" height="196" rx="12" fill="#0e1f35" stroke="#21415f"/>
+    <rect x="1256" y="388" width="280" height="196" rx="12" fill="none" stroke="#6ee7b7" stroke-width="1.6" class="breathe"/>
+    <circle cx="1284" cy="420" r="15" fill="#34d399"/>
+    <text x="1284" y="425" class="stepNum" text-anchor="middle">5</text>
+    <text x="1308" y="426" class="title" font-size="15.5">Present the next frame</text>
+    <line x1="1272" y1="438" x2="1520" y2="438" stroke="#1c3754"/>
+    <text x="1272" y="464" class="body" font-size="13.2">The new layout lands in the</text>
+    <text x="1272" y="485" class="body" font-size="13.2">existing swap chain; frames</text>
+    <text x="1272" y="506" class="body" font-size="13.2">present in under a millisecond.</text>
+    <text x="1272" y="534" class="mono" font-size="11">DisplayHost.cpp · DirectComposition</text>
+    <text x="1272" y="556" class="meta" font-size="11.4">swap chain = maxWidth × maxHeight</text>
+  </g>
+
+  <!-- ================= FALLBACK + MULTI-GPU ================= -->
+  <!-- Fallback -->
+  <g>
+    <rect x="40" y="618" width="740" height="146" rx="14" fill="#0c1a2c" stroke="#1f4c7a" stroke-width="1.2"/>
+    <rect x="40" y="618" width="4" height="146" rx="2" fill="#fbbf24"/>
+    <text x="62" y="644" class="title" font-size="16.5">Fallback path — Vulkan driver set to None</text>
+    <g font-size="12.4" font-weight="600" text-anchor="middle">
+      <rect x="62" y="660" width="118" height="44" rx="22" fill="#0e2138" stroke="#245078"/>
+      <text x="121" y="687" fill="#cfe6ff">Android app</text>
+      <rect x="192" y="660" width="110" height="44" rx="22" fill="#0e2138" stroke="#245078"/>
+      <text x="247" y="687" fill="#cfe6ff">OpenGL ES</text>
+      <rect x="314" y="660" width="128" height="44" rx="22" fill="#0e2138" stroke="#245078"/>
+      <text x="378" y="687" fill="#cfe6ff">ANGLE (guest)</text>
+      <rect x="454" y="660" width="120" height="44" rx="22" fill="#0e2138" stroke="#245078"/>
+      <text x="514" y="687" fill="#cfe6ff">D3D11 (host)</text>
+      <rect x="586" y="660" width="122" height="44" rx="22" fill="#0e2a3a" stroke="#1f6f8a"/>
+      <text x="647" y="687" fill="#a5f3fc">DisplayHost</text>
+    </g>
+    <g fill="#fbbf24">
+      <polygon points="182,676 182,688 191,682"/>
+      <polygon points="304,676 304,688 313,682"/>
+      <polygon points="444,676 444,688 453,682"/>
+      <polygon points="576,676 576,688 585,682"/>
+    </g>
+    <text x="62" y="726" class="body" font-size="12.6">Use it when Vulkan shows artifacts on AMD Radeon, Intel Arc, remote desktop or WARP adapters.</text>
+    <text x="62" y="746" class="meta" font-size="12">OpenWsa Settings → Advanced → Bridging &amp; sharing → Vulkan driver → None. The same DisplayHost presents the frames.</text>
+  </g>
+
+  <!-- Multi-GPU -->
+  <g>
+    <rect x="800" y="618" width="760" height="146" rx="14" fill="#0c1a2c" stroke="#1f4c7a" stroke-width="1.2"/>
+    <rect x="800" y="618" width="4" height="146" rx="2" fill="#60a5fa"/>
+    <text x="822" y="644" class="title" font-size="16.5">Multi-GPU selection — choose the adapter</text>
+    <g font-size="12.4" font-weight="600">
+      <rect x="822" y="660" width="222" height="32" rx="16" fill="#0e2138" stroke="#245078"/>
+      <circle cx="842" cy="676" r="4" fill="#60a5fa"/><text x="854" y="681" fill="#cfe6ff">High performance → discrete GPU</text>
+      <rect x="1056" y="660" width="204" height="32" rx="16" fill="#0e2138" stroke="#245078"/>
+      <circle cx="1076" cy="676" r="4" fill="#34d399"/><text x="1088" y="681" fill="#cfe6ff">Power saving → integrated GPU</text>
+      <rect x="1272" y="660" width="208" height="32" rx="16" fill="#0e2138" stroke="#245078"/>
+      <circle cx="1292" cy="676" r="4" fill="#a78bfa"/><text x="1304" y="681" fill="#cfe6ff">Specific GPU → chosen adapter</text>
+    </g>
+    <text x="822" y="718" class="body" font-size="12.6">Zero-copy path: WDDM 2.0+ NT handles are shared by guest Vulkan, host ANGLE and host D3D11.</text>
+    <text x="822" y="738" class="body" font-size="12.6">Verified baseline: NVIDIA GeForce + Intel UHD / Iris Xe. AMD Radeon and Intel Arc: community testing.</text>
+    <text x="822" y="756" class="meta" font-size="11.4">Set it in OpenWsa Settings → Display / GPU.</text>
+  </g>
+
+  <!-- ================= TROUBLESHOOTING BAND ================= -->
+  <rect x="40" y="780" width="1520" height="104" rx="14" fill="#0a1526" stroke="#1b3350" stroke-width="1.2"/>
+  <g>
+    <text x="62" y="804" class="kicker" fill="#7dd3fc" style="letter-spacing:1.4px">IF THE WINDOW IS BLACK OR FLICKERS</text>
+    <text x="62" y="826" class="body" font-size="12.4">1. Update the GPU driver.   2. Set Vulkan driver = None.</text>
+    <text x="62" y="846" class="body" font-size="12.4">3. Switch High performance ↔ Power saving.   4. Restart, test one app.</text>
+    <text x="62" y="868" class="meta" font-size="11.4">Most artifacts are driver or adapter specific, not app specific.</text>
+  </g>
+  <line x1="540" y1="794" x2="540" y2="872" stroke="#1b3350"/>
+  <g>
+    <text x="562" y="804" class="kicker" fill="#7dd3fc" style="letter-spacing:1.4px">IF THE DRIVER RESETS (TDR)</text>
+    <text x="562" y="826" class="body" font-size="12.4">Windows can reset the GPU after a hang; the affected app may close.</text>
+    <text x="562" y="846" class="body" font-size="12.4">Check Event Viewer → Display reset events, then update the driver.</text>
+    <text x="562" y="868" class="meta" font-size="11.4">A device loss surfaces in Android as VK_ERROR_DEVICE_LOST.</text>
+  </g>
+  <line x1="1064" y1="794" x2="1064" y2="872" stroke="#1b3350"/>
+  <g>
+    <text x="1086" y="804" class="kicker" fill="#7dd3fc" style="letter-spacing:1.4px">WHAT TO ATTACH TO A REPORT</text>
+    <text x="1086" y="826" class="body" font-size="12.4">%TEMP%\OpenWsaClient.log · %TEMP%\OpenWsaDeviceHost.log</text>
+    <text x="1086" y="846" class="body" font-size="12.4">dxdiag output · Windows build · GPU policy and Vulkan setting</text>
+    <text x="1086" y="868" class="meta" font-size="11.4">Plus the app name and exact steps that reproduce the problem.</text>
+  </g>
+</svg>
