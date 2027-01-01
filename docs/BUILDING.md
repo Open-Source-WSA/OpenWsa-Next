@@ -1,0 +1,156 @@
+# Building from source
+
+This guide explains how to build the Windows host, guest-side tools, kernel configuration, and release packages from the OpenWsa Next source tree.
+
+## Host prerequisites
+
+- Windows 11 x64
+- Visual Studio 2022 or Visual Studio 2022 Build Tools with **Desktop development with C++** (`v143` toolset)
+- Windows 11 SDK `10.0.26100.0`
+- .NET/NuGet access for MSBuild restore (`Microsoft.WindowsAppSDK.WinUI`, `Microsoft.Windows.CppWinRT`)
+- PowerShell 7 or Windows PowerShell 5.1
+- Git
+
+## Build host binaries
+
+The root `build.ps1` script locates MSBuild through `vswhere` or standard Visual Studio 2022 install paths, then builds the six host projects (`Release|x64`):
+
+```powershell
+.\build.ps1
+```
+
+Or build individual projects:
+
+```powershell
+MSBuild.exe src\App\OpenWsaSettings.vcxproj          /restore /p:Configuration=Release /p:Platform=x64
+MSBuild.exe src\Service\OpenWsaService.vcxproj       /restore /p:Configuration=Release /p:Platform=x64
+MSBuild.exe src\DeviceHost\OpenWsaDeviceHost.vcxproj /restore /p:Configuration=Release /p:Platform=x64
+MSBuild.exe src\Client\OpenWsaClient.vcxproj         /restore /p:Configuration=Release /p:Platform=x64
+MSBuild.exe src\MediaProxy\OpenWsaMediaProxy.vcxproj /restore /p:Configuration=Release /p:Platform=x64
+MSBuild.exe src\Recovery\OpenWsaRecovery.vcxproj     /restore /p:Configuration=Release /p:Platform=x64
+```
+
+The COM proxy/stub DLL is built separately:
+
+```powershell
+.\src\Proxy\build_proxy.ps1
+```
+
+Build checklist:
+
+- Client builds treat warnings as errors (`/WX`).
+- Do not commit `bin/`, `obj/`, `.pdb`, NuGet caches, or `third_party/` outputs.
+- Sign release binaries after building with your own code-signing certificate; never commit private keys.
+
+## Build guest components
+
+Guest components target Android 15 (API 35), x86_64. A typical environment includes:
+
+- JDK 17
+- Android SDK build-tools (`aapt2`, `d8`, `apksigner`)
+- Android NDK (clang toolchain) for C/C++ HALs and helper tools
+- Linux/WSL2 tools (`qemu-img`, `e2fsck`, `debugfs`, `zip`, `unzip`) for image assembly
+
+### System UI APK
+
+Source: `OpenWsaSystemUI/` → `SystemUIApp.apk`.
+
+Build with `javac` against Android 15 framework stubs, D8 for DEX, `aapt2` for resources, then sign with the platform key. The APK is deployed to `system_ext`.
+
+### System-server and notification JARs
+
+Sources:
+
+- `guest/framework/openwsa_system_server/` → `/system/framework/openwsa-system_server.jar`
+- `guest/framework/openwsa_notifications/` → `/system_ext/framework/openwsa-notifications.jar`
+
+Compile with Java 11 bytecode compatibility and D8 (`--min-api 35`), matching the toolchain expected by the Android 15 baseline.
+
+### HALs and init tools
+
+Sources:
+
+- `guest/hals/` — camera, composer3, gralloc5, mapper5, audio, GNSS, health, input, GSK, vsock JNI
+- `guest/init/` — OpenWsa first-stage ramdisk init, guest init, bridge relay, block symlinks
+- `guest/tools/` — shared-folder mount helper, suspend blocker, virtio port helper
+
+Build with the Android NDK clang target for x86_64. Helper scripts in `guest/hals/` and `guest/init/` show the expected compile flags for each component.
+
+### SELinux policy
+
+Source: `sepolicy/`. The modular policy includes:
+
+- `system_ext_wsa.cil`
+- `system_ext_wsa_mapping_33_0.cil` (vendor API 33 mappings)
+- `modules/` for OpenWsa types, HAL rules, platform filesystem, boot/misc rules
+- `contexts/vendor_mac_permissions.xml`
+
+Regenerate compiled policy artifacts with `sepolicy/build_openwsa_sepolicy.py` before assembling images.
+
+### Deploying integration patches
+
+Tools under `tools/` document the Android 15 baseline integration:
+
+```powershell
+.\tools\deploy_to_wsa.ps1
+```
+
+Android 15-specific resource remapping and hardware-composer patching scripts live in `tools/a15/`. The bridge build helpers (`tools/build_bridge.sh`, `assemble_bridge.sh`, `deploy_bridge.sh`, `install_bridge_smali.sh`, `update_bridge_jar.sh`) require a Linux environment with Android SDK tools and `smali`/`baksmali`.
+
+## Kernel configuration
+
+`kernel/openwsa_x86_64.fragment` is applied on top of the Linux 6.6 LTS WSA Android base configuration. It enables Hyper-V devices, virtio GPU/net/vsock/console/input, 9p/virtiofs, binderfs, SELinux, EROFS/ext4, and other requirements for running Android 15 in the OpenWsa VM.
+
+To build a kernel, merge the fragment into your kernel configuration, build `bzImage` for x86_64, and package it into a standard Android boot image. For custom ROM work, see [Custom ROM guide](CUSTOM_ROM_GUIDE.md).
+
+## Translation and UI strings
+
+Host UI localization lives in two files:
+
+- `src/Common/OpenWsaI18n.h`
+- `src/Common/OpenWsaI18n.cpp`
+
+To add a language:
+
+1. Add the language enum entry in `OpenWsaI18n.h`.
+2. Register the BCP-47 code in `TryParseLangCode()`, `LangToCode()`, `DetectSystemLang()`, and `GetLanguageOptions()`.
+3. Add translations for every entry in `kEntries[]` (save as UTF-8 with BOM).
+4. Add the matching `<Resource Language="…" />` entry in `packaging/AppxManifest.OpenWsa.xml`.
+5. Validate:
+
+```powershell
+OpenWsaSettings.exe --i18n-selftest --lang=xx-XX
+```
+
+The self-test must report zero missing strings.
+
+Documentation translations live in the repository root (`README.<lang>.md`). See [docs/i18n/README.md](i18n/README.md).
+
+## Signing and packaging
+
+Release packaging is driven by `scripts/build_release_matrix.py`. It expects prepared runtime, GMS, boot, and output directories configured near the top of the script. Update those paths for your build machine before running.
+
+Official v2.3.0 host binaries are signed with:
+
+- Subject: `CN=OpenWsa`
+- Algorithm: RSA-4096 / SHA-256
+- Timestamp: DigiCert RFC3161 SHA-256
+
+For your own builds, use your own certificate and update installation/security documentation accordingly. Never reuse or publish another project's private signing key.
+
+## Release verification
+
+Before publishing a release:
+
+1. Build every host project in `Release|x64` with zero warnings.
+2. Build all guest components and verify their architecture (`x86_64`).
+3. Verify host Authenticode signatures and timestamps.
+4. Compute SHA-256 for every archive and publish `SHA256SUMS.txt`.
+5. Confirm no private keys, VHDX/IMG/ZIP artifacts, or proprietary binaries are tracked by Git.
+6. Optionally run `scripts/Audit-ZeroClosedSource.ps1` to check the source tree for unexpected binaries.
+
+## Related guides
+
+- [Architecture](ARCHITECTURE.md)
+- [Flashing and recovery](FLASHING_AND_RECOVERY.md)
+- [Custom ROM guide](CUSTOM_ROM_GUIDE.md)
