@@ -95,3 +95,4 @@ flowchart LR
 - [Networking and bridges](../../docs/NETWORKING_AND_BRIDGES.md) — WFP isolation, loopback ports, and shared-folder networking
 - [Building from source](../../docs/BUILDING.md) — how host binaries and package layouts are built
 - [Source inventory](../../SOURCE_INVENTORY.md) — where `src/T8Shim` sits in the repository
+- [PTPDA](../../docs/PTPDA.md) — the documentation architecture every project Markdown file follows

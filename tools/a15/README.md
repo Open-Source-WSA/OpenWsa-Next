@@ -128,3 +128,4 @@ The Android 15 image was packed and verified with `tools/ota/openwsa_ota.py`:
 - [Custom ROM guide](../../docs/CUSTOM_ROM_GUIDE.md) — `openwsa-rom-v1` packaging and OTA helper CLI
 - [Flashing and recovery](../../docs/FLASHING_AND_RECOVERY.md) — rollback snapshots and recovery procedures
 - [Building from source](../../docs/BUILDING.md) — host, guest, kernel, and signing steps
+- [PTPDA](../../docs/PTPDA.md) — the documentation architecture every project Markdown file follows

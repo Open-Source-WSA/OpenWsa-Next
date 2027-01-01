@@ -242,3 +242,4 @@ A glossary is a natural fit for a definition list or a small HTML card. The box 
 - [Documentation hub](README.md) — every guide, organized by audience
 - [Architecture](ARCHITECTURE.md) — how the pieces fit together
 - [Documentation components](DOCS_COMPONENTS.md) — the HTML and CSS kit used on this page
+- [PTPDA](PTPDA.md) — the documentation architecture every project Markdown file follows

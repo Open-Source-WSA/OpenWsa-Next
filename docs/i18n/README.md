@@ -319,4 +319,4 @@ The one HTML attribute that **is** localized in translations is image `alt` text
 
 ---
 
-Thank you for helping more people understand Open WSA Next. See [Contributing](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CONTRIBUTING.md) for the general contribution workflow.
+Thank you for helping more people understand Open WSA Next. See [Contributing](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CONTRIBUTING.md) for the general contribution workflow and [PTPDA](../PTPDA.md) for the documentation architecture every project Markdown file follows.

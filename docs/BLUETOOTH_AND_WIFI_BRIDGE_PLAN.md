@@ -336,3 +336,4 @@ Here is the mode comparison as pure HTML that GitHub renders without any stylesh
 - [Building from source](BUILDING.md) — building host and guest components
 - [Glossary](GLOSSARY.md) — HvSocket, vsock, HCN, VirtioFS
 - [Documentation components](DOCS_COMPONENTS.md) — the HTML and CSS kit used on this page
+- [PTPDA](PTPDA.md) — the documentation architecture every project Markdown file follows

@@ -674,4 +674,5 @@ Build documentation is the kind of page where a compact status table saves the r
 - [Custom ROM guide](CUSTOM_ROM_GUIDE.md) — package what you built
 - [Source inventory](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/SOURCE_INVENTORY.md) — modules, line counts, and build outputs
 - [Documentation components](DOCS_COMPONENTS.md) — the HTML and CSS kit used on this page
+- [PTPDA](PTPDA.md) — the documentation architecture every project Markdown file follows
 - [Contributing](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CONTRIBUTING.md) — coding rules and pull request expectations

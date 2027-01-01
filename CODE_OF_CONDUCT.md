@@ -163,3 +163,4 @@ For answers to common questions about this code of conduct, see the FAQ at https
 - [Security policy](SECURITY.md)
 - [Documentation hub](docs/README.md)
 - [NOTICE](NOTICE)
+- [PTPDA](docs/PTPDA.md) — the documentation architecture every project Markdown file follows

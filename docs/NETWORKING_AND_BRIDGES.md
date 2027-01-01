@@ -613,3 +613,4 @@ Here is the port table from above as pure HTML that GitHub renders without any s
 - [FAQ § Networking and bridges](FAQ.md#networking-and-bridges) — common fixes
 - [Glossary](GLOSSARY.md) — HCN, HvSocket, WFP, VirtioFS, vsock
 - [Documentation components](DOCS_COMPONENTS.md) — the HTML and CSS kit used on this page
+- [PTPDA](PTPDA.md) — the documentation architecture every project Markdown file follows

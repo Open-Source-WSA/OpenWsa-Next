@@ -648,3 +648,4 @@ Every guide in this repository is a Markdown file that mixes GitHub-safe HTML wi
 - [Networking and bridges](NETWORKING_AND_BRIDGES.md) — shared folder, LAN access, ADB, Bluetooth and Wi-Fi bridges
 - [FAQ and troubleshooting](FAQ.md) — fixes for common problems
 - [Architecture](ARCHITECTURE.md) — how it all works under the hood
+- [PTPDA](PTPDA.md) — the documentation architecture every project Markdown file follows

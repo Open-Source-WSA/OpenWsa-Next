@@ -242,6 +242,6 @@ Full signing and reporting policy: [SECURITY.md](SECURITY.md).
 | Recovery-flashable payload | — | — | ✔ |
 
 > [!TIP]
-> **Need more detail?** [Installation](docs/INSTALLATION.md) · [Flashing and recovery](docs/FLASHING_AND_RECOVERY.md) · [FAQ](docs/FAQ.md) · [Full changelog](CHANGELOG.md)
+> **Need more detail?** [Installation](docs/INSTALLATION.md) · [Flashing and recovery](docs/FLASHING_AND_RECOVERY.md) · [FAQ](docs/FAQ.md) · [Full changelog](CHANGELOG.md) · [PTPDA](docs/PTPDA.md)
 
 If you find Open WSA Next useful, consider giving the repository a **Star** at [github.com/Open-Source-WSA/Open-WSA-Next](https://github.com/Open-Source-WSA/Open-WSA-Next)!

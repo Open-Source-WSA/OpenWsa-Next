@@ -354,3 +354,4 @@ This compatibility matrix is a pure-HTML table that GitHub renders without a sty
 - [Glossary](GLOSSARY.md) — keyed mutex, KMT handle, gfxstream, WDDM
 - [Building from source](BUILDING.md) — building the host binaries that carry graphics fixes
 - [Documentation components](DOCS_COMPONENTS.md) — the HTML and CSS kit used on this page
+- [PTPDA](PTPDA.md) — the documentation architecture every project Markdown file follows

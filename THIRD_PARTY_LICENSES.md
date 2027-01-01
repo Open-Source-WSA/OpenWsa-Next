@@ -280,3 +280,4 @@ If you are unsure how a particular use interacts with these licenses, open an is
 - [SECURITY.md](SECURITY.md) — signing and reporting policy
 - [RELEASE_NOTES_v2.3.0.md](RELEASE_NOTES_v2.3.0.md) — what each release archive contains
 - [Documentation components](docs/DOCS_COMPONENTS.md) — the HTML and CSS kit used in this page
+- [PTPDA](docs/PTPDA.md) — the documentation architecture every project Markdown file follows

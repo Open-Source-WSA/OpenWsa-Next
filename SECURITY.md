@@ -271,3 +271,4 @@ We will acknowledge reports as soon as possible and coordinate disclosure with y
 - [Architecture § Security model](docs/ARCHITECTURE.md#security-model)
 - [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 - [NOTICE](NOTICE)
+- [PTPDA](docs/PTPDA.md) — the documentation architecture every project Markdown file follows

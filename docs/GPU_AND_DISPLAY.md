@@ -411,3 +411,4 @@ A graphics guide benefits from a compact "test this first" card. Here it is as H
 - [FAQ § GPU and display](FAQ.md#gpu-and-display) — quick answers
 - [Glossary](GLOSSARY.md) — DirectComposition, gfxstream, WDDM, ANGLE, NT handle
 - [Documentation components](DOCS_COMPONENTS.md) — the HTML and CSS kit used on this page
+- [PTPDA](PTPDA.md) — the documentation architecture every project Markdown file follows

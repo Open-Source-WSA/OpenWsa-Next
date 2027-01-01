@@ -534,3 +534,4 @@ A porting checklist reads better as a scannable HTML card on GitHub. This two-co
 - [Building from source](BUILDING.md) — building the host, guest components, and kernel
 - [Glossary](GLOSSARY.md) — `openwsa-rom-v1`, VHDX, sparse image, BCB, and more
 - [Documentation components](DOCS_COMPONENTS.md) — the HTML and CSS kit used on this page
+- [PTPDA](PTPDA.md) — the documentation architecture every project Markdown file follows

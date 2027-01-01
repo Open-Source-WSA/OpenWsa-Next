@@ -902,4 +902,5 @@ More fixes: [FAQ](FAQ.md) · [Installation troubleshooting](INSTALLATION.md#trou
 - [Networking and bridges](NETWORKING_AND_BRIDGES.md) — ports, isolation, shared folder, bridges
 - [Custom ROM guide](CUSTOM_ROM_GUIDE.md) — boot image and package contract
 - [Documentation components](DOCS_COMPONENTS.md) — the HTML and CSS kit used on this page
+- [PTPDA](PTPDA.md) — the documentation architecture every project Markdown file follows
 - [Contributing](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CONTRIBUTING.md) — where to start

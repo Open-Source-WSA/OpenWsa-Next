@@ -148,4 +148,4 @@ For the detailed tracking of those older graphics fixes, see [docs/GPU_COMPATIBI
 - **Release notes carry the download details.** Sizes, hashes, and hotfix instructions live in the matching `RELEASE_NOTES_vX.Y.Z.md` file.
 - **Planned work is not listed here.** Roadmap items are marked as planned in the [README](README.md#roadmap) and in the relevant guide.
 
-**Related:** [Release notes v2.3.0](RELEASE_NOTES_v2.3.0.md) · [Documentation hub](docs/README.md) · [Contributing](CONTRIBUTING.md)
+**Related:** [Release notes v2.3.0](RELEASE_NOTES_v2.3.0.md) · [Documentation hub](docs/README.md) · [Contributing](CONTRIBUTING.md) · [PTPDA](docs/PTPDA.md)

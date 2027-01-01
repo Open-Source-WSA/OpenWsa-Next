@@ -266,3 +266,4 @@ The four headline numbers at the top are an HTML stat strip. On GitHub, a table 
 - [Contributing](CONTRIBUTING.md) — repository layout and coding rules
 - [Third-party licenses](THIRD_PARTY_LICENSES.md) — what is Apache-2.0 and what is not
 - [Documentation components](docs/DOCS_COMPONENTS.md) — the HTML and CSS kit used in this page
+- [PTPDA](docs/PTPDA.md) — the documentation architecture every project Markdown file follows

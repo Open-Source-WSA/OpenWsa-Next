@@ -189,7 +189,7 @@ Notice the blank lines: Markdown inside a `<div>` is only parsed when it is sepa
 ![Android](https://img.shields.io/badge/Android-15%20QPR2%20%28API%2035%29-3DDC84.svg)
 ![Kernel](https://img.shields.io/badge/Linux-6.6%20LTS-FCC624.svg)
 ![Platform](https://img.shields.io/badge/Windows-11%20x64%20%28WinUI%203%29-0078D4.svg)
-[![Baseline](https://img.shields.io/badge/Baseline-v2.3.0-22c55e.svg)](../RELEASE_NOTES_v2.3.0.md)
+[![Baseline](https://img.shields.io/badge/Baseline-v2.3.0-22c55e.svg)](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/RELEASE_NOTES_v2.3.0.md)
 
 ### Markdown and HTML source
 
@@ -198,18 +198,18 @@ Notice the blank lines: Markdown inside a `<div>` is only parsed when it is sepa
 ![Android](https://img.shields.io/badge/Android-15%20QPR2%20%28API%2035%29-3DDC84.svg)
 ![Kernel](https://img.shields.io/badge/Linux-6.6%20LTS-FCC624.svg)
 ![Platform](https://img.shields.io/badge/Windows-11%20x64%20%28WinUI%203%29-0078D4.svg)
-[![Baseline](https://img.shields.io/badge/Baseline-v2.3.0-22c55e.svg)](../RELEASE_NOTES_v2.3.0.md)
+[![Baseline](https://img.shields.io/badge/Baseline-v2.3.0-22c55e.svg)](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/RELEASE_NOTES_v2.3.0.md)
 ```
 
 If you need the badges in a centered, explicitly sized row, write them as HTML. Static shields.io badges work as plain `<img>` tags, and linked badges are an `<a>` wrapping an `<img>`:
 
 ```html
 <p align="center">
-  <a href="../LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0" height="20" /></a>
+  <a href="https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0" height="20" /></a>
   <img src="https://img.shields.io/badge/Android-15%20QPR2%20%28API%2035%29-3DDC84.svg" alt="Android 15 QPR2 (API 35)" height="20" />
   <img src="https://img.shields.io/badge/Linux-6.6%20LTS-FCC624.svg" alt="Linux 6.6 LTS kernel" height="20" />
   <img src="https://img.shields.io/badge/Windows-11%20x64%20%28WinUI%203%29-0078D4.svg" alt="Windows 11 x64 with WinUI 3" height="20" />
-  <a href="../RELEASE_NOTES_v2.3.0.md"><img src="https://img.shields.io/badge/Baseline-v2.3.0-22c55e.svg" alt="Current baseline: v2.3.0" height="20" /></a>
+  <a href="https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/RELEASE_NOTES_v2.3.0.md"><img src="https://img.shields.io/badge/Baseline-v2.3.0-22c55e.svg" alt="Current baseline: v2.3.0" height="20" /></a>
 </p>
 ```
 

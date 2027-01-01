@@ -552,3 +552,4 @@ The warning at the top of this page is a GitHub alert. Here is the same warning 
 - [Architecture § Boot sequence](ARCHITECTURE.md#boot-sequence) — what the bootloader does before Android starts
 - [FAQ](FAQ.md) — Magisk, root, and general troubleshooting
 - [Documentation components](DOCS_COMPONENTS.md) — the HTML and CSS kit used on this page
+- [PTPDA](PTPDA.md) — the documentation architecture every project Markdown file follows

@@ -464,3 +464,4 @@ flowchart TD
 - [GPU and display § Known graphics issues](GPU_AND_DISPLAY.md#known-graphics-issues-and-mitigations)
 - [Networking and bridges § Troubleshooting](NETWORKING_AND_BRIDGES.md#troubleshooting)
 - [Open an issue](https://github.com/Open-Source-WSA/Open-WSA-Next/issues) · [Report a vulnerability privately](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/SECURITY.md)
+- [PTPDA](PTPDA.md) — the documentation architecture this page follows

@@ -530,3 +530,4 @@ if (!params.miscVhdxPath.empty()) {
 - [Documentation components](DOCS_COMPONENTS.md) — write guides with live HTML and CSS
 - [Contributing](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CONTRIBUTING.md) — how to propose changes and add UI languages
 - [Source inventory](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/SOURCE_INVENTORY.md) — repository modules and code statistics
+- [PTPDA](PTPDA.md) — the documentation architecture this page follows
