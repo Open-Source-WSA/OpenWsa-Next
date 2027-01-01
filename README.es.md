@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 <img src="docs/assets/openwsa-logo.png" width="112" height="112" alt="OpenWsa Next logo" />
 
@@ -9,10 +9,10 @@
 Un subsistema **Android 15 QPR2 (API 35)** independiente y de código abierto para **Windows 11 x64**: ejecuta aplicaciones Android en ventanas de escritorio redimensionables, junto a tus aplicaciones de Windows.
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Android](https://img.shields.io/badge/Android-15%20QPR2%20(API%2035)-3DDC84.svg)](#)
-[![Kernel](https://img.shields.io/badge/Linux-6.6%20LTS-FCC624.svg)](#)
-[![Platform](https://img.shields.io/badge/Windows-11%20x64%20(WinUI%203)-0078D4.svg)](#)
-[![UI languages](https://img.shields.io/badge/UI%20languages-8%20%2B%20Follow%20Windows-8A2BE2.svg)](#)
+![Android](https://img.shields.io/badge/Android-15%20QPR2%20(API%2035)-3DDC84.svg)
+![Kernel](https://img.shields.io/badge/Linux-6.6%20LTS-FCC624.svg)
+![Platform](https://img.shields.io/badge/Windows-11%20x64%20(WinUI%203)-0078D4.svg)
+![UI languages](https://img.shields.io/badge/UI%20languages-8%20%2B%20Follow%20Windows-8A2BE2.svg)
 [![Baseline](https://img.shields.io/badge/Baseline-v2.3.0-22c55e.svg)](RELEASE_NOTES_v2.3.0.md)
 
 **Idiomas:** [English](README.md) · [हिन्दी](README.hi.md) · [简体中文](README.zh-CN.md) · **Español**

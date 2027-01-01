@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 <img src="docs/assets/openwsa-logo.png" width="112" height="112" alt="OpenWsa Next logo" />
 
@@ -9,10 +9,10 @@
 一个面向 **Windows 11 x64** 的独立开源 **Android 15 QPR2 (API 35)** 子系统 —— 在可自由调整大小的桌面窗口中运行 Android 应用，与你的 Windows 应用并排使用。
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Android](https://img.shields.io/badge/Android-15%20QPR2%20(API%2035)-3DDC84.svg)](#)
-[![Kernel](https://img.shields.io/badge/Linux-6.6%20LTS-FCC624.svg)](#)
-[![Platform](https://img.shields.io/badge/Windows-11%20x64%20(WinUI%203)-0078D4.svg)](#)
-[![UI languages](https://img.shields.io/badge/UI%20languages-8%20%2B%20Follow%20Windows-8A2BE2.svg)](#)
+![Android](https://img.shields.io/badge/Android-15%20QPR2%20(API%2035)-3DDC84.svg)
+![Kernel](https://img.shields.io/badge/Linux-6.6%20LTS-FCC624.svg)
+![Platform](https://img.shields.io/badge/Windows-11%20x64%20(WinUI%203)-0078D4.svg)
+![UI languages](https://img.shields.io/badge/UI%20languages-8%20%2B%20Follow%20Windows-8A2BE2.svg)
 [![Baseline](https://img.shields.io/badge/Baseline-v2.3.0-22c55e.svg)](RELEASE_NOTES_v2.3.0.md)
 
 **语言：** [English](README.md) · [हिन्दी](README.hi.md) · **简体中文** · [Español](README.es.md)
