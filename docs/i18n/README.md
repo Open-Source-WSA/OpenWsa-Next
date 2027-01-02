@@ -1,5 +1,6 @@
 ---
 description: "Open WSA Next documentation translation policy: current README languages, how translations are reviewed, and how to add or update a translation."
+permalink: /i18n/
 ---
 
 # Documentation translations

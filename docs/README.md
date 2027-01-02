@@ -1,6 +1,7 @@
 ---
 title: Open WSA Next
 description: "Open WSA Next is an open-source Android 15 QPR2 subsystem that runs Android apps in native Windows 11 x64 desktop windows. Install, FAQ, architecture."
+permalink: /
 ---
 
 # Open WSA Next documentation
