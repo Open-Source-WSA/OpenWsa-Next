@@ -22,7 +22,7 @@ Un subsistema **Android 15 QPR2 (API 35)** independiente y de código abierto pa
 
 **Idiomas:** [English](README.md) · [हिन्दी](README.hi.md) · [简体中文](README.zh-CN.md) · **Español**
 
-<img src="docs/assets/docs-hero.svg" alt="Banner principal de Open WSA Next: el título Open WSA Next, el lema Android apps, native Windows windows, ocho etiquetas de funciones, un mosaico verde de aplicación Android y una ventana de aplicación de Windows en vivo" width="100%" />
+<img src="docs/assets/docs-hero.svg" alt="Banner principal de Open WSA Next: el logotipo animado actual a la izquierda y el título Open WSA Next escrito letra a letra junto al lema Android apps, native Windows windows" width="100%" />
 
 **Explora la documentación »** [Empieza aquí](docs/START_HERE.md) · [Instalación](docs/INSTALLATION.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Compilación](docs/BUILDING.md)
 **¿Encontraste un error?** [Informa de un error](https://github.com/Open-Source-WSA/Open-WSA-Next/issues) · **¿Tienes una idea?** [Solicita una función](https://github.com/Open-Source-WSA/Open-WSA-Next/issues)
@@ -186,7 +186,7 @@ flowchart LR
 | **Flujo de flasheo y recuperación** | Elección del paquete, verificación SHA-256, instantánea de reversión, escritura de particiones, verificación de arranque y bucle de reversión. | [Flasheo y recuperación](docs/FLASHING_AND_RECOVERY.md) |
 | **Procesos del anfitrión, puertos y canales** | Los cinco procesos de Windows, los puertos y canales que poseen, y las partes del invitado con las que hablan. | [Arquitectura: procesos y roles](docs/ARCHITECTURE.md#processes-folders-and-roles) |
 | **Mapa del repositorio** | Dónde va cada carpeta de código fuente, compilación, publicación y documentación. | [Arquitectura: mapa del repositorio](docs/ARCHITECTURE.md#repository-map) |
-| **Marca e ilustración principal** | El logotipo animado, las partes estáticas de marca y las cuatro partes que componen `docs-hero.svg`. | [Sistema de diseño](DESIGN.md) y [`docs/assets/`](docs/assets/) |
+| **Marca e ilustración principal** | El logotipo animado, las partes estáticas de marca y las tres partes que componen `docs-hero.svg` (fondo, logotipo animado y mensaje con efecto de máquina de escribir). | [Sistema de diseño](DESIGN.md) y [`docs/assets/`](docs/assets/) |
 
 <p align="right">(<a href="#readme-top">volver arriba</a>)</p>
 

@@ -4,7 +4,7 @@
   <img src="assets/logo-animated.svg" width="132" height="132" alt="Animated Open WSA Next logo" />
 </p>
 
-<img src="assets/docs-hero.svg" alt="Open WSA Next — Android apps in native, resizable Windows desktop windows" width="100%" />
+<img src="assets/docs-hero.svg" alt="Open WSA Next hero banner: the current animated logo on the left, and the title Open WSA Next typed out beside the tagline Android apps, native Windows windows." width="100%" />
 
 **Welcome to the official documentation for Open WSA Next** — an independent, open-source **Android 15 QPR2 (API 35)** subsystem for **Windows 11 x64** (build 22000 or later) that runs Android apps in normal, resizable desktop windows. It is maintained by **ITS Engineer** and licensed under **Apache-2.0**.
 
@@ -276,26 +276,25 @@ Architecture and flow diagrams on this site are **Markdown-native**: fenced Merm
 
 | Asset | What it shows | Best for |
 | :--- | :--- | :--- |
-| [logo-animated.svg](assets/logo-animated.svg) | **The primary animated Open WSA Next logo**: three rounded panels (emerald, cyan with a blinking smiling face, violet with a chevron), two antennae, and six app tiles. In a 10-second loop the tiles stream into the cyan panel, the face smiles, and six native Windows window cards pop out in the tiles' place before folding back into tiles. Reduced motion shows the static mark. | README hero, docs headers, organization profile, presentations |
-| [brand/logo-mark.svg](assets/brand/logo-mark.svg) | The static logo mark with the six app tiles - no motion. | Icons, slides, static embeds |
+| [logo-animated.svg](assets/logo-animated.svg) | **The primary animated Open WSA Next logo**: three glossy panels (emerald, cyan with a smiling face, violet with a chevron), two antennae, and seven floating app icons. In a 12-second loop the cyan face eats the icons one by one, closes its eyes and sleeps briefly, then wakes and releases them back to their places, with ambient float, antenna sway, sheen sweeps, and sparkles. Reduced motion shows a complete static frame. | README hero, docs headers, organization profile, presentations |
+| [brand/logo-mark.svg](assets/brand/logo-mark.svg) | The static logo mark from the branding kit: three rounded panels with six app tiles - no motion. | Icons, slides, static embeds |
 | [brand/logo-wordmark.svg](assets/brand/logo-wordmark.svg) | The wordmark card: eyebrow, white-to-cyan title, tagline, baseline line. | Listings, slides, release banners |
 | [brand/logo-lockup.svg](assets/brand/logo-lockup.svg) | The horizontal lockup: logo mark and wordmark on one dark card. | Organization profile, social previews |
 | [openwsa-logo.png](assets/openwsa-logo.png) | The **static raster fallback** (1024 x 1024) - use it where an SVG cannot be displayed. | App icon, favicon, social preview |
 
 **Hero banner and its parts**
 
-The composed hero is a 1600 x 560 banner assembled from four standalone parts:
+The composed hero is a 1200 x 480 banner assembled from three standalone parts:
 
 | Part | Size | What it contributes |
 | :--- | :---: | :--- |
-| [hero/hero-backdrop.svg](assets/hero/hero-backdrop.svg) | 1600 x 560 | Near-black canvas, faint technical grid, cyan, teal, and violet glows, hairline frame, corner brackets |
-| [hero/hero-message.svg](assets/hero/hero-message.svg) | 760 x 480 | Eyebrow, title, tagline, two-line summary, eight feature chips, footer line |
-| [hero/hero-android-app.svg](assets/hero/hero-android-app.svg) | 160 x 160 | Green Android app tile, animated cyan flow beam, `ANDROID APP` label |
-| [hero/hero-window.svg](assets/hero/hero-window.svg) | 688 x 448 | Windows app window: title bar, sidebar, hero card with play button, three cards, live-resize pill, resize grip |
+| [hero/hero-backdrop.svg](assets/hero/hero-backdrop.svg) | 1200 x 480 | Dark rounded card: near-black canvas, faint technical grid, cyan, green, teal, and violet glows, hairline frame, vertical divider |
+| [hero/hero-logo.svg](assets/hero/hero-logo.svg) | 460 x 460 | The current animated logo (the same 12-second eat-sleep-release loop as `logo-animated.svg`) on the left of the banner |
+| [hero/hero-message.svg](assets/hero/hero-message.svg) | 700 x 400 | Cyan bar and eyebrow, the title `Open WSA Next` typed out letter by letter with a tracking cursor that then blinks, tagline, footer line |
 
-<img src="assets/docs-hero.svg" alt="Open WSA Next hero banner: the title Open WSA Next and the tagline Android apps, native Windows windows above eight feature chips, beside a green Android app tile sending a cyan beam into a live Windows app window" width="100%" />
+<img src="assets/docs-hero.svg" alt="Open WSA Next hero banner on a dark rounded card: the animated logo on the left, and the title Open WSA Next typed out beside the tagline Android apps, native Windows windows." width="100%" />
 
-*The composed [docs-hero.svg](assets/docs-hero.svg), used in the READMEs and at the top of this page - four parts, one banner.*
+*The composed [docs-hero.svg](assets/docs-hero.svg), used in the READMEs and at the top of this page - three parts, one banner. The title types itself out in a 12-second loop; with reduced motion the full title and cursor are shown statically.*
 
 *Every other diagram in the documentation is Markdown: see the Mermaid blocks in [Architecture](ARCHITECTURE.md), [GPU and display](GPU_AND_DISPLAY.md), [Flashing and recovery](FLASHING_AND_RECOVERY.md), and the [Custom ROM guide](CUSTOM_ROM_GUIDE.md).*
 

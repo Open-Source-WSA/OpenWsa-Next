@@ -264,27 +264,29 @@ If you need the badges in a centered, explicitly sized row, write them as HTML. 
 
 ## 3. Animated SVG brand mark and hero banner
 
-**What it is:** an animated, self-contained SVG embedded with `<img>`. Open WSA Next ships [`logo-animated.svg`](assets/logo-animated.svg), the static brand parts under [`brand/`](assets/brand/logo-mark.svg), the four separate hero parts under [`hero/`](assets/hero/hero-backdrop.svg), and the composed [`docs-hero.svg`](assets/docs-hero.svg). SVG files are reserved for the brand mark and product illustration; architecture and flow diagrams are Markdown-native Mermaid blocks (see [section 13](#13-mermaid-diagrams)). **When to use it:** as the hero mark, the README banner, or a visual overview at the top of a product page.
+**What it is:** an animated, self-contained SVG embedded with `<img>`. Open WSA Next ships [`logo-animated.svg`](assets/logo-animated.svg), the static brand parts under [`brand/`](assets/brand/logo-mark.svg), the three separate hero parts under [`hero/`](assets/hero/hero-backdrop.svg), and the composed [`docs-hero.svg`](assets/docs-hero.svg). SVG files are reserved for the brand mark and product illustration; architecture and flow diagrams are Markdown-native Mermaid blocks (see [section 13](#13-mermaid-diagrams)). **When to use it:** as the hero mark, the README banner, or a visual overview at the top of a product page.
 
 ### Live example
 
 <p align="center">
-  <a href="assets/logo-animated.svg"><img src="assets/logo-animated.svg" width="132" height="132" alt="Animated Open WSA Next logo: three rounded panels with a smiling face, two antennae, and six app tiles that turn into Windows window cards" /></a>
+  <a href="assets/logo-animated.svg"><img src="assets/logo-animated.svg" width="132" height="132" alt="Animated Open WSA Next logo: three glossy panels with a cyan smiling face, two antennae, and seven floating app icons that the face eats, sleeps, and releases" /></a>
 </p>
 
 ### HTML source
 
 ```html
 <p align="center">
-  <a href="assets/logo-animated.svg"><img src="assets/logo-animated.svg" width="132" height="132" alt="Animated Open WSA Next logo: three rounded panels with a smiling face, two antennae, and six app tiles that turn into Windows window cards" /></a>
+  <a href="assets/logo-animated.svg"><img src="assets/logo-animated.svg" width="132" height="132" alt="Animated Open WSA Next logo: three glossy panels with a cyan smiling face, two antennae, and seven floating app icons that the face eats, sleeps, and releases" /></a>
 </p>
 ```
 
 A full-width banner uses the same idea with `width="100%"`:
 
 ```html
-<img src="assets/docs-hero.svg" alt="Open WSA Next hero banner: Android apps in native Windows windows" width="100%" />
+<img src="assets/docs-hero.svg" alt="Open WSA Next hero banner: the animated logo on the left and the title Open WSA Next typed out beside the tagline Android apps, native Windows windows" width="100%" />
 ```
+
+The banner is a 1200 x 480 SVG composed from three parts (backdrop, animated logo, and typing message). Its title types itself out in a 12-second loop, the cursor blinks while the title rests, and under `prefers-reduced-motion` the complete title and cursor are shown statically.
 
 ### CSS source (optional — for your own renderer)
 
@@ -1008,7 +1010,7 @@ Source:
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/docs-hero.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/docs-hero.svg" />
-  <img src="assets/docs-hero.svg" alt="Open WSA Next hero banner: the title Open WSA Next, the tagline Android apps, native Windows windows, eight feature chips, an Android app tile, and a live Windows app window" width="100%" />
+  <img src="assets/docs-hero.svg" alt="Open WSA Next hero banner: the animated logo on the left and the title Open WSA Next typed out beside the tagline Android apps, native Windows windows" width="100%" />
 </picture>
 
 ### HTML source
@@ -1017,7 +1019,7 @@ Source:
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/docs-hero.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/docs-hero.svg" />
-  <img src="assets/docs-hero.svg" alt="Open WSA Next hero banner: the title Open WSA Next, the tagline Android apps, native Windows windows, eight feature chips, an Android app tile, and a live Windows app window" width="100%" />
+  <img src="assets/docs-hero.svg" alt="Open WSA Next hero banner: the animated logo on the left and the title Open WSA Next typed out beside the tagline Android apps, native Windows windows" width="100%" />
 </picture>
 ```
 

@@ -32,7 +32,7 @@ This document does not replace [PTPDA](docs/PTPDA.md). PTPDA says *which section
 
 1. **Dark canvas, quiet chrome.** Artwork and diagrams sit on near-black `#07080A` with hairline `#232830` borders. Color is a signal, not decoration.
 2. **One accent, used deliberately.** Cyan `#22D3EE` marks the brand, links in illustrations, focus, and live state. Green `#3DDC84` means Android. Violet `#6366F1` marks the Windows-side output. Everything else is neutral.
-3. **The product story is one sentence.** *Android apps, native Windows windows.* Every illustration should make the flow from an Android app to a resizable Windows window visible.
+3. **The product story is one sentence.** *Android apps, native Windows windows.* The hero banner states it in type beside the animated logo, and every product illustration should make the flow from an Android app to a resizable Windows window visible.
 4. **Markdown first, artwork second.** Architecture and flow always live in Markdown (Mermaid, ASCII maps, tables) so they stay searchable, diffable, and readable without an image. SVG is for the brand mark and illustration parts.
 5. **Hairlines, not heavy shadows.** 1-1.5 px borders, 10-16 px radii, and soft ambient glows. No drop-shadow stacks, no bevels, no skeuomorphic chrome.
 6. **Motion tells the story and then rests.** Animation is short, loops cleanly, and always ships a `prefers-reduced-motion` fallback that shows a complete static mark.
@@ -64,7 +64,7 @@ This document does not replace [PTPDA](docs/PTPDA.md). PTPDA says *which section
 | Amber | `--ow-amber` | `#F59E0B` | Warnings, one feature tile at most |
 | Rose | `--ow-rose` | `#F43F5E` | Destructive hints, one feature tile at most |
 
-The six app-tile colors used in the brand artwork are cyan `#22D3EE`, rose `#F43F5E`, green `#22C55E`, amber `#F59E0B`, indigo `#6366F1`, and violet `#A855F7`. They exist to read as "six different Android apps" - never as semantic UI colors.
+The static brand artwork uses six app-tile colors - cyan `#22D3EE`, rose `#F43F5E`, green `#22C55E`, amber `#F59E0B`, indigo `#6366F1`, and violet `#A855F7` - so the mark reads as "six different Android apps"; the animated logo draws its seven floating app icons in bright blue, red, green, orange, indigo, violet, and white. None of these app-icon colors are semantic UI colors.
 
 ### CSS custom properties (reference)
 
@@ -116,8 +116,8 @@ Use raw hex values in SVGs - SVG `<style>` blocks do not inherit page custom pro
 
 | Role | Size | Weight | Tracking | Notes |
 | :--- | :---: | :---: | :---: | :--- |
-| Hero title | 88-92 px | 700 | -3 px | White `#F8FAFC` to cyan `#22D3EE` gradient; the only gradient text |
-| Hero tagline | 27-31 px | 600 | -0.4 px | One sentence, sentence case, ends with a period |
+| Hero title | 78-92 px | 700 | -0.8 to -3 px | White-to-cyan `#22D3EE` gradient; the only gradient text. The 1200 x 480 hero banner uses 78 px |
+| Hero tagline | 26-31 px | 600 | -0.4 px | One sentence, sentence case, ends with a period. The hero banner uses 26 px |
 | Section headline | 28-36 px | 600 | -0.6 px | Plain ink; no gradient |
 | Body in artwork | 17-18 px | 400 | 0 | `--ow-ink-subtle`, line height 1.45 |
 | Chip / label | 13-13.5 px | 600 | 0 | `--ow-ink-muted` on `--ow-surface-1` |
@@ -133,10 +133,10 @@ Font stack: the repository uses no web fonts. Sans text resolves to Segoe UI on 
 - **Spacing scale:** 4, 8, 12, 16, 24, 32, 48, 64 px. Hero padding is 64-72 px; cards use 16-24 px.
 - **Radius scale:** 8 px for chips and small tiles, 12 px for cards and mini windows, 16 px for desktop windows and hero cards, 24-28 px for banners and lockup cards, 50 px for the cyan logo panel.
 - **Borders:** 1.2-1.5 px hairlines. Active or highlighted edges may use a vertical white-to-transparent or cyan-to-transparent gradient stroke.
-- **Glow:** maximum two radial glows per canvas at 14-20 % opacity. Never glow text except the single hero title gradient.
+- **Glow:** soft radial washes at 20-30 % peak opacity, low-contrast and fading to transparent, with at most one dominant accent per area. Never glow text except the single hero title gradient.
 - **Elevation:** one soft ambient shadow (`dy` 6-16 px, blur 5-16 px, 30-55 % black) plus a hairline. No stacked shadows.
-- **Grid backdrop:** 32-40 px square lines at 4-5 % white, fading out vertically or to the right.
-- **Motion:** 2.5-5 s ambient loops (float, bob, chevron nudge, twinkle) and a 10 s story loop for the logo. Easing: `ease-in-out` for ambient, short overshoot for window pop-outs, `linear` for the overall story timeline. All animated assets must pause cleanly under `prefers-reduced-motion: reduce`.
+- **Grid backdrop:** 32-40 px square lines at 6-9 % white, fading out radially or vertically.
+- **Motion:** 2.5-5 s ambient loops (float, bob, chevron nudge, twinkle), a 12 s story loop for the animated logo, and a 12 s typing loop for the hero banner title. Easing: `ease-in-out` for ambient, short overshoot for icon pops, `linear` for the overall story timeline, `step-end` for the typewriter reveal. All animated assets must pause cleanly under `prefers-reduced-motion: reduce`.
 
 ---
 
@@ -146,7 +146,7 @@ These are the visual patterns an Open WSA Next page can use with GitHub-safe Mar
 
 | Component | Looks like | Where to use it |
 | :--- | :--- | :--- |
-| **Hero banner** | `docs-hero.svg` or a README header: logo, title, one-sentence pitch, status line | Top of product and landing pages |
+| **Hero banner** | Dark rounded `docs-hero.svg` card: the animated logo on the left, a hairline divider, and the typed title, tagline, and footer on the right | Top of product and landing pages |
 | **Brand lockup card** | Dark rounded card with mark, eyebrow, wordmark, tagline | Slides, organization profile, external listings |
 | **Diagram card** | Mermaid flowchart on a neutral page; a short italic caption above or below | Architecture, flows, lifecycles |
 | **Status table** | Markdown table with a Status column using the four canonical labels | Feature breakdowns and roadmaps |
@@ -211,8 +211,8 @@ SVG files are reserved for **the brand mark and product illustration parts**:
 | :--- | :--- | :--- |
 | Brand mark | `docs/assets/logo-animated.svg`, `docs/assets/brand/logo-mark.svg` | Primary animated brand mark and its static, reusable mark |
 | Brand typography | `docs/assets/brand/logo-wordmark.svg`, `docs/assets/brand/logo-lockup.svg` | Wordmark card and horizontal lockup |
-| Hero illustration | `docs/assets/hero/hero-backdrop.svg`, `hero-message.svg`, `hero-android-app.svg`, `hero-window.svg` | The four separate parts of the hero banner |
-| Composed hero | `docs/assets/docs-hero.svg` | The four hero parts assembled as a 1600 x 560 banner |
+| Hero illustration | `docs/assets/hero/hero-backdrop.svg`, `hero-logo.svg`, `hero-message.svg` | The three separate parts of the hero banner |
+| Composed hero | `docs/assets/docs-hero.svg` | The three hero parts assembled as a 1200 x 480 banner |
 | Static raster | `docs/assets/openwsa-logo.png` | Favicon, social preview, and static contexts; never overwrite or recompress it |
 
 Every SVG must:
@@ -232,15 +232,14 @@ Naming: `logo-*.svg` for brand files, `hero-*.svg` inside `docs/assets/hero/`, a
 
 | Asset | Size | Use |
 | :--- | :--- | :--- |
-| [logo-animated.svg](docs/assets/logo-animated.svg) | 1024 x 1024 | Primary brand mark in every Markdown hero and in the organization profile |
-| [brand/logo-mark.svg](docs/assets/brand/logo-mark.svg) | 1024 x 1024 | Static logo mark without the loop |
+| [logo-animated.svg](docs/assets/logo-animated.svg) | 1024 x 1024 | Primary animated brand mark in every Markdown hero and in the organization profile (12 s eat-sleep-release loop) |
+| [brand/logo-mark.svg](docs/assets/brand/logo-mark.svg) | 1024 x 1024 | Static logo mark from the branding kit (six app tiles) without the loop |
 | [brand/logo-wordmark.svg](docs/assets/brand/logo-wordmark.svg) | 1200 x 320 | Wordmark card for listings and slides |
 | [brand/logo-lockup.svg](docs/assets/brand/logo-lockup.svg) | 1200 x 440 | Horizontal mark + wordmark lockup |
-| [hero/hero-backdrop.svg](docs/assets/hero/hero-backdrop.svg) | 1600 x 560 | Dark grid, glow, and frame part of the hero |
-| [hero/hero-message.svg](docs/assets/hero/hero-message.svg) | 760 x 480 | Headline, summary, chips, and footer part of the hero |
-| [hero/hero-android-app.svg](docs/assets/hero/hero-android-app.svg) | 160 x 160 | Green Android app tile and cyan flow beam part of the hero |
-| [hero/hero-window.svg](docs/assets/hero/hero-window.svg) | 688 x 448 | Windows app window illustration part of the hero |
-| [docs-hero.svg](docs/assets/docs-hero.svg) | 1600 x 560 | Composed hero banner for README and docs home |
+| [hero/hero-backdrop.svg](docs/assets/hero/hero-backdrop.svg) | 1200 x 480 | Dark rounded card, grid, glows, frame, and vertical divider part of the hero |
+| [hero/hero-logo.svg](docs/assets/hero/hero-logo.svg) | 460 x 460 | Current animated logo part of the hero (inlined from `logo-animated.svg`) |
+| [hero/hero-message.svg](docs/assets/hero/hero-message.svg) | 700 x 400 | Eyebrow, typed title with cursor, tagline, and footer part of the hero |
+| [docs-hero.svg](docs/assets/docs-hero.svg) | 1200 x 480 | Composed hero banner for README and docs home (animated logo + typing title) |
 | [openwsa-logo.png](docs/assets/openwsa-logo.png) | 1024 x 1024 | Static raster fallback (unchanged) |
 
 ---

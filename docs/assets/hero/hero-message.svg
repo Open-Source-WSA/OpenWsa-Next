@@ -1,33 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img" aria-labelledby="ow-title ow-desc">
-  <title id="ow-title">Open WSA Next hero message</title>
-  <desc id="ow-desc">Hero text block: eyebrow OPEN SOURCE - ANDROID 15 QPR2 - WINDOWS 11 x64, title Open WSA Next, tagline Android apps, native Windows windows, a two-line summary, eight feature chips, and the v2.3.0 baseline footer.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" role="img" aria-labelledby="ohm-title ohm-desc">
+  <title id="ohm-title">Open WSA Next hero message</title>
+  <desc id="ohm-desc">Hero text block on a transparent background: a cyan bar and the eyebrow OPEN SOURCE · ANDROID 15 QPR2 · WINDOWS 11 X64, the title Open WSA Next typed out letter by letter with a typing cursor that then blinks, the tagline Android apps, native Windows windows., and the footer Maintained by ITS Engineer · Apache-2.0 · github.com/Open-Source-WSA/Open-WSA-Next. The 12-second loop fades the text out and types it again; with reduced motion the complete title and cursor are shown statically.</desc>
   <defs>
-    <linearGradient id="msg-title" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#F8FAFC"/>
-      <stop offset="0.58" stop-color="#CFFAFE"/>
-      <stop offset="1" stop-color="#22D3EE"/>
-    </linearGradient>
+  <linearGradient id="owh-title-fill" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="0.5" stop-color="#EEFBFF"/>
+    <stop offset="0.74" stop-color="#8FECF8"/>
+    <stop offset="1" stop-color="#22D3EE"/>
+  </linearGradient>
   </defs>
   <style>
-.eyebrow { font-family: 'Cascadia Code', 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace; font-size: 12.5px; font-weight: 600; letter-spacing: 2.2px; fill: #67E8F9; }
-    .title { font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 92px; font-weight: 700; letter-spacing: -3px; fill: url(#msg-title); }
-    .tagline { font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.4px; fill: #C7D2DE; }
-    .body { font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 17.5px; font-weight: 400; fill: #8B96A5; }
-    .chip { font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: #D5DEE9; }
-    .foot { font-family: 'Cascadia Code', 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.4px; fill: #5F6B7A; }
+    .owt-copy { opacity: 1; animation: owt-copy 12s linear infinite both; }
+    @keyframes owt-copy {
+      0% { opacity: 0; }
+      2.5% { opacity: 1; }
+      90.833% { opacity: 1; }
+      95% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    .owt-ch { opacity: 1; animation: owt-char 12s step-end infinite both; }
+    .owt-caret-run { animation: owt-run 12s step-end infinite both; }
+    .owt-caret { font-weight: 400; fill: #67E8F9; opacity: 0; animation: owt-caret 12s step-end infinite both; }
+    .owt-eyebrow { font-family: 'Cascadia Code', 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace; font-size: 12.5px; font-weight: 600; letter-spacing: 2.1px; fill: #67E8F9; }
+    .owt-title { font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 78px; font-weight: 700; letter-spacing: -0.8px; fill: url(#owh-title-fill); }
+    .owt-tagline { font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 0; fill: #DCE7F3; }
+    .owt-footer { font-family: 'Cascadia Code', 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace; font-size: 12.5px; font-weight: 500; letter-spacing: 0.2px; fill: #7F8DA0; }
+    @keyframes owt-c0 { 0% { opacity: 0; } 5% { opacity: 1; } 100% { opacity: 1; } }
+.owt-c0 { animation-name: owt-c0; }
+@keyframes owt-c1 { 0% { opacity: 0; } 6.083% { opacity: 1; } 100% { opacity: 1; } }
+.owt-c1 { animation-name: owt-c1; }
+@keyframes owt-c2 { 0% { opacity: 0; } 7.167% { opacity: 1; } 100% { opacity: 1; } }
+.owt-c2 { animation-name: owt-c2; }
+@keyframes owt-c3 { 0% { opacity: 0; } 8.25% { opacity: 1; } 100% { opacity: 1; } }
+.owt-c3 { animation-name: owt-c3; }
+@keyframes owt-c5 { 0% { opacity: 0; } 11% { opacity: 1; } 100% { opacity: 1; } }
+.owt-c5 { animation-name: owt-c5; }
+@keyframes owt-c6 { 0% { opacity: 0; } 12.083% { opacity: 1; } 100% { opacity: 1; } }
+.owt-c6 { animation-name: owt-c6; }
+@keyframes owt-c7 { 0% { opacity: 0; } 13.167% { opacity: 1; } 100% { opacity: 1; } }
+.owt-c7 { animation-name: owt-c7; }
+@keyframes owt-c9 { 0% { opacity: 0; } 15.917% { opacity: 1; } 100% { opacity: 1; } }
+.owt-c9 { animation-name: owt-c9; }
+@keyframes owt-c10 { 0% { opacity: 0; } 17% { opacity: 1; } 100% { opacity: 1; } }
+.owt-c10 { animation-name: owt-c10; }
+@keyframes owt-c11 { 0% { opacity: 0; } 18.083% { opacity: 1; } 100% { opacity: 1; } }
+.owt-c11 { animation-name: owt-c11; }
+@keyframes owt-c12 { 0% { opacity: 0; } 19.167% { opacity: 1; } 100% { opacity: 1; } }
+.owt-c12 { animation-name: owt-c12; }
+    @keyframes owt-run { 0% { opacity: 0; transform: translateX(0px); } 2.5% { opacity: 1; transform: translateX(0px); } 5% { opacity: 1; transform: translateX(65.36px); } 6.083% { opacity: 1; transform: translateX(112.94px); } 7.167% { opacity: 1; transform: translateX(154.34px); } 8.25% { opacity: 1; transform: translateX(200.73px); } 11% { opacity: 1; transform: translateX(299.45px); } 12.083% { opacity: 1; transform: translateX(341.98px); } 13.167% { opacity: 1; transform: translateX(396.98px); } 15.917% { opacity: 1; transform: translateX(477.58px); } 17% { opacity: 1; transform: translateX(518.98px); } 18.083% { opacity: 1; transform: translateX(561.98px); } 19.167% { opacity: 1; transform: translateX(590.83px); } 20.25% { opacity: 0; transform: translateX(590.83px); } 100% { opacity: 0; transform: translateX(590.83px); } }
+    @keyframes owt-caret { 0% { opacity: 0; } 20.25% { opacity: 1; } 24.417% { opacity: 0; } 28.583% { opacity: 1; } 32.75% { opacity: 0; } 36.917% { opacity: 1; } 41.083% { opacity: 0; } 45.25% { opacity: 1; } 49.417% { opacity: 0; } 53.583% { opacity: 1; } 57.75% { opacity: 0; } 61.917% { opacity: 1; } 66.083% { opacity: 0; } 70.25% { opacity: 1; } 74.417% { opacity: 0; } 78.583% { opacity: 1; } 82.75% { opacity: 0; } 86.917% { opacity: 1; } 91.083% { opacity: 0; } 95.25% { opacity: 1; } 99.417% { opacity: 0; } 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .owt-copy, .owt-ch, .owt-caret, .owt-caret-run { animation: none !important; }
+      .owt-copy, .owt-ch { opacity: 1 !important; }
+      .owt-caret { opacity: 1 !important; }
+      .owt-caret-run { display: none !important; }
+    }
   </style>
-<g transform="translate(-64,-60)">
-    <g id="msg-eyebrow">
-      <rect x="72" y="86" width="6" height="14" rx="3" fill="#22D3EE"/>
-      <text x="88" y="98" class="eyebrow">OPEN SOURCE · ANDROID 15 QPR2 · WINDOWS 11 x64</text>
-    </g>
-    <text x="68" y="196" class="title">Open WSA Next</text>
-    <text x="72" y="248" class="tagline">Android apps, native Windows windows.</text>
-    <text x="72" y="294" class="body">Run Android 15 apps in resizable desktop windows — with your GPU, your files,</text>
-    <text x="72" y="322" class="body">and your privacy under your control. No mandatory proprietary host components.</text>
-    <rect x="72" y="364" width="150" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="89" cy="381" r="4" fill="#3DDC84"/><text x="101" y="385.5" class="chip">Android 15 QPR2</text><rect x="232" y="364" width="136" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="249" cy="381" r="4" fill="#FACC15"/><text x="261" y="385.5" class="chip">Linux 6.6 LTS</text><rect x="378" y="364" width="150" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="395" cy="381" r="4" fill="#22D3EE"/><text x="407" y="385.5" class="chip">C++20 · WinUI 3</text><rect x="538" y="364" width="143" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="555" cy="381" r="4" fill="#60A5FA"/><text x="567" y="385.5" class="chip">Windows 11 x64</text><rect x="691" y="364" width="114" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="708" cy="381" r="4" fill="#FB923C"/><text x="720" y="385.5" class="chip">Apache-2.0</text><rect x="72" y="408" width="187" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="89" cy="425" r="4" fill="#34D399"/><text x="101" y="429.5" class="chip">Recovery + fastbootd</text><rect x="269" y="408" width="202" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="286" cy="425" r="4" fill="#A78BFA"/><text x="298" y="429.5" class="chip">VirtioFS shared folder</text><rect x="481" y="408" width="194" height="34" rx="17" fill="#0C1117" stroke="#242D38" stroke-width="1.2"/><circle cx="498" cy="425" r="4" fill="#F472B6"/><text x="510" y="429.5" class="chip">8 UI languages + Auto</text>
-    <line x1="72" y1="480" x2="764" y2="480" stroke="#1C232C" stroke-width="1"/>
-    <text x="72" y="508" class="foot">v2.3.0 baseline · Maintained by ITS Engineer · github.com/Open-Source-WSA/Open-WSA-Next</text>
-    </g>
+  <g class="owt-copy">
+    <rect x="2" y="98" width="6" height="15" rx="2" fill="#22D3EE"/>
+    <text class="owt-eyebrow" x="17" y="111">OPEN SOURCE &#183; ANDROID 15 QPR2 &#183; WINDOWS 11 X64</text>
+    <text class="owt-title" x="0" y="240"><tspan class="owt-ch owt-c0">O</tspan><tspan class="owt-ch owt-c1">p</tspan><tspan class="owt-ch owt-c2">e</tspan><tspan class="owt-ch owt-c3">n</tspan><tspan>&#160;</tspan><tspan class="owt-ch owt-c5">W</tspan><tspan class="owt-ch owt-c6">S</tspan><tspan class="owt-ch owt-c7">A</tspan><tspan>&#160;</tspan><tspan class="owt-ch owt-c9">N</tspan><tspan class="owt-ch owt-c10">e</tspan><tspan class="owt-ch owt-c11">x</tspan><tspan class="owt-ch owt-c12">t</tspan><tspan class="owt-caret" dx="2">|</tspan></text>
+    <rect class="owt-caret-run" x="0" y="180" width="6" height="79" rx="2.25" fill="#67E8F9"/>
+    <text class="owt-tagline" x="2" y="290">Android apps, native Windows windows.</text>
+    <text class="owt-footer" x="2" y="338">Maintained by ITS Engineer &#183; Apache-2.0 &#183; github.com/Open-Source-WSA/Open-WSA-Next</text>
+  </g>
 </svg>

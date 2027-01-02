@@ -22,7 +22,7 @@
 
 **भाषाएँ:** [English](README.md) · **हिन्दी** · [简体中文](README.zh-CN.md) · [Español](README.es.md)
 
-<img src="docs/assets/docs-hero.svg" alt="Open WSA Next हीरो बैनर: शीर्षक Open WSA Next, टैगलाइन Android apps, native Windows windows, आठ फ़ीचर चिप्स, एक हरा Android ऐप टाइल और एक लाइव Windows ऐप विंडो" width="100%" />
+<img src="docs/assets/docs-hero.svg" alt="Open WSA Next हीरो बैनर: बाईं ओर मौजूदा एनिमेटेड लोगो, और टैगलाइन Android apps, native Windows windows के साथ टाइप होता शीर्षक Open WSA Next" width="100%" />
 
 **दस्तावेज़ देखें »** [शुरुआत करें](docs/START_HERE.md) · [इंस्टॉलेशन](docs/INSTALLATION.md) · [आर्किटेक्चर](docs/ARCHITECTURE.md) · [बिल्डिंग](docs/BUILDING.md)
 **बग मिला?** [बग रिपोर्ट करें](https://github.com/Open-Source-WSA/Open-WSA-Next/issues) · **कोई विचार है?** [फ़ीचर का अनुरोध करें](https://github.com/Open-Source-WSA/Open-WSA-Next/issues)
@@ -186,7 +186,7 @@ flowchart LR
 | **फ़्लैशिंग और रिकवरी प्रवाह** | पैकेज चयन, SHA-256 सत्यापन, रोलबैक स्नैपशॉट, पार्टीशन लेखन, बूट सत्यापन, और रोलबैक लूप। | [फ़्लैशिंग और रिकवरी](docs/FLASHING_AND_RECOVERY.md) |
 | **होस्ट प्रोसेस, पोर्ट और चैनल** | पाँच Windows प्रोसेस, उनके पोर्ट और चैनल, और जिन गेस्ट हिस्सों से वे बात करते हैं। | [आर्किटेक्चर: प्रोसेस और भूमिकाएँ](docs/ARCHITECTURE.md#processes-folders-and-roles) |
 | **रिपॉज़िटरी मैप** | हर स्रोत, बिल्ड, रिलीज़ और दस्तावेज़ फ़ोल्डर कहाँ जाता है। | [आर्किटेक्चर: रिपॉज़िटरी मैप](docs/ARCHITECTURE.md#repository-map) |
-| **ब्रांड और हीरो आर्टवर्क** | एनिमेटेड लोगो, स्टैटिक ब्रांड हिस्से, और `docs-hero.svg` बनाने वाले चार हीरो हिस्से। | [डिज़ाइन सिस्टम](DESIGN.md) और [`docs/assets/`](docs/assets/) |
+| **ब्रांड और हीरो आर्टवर्क** | एनिमेटेड लोगो, स्टैटिक ब्रांड हिस्से, और `docs-hero.svg` बनाने वाले तीन हीरो हिस्से (बैकड्रॉप, एनिमेटेड लोगो और टाइपिंग संदेश)। | [डिज़ाइन सिस्टम](DESIGN.md) और [`docs/assets/`](docs/assets/) |
 
 <p align="right">(<a href="#readme-top">वापस ऊपर</a>)</p>
 

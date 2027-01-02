@@ -22,7 +22,7 @@
 
 **语言：** [English](README.md) · [हिन्दी](README.hi.md) · **简体中文** · [Español](README.es.md)
 
-<img src="docs/assets/docs-hero.svg" alt="Open WSA Next 主视觉横幅：标题 Open WSA Next、标语 Android apps, native Windows windows、八个功能标签、一个绿色 Android 应用磁贴和一个实时 Windows 应用窗口" width="100%" />
+<img src="docs/assets/docs-hero.svg" alt="Open WSA Next 主视觉横幅：左侧是当前动画标识，右侧是逐字打出的标题 Open WSA Next 和标语 Android apps, native Windows windows" width="100%" />
 
 **浏览文档 »** [从这里开始](docs/START_HERE.md) · [安装](docs/INSTALLATION.md) · [架构](docs/ARCHITECTURE.md) · [构建](docs/BUILDING.md)
 **发现缺陷？** [报告缺陷](https://github.com/Open-Source-WSA/Open-WSA-Next/issues) · **有想法？** [请求新功能](https://github.com/Open-Source-WSA/Open-WSA-Next/issues)
@@ -186,7 +186,7 @@ flowchart LR
 | **刷写与恢复流程** | 选择安装包、SHA-256 校验、回滚快照、写入分区、启动验证和回滚循环。 | [刷写与恢复](docs/FLASHING_AND_RECOVERY.md) |
 | **宿主进程、端口与通道** | 五个 Windows 进程、它们拥有的端口和通道，以及通信的客户机组件。 | [架构：进程与角色](docs/ARCHITECTURE.md#processes-folders-and-roles) |
 | **仓库地图** | 每个源码、构建、发布和文档目录的归属。 | [架构：仓库地图](docs/ARCHITECTURE.md#repository-map) |
-| **品牌与主视觉图** | 动画标识、静态品牌部件，以及组成 `docs-hero.svg` 的四个主视觉部件。 | [设计系统](DESIGN.md) 和 [`docs/assets/`](docs/assets/) |
+| **品牌与主视觉图** | 动画标识、静态品牌部件，以及组成 `docs-hero.svg` 的三个主视觉部件（背景、动画标识和打字文案）。 | [设计系统](DESIGN.md) 和 [`docs/assets/`](docs/assets/) |
 
 <p align="right">(<a href="#readme-top">返回顶部</a>)</p>
 

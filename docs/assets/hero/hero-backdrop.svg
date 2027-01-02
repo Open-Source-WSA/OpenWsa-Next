@@ -1,60 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" width="1600" height="560" role="img" aria-labelledby="ow-title ow-desc">
-  <title id="ow-title">Open WSA Next hero backdrop</title>
-  <desc id="ow-desc">Dark developer-tool backdrop for the Open WSA Next hero banner: near-black canvas, faint technical grid, cyan, teal and violet glows, hairline frame and cyan top accent.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-labelledby="owh-title owh-desc">
+  <title id="owh-title">Open WSA Next hero backdrop</title>
+  <desc id="owh-desc">Dark rounded card backdrop for the Open WSA Next hero banner: a near-black canvas, faint technical grid, cyan, green, teal, and violet glows, a hairline frame, and a vertical divider.</desc>
   <defs>
-    <linearGradient id="bd-edge" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>
-      <stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0.03"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="bd-glow-cyan" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.20"/>
-      <stop offset="0.55" stop-color="#22D3EE" stop-opacity="0.06"/>
-      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="bd-glow-teal" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#14B8A6" stop-opacity="0.16"/>
-      <stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="bd-glow-violet" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#6366F1" stop-opacity="0.14"/>
-      <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="bd-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
-    </pattern>
-    <linearGradient id="bd-grid-fade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/>
-      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.25"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-    <mask id="bd-grid-mask">
-      <rect x="0" y="0" width="1600" height="560" fill="url(#bd-grid-fade)"/>
-    </mask>
-    <linearGradient id="bd-topline" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/>
-      <stop offset="0.18" stop-color="#22D3EE" stop-opacity="0.75"/>
-      <stop offset="0.42" stop-color="#22D3EE" stop-opacity="0"/>
-      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
-    </linearGradient>
+  <clipPath id="owh-card-clip">
+    <rect x="0" y="0" width="1200" height="480" rx="24"/>
+  </clipPath>
+  <linearGradient id="owh-bg-fill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#080C12"/>
+    <stop offset="0.55" stop-color="#07090E"/>
+    <stop offset="1" stop-color="#06080C"/>
+  </linearGradient>
+  <pattern id="owh-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#9CC4E4" stroke-opacity="0.085" stroke-width="1"/>
+  </pattern>
+  <radialGradient id="owh-grid-fade" cx="0.5" cy="0.5" r="0.62">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+    <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.5"/>
+    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.12"/>
+  </radialGradient>
+  <mask id="owh-grid-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="480">
+    <rect x="0" y="0" width="1200" height="480" fill="url(#owh-grid-fade)"/>
+  </mask>
+  <radialGradient id="owh-glow-cyan" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#22D3EE" stop-opacity="0.30"/>
+    <stop offset="0.45" stop-color="#22D3EE" stop-opacity="0.11"/>
+    <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="owh-glow-green" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#3DDC84" stop-opacity="0.20"/>
+    <stop offset="0.5" stop-color="#3DDC84" stop-opacity="0.07"/>
+    <stop offset="1" stop-color="#3DDC84" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="owh-glow-teal" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#14B8A6" stop-opacity="0.26"/>
+    <stop offset="0.5" stop-color="#14B8A6" stop-opacity="0.09"/>
+    <stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="owh-glow-violet" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#6366F1" stop-opacity="0.22"/>
+    <stop offset="0.5" stop-color="#6366F1" stop-opacity="0.07"/>
+    <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="owh-frame" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.20"/>
+    <stop offset="0.28" stop-color="#22D3EE" stop-opacity="0.14"/>
+    <stop offset="0.62" stop-color="#232830" stop-opacity="1"/>
+    <stop offset="1" stop-color="#6366F1" stop-opacity="0.20"/>
+  </linearGradient>
+  <linearGradient id="owh-divider" gradientUnits="userSpaceOnUse" x1="458" y1="88" x2="458" y2="394">
+    <stop offset="0" stop-color="#3A4A5E" stop-opacity="0"/>
+    <stop offset="0.12" stop-color="#3A4A5E" stop-opacity="0.9"/>
+    <stop offset="0.88" stop-color="#3A4A5E" stop-opacity="0.9"/>
+    <stop offset="1" stop-color="#3A4A5E" stop-opacity="0"/>
+  </linearGradient>
   </defs>
-  <style>
-
-  </style>
-
-    <rect x="0" y="0" width="1600" height="560" rx="28" fill="#07080A"/>
-    <rect x="0" y="0" width="1600" height="560" rx="28" fill="url(#bd-grid)" mask="url(#bd-grid-mask)"/>
-    <circle cx="1330" cy="96" r="430" fill="url(#bd-glow-cyan)"/>
-    <circle cx="236" cy="520" r="360" fill="url(#bd-glow-teal)"/>
-    <circle cx="1560" cy="470" r="300" fill="url(#bd-glow-violet)"/>
-    <rect x="0.75" y="0.75" width="1598.5" height="558.5" rx="27.5" fill="none" stroke="url(#bd-edge)" stroke-width="1.5"/>
-    <rect x="0" y="0" width="1600" height="560" rx="28" fill="none" stroke="#232830" stroke-width="1.5"/>
-    <rect x="44" y="0" width="360" height="2" fill="url(#bd-topline)"/>
-    <g fill="none" stroke="#2C3642" stroke-width="1.5" stroke-linecap="round">
-      <path d="M40 66 V40 H66"/>
-      <path d="M1534 40 H1560 V66"/>
-      <path d="M1560 494 V520 H1534"/>
-      <path d="M66 520 H40 V494"/>
-    </g>
+  <g clip-path="url(#owh-card-clip)">
+    <rect x="0" y="0" width="1200" height="480" fill="url(#owh-bg-fill)"/>
+    <rect x="0" y="0" width="1200" height="480" fill="url(#owh-grid)" mask="url(#owh-grid-mask)"/>
+    <circle cx="190" cy="232" r="330" fill="url(#owh-glow-cyan)"/>
+    <circle cx="128" cy="396" r="250" fill="url(#owh-glow-green)"/>
+    <circle cx="838" cy="120" r="330" fill="url(#owh-glow-teal)"/>
+    <circle cx="1128" cy="438" r="280" fill="url(#owh-glow-violet)"/>
+  </g>
+  <rect x="0.7" y="0.7" width="1198.6" height="478.6" rx="23.3" fill="none" stroke="url(#owh-frame)" stroke-width="1.4"/>
+  <line x1="458" y1="88" x2="458" y2="394" stroke="url(#owh-divider)" stroke-width="1.2" stroke-linecap="round"/>
 </svg>

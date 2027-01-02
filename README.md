@@ -22,7 +22,7 @@ An independent, open-source **Android 15 QPR2 (API 35)** subsystem for **Windows
 
 **Languages:** **English** · [हिन्दी](README.hi.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md)
 
-<img src="docs/assets/docs-hero.svg" alt="Open WSA Next hero banner: the title Open WSA Next, the tagline Android apps, native Windows windows, eight feature chips, a green Android app tile, and a live Windows app window" width="100%" />
+<img src="docs/assets/docs-hero.svg" alt="Open WSA Next hero banner: the current animated logo on the left, and the title Open WSA Next typed out beside the tagline Android apps, native Windows windows." width="100%" />
 
 **Explore the docs »** [Start here](docs/START_HERE.md) · [Installation](docs/INSTALLATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md)
 **Found a bug?** [Report a bug](https://github.com/Open-Source-WSA/Open-WSA-Next/issues) · **Have an idea?** [Request a feature](https://github.com/Open-Source-WSA/Open-WSA-Next/issues)
@@ -186,7 +186,7 @@ flowchart LR
 | **Flashing and recovery flow** | Package choice, SHA-256 verification, the rollback snapshot, partition writes, boot verification, and the rollback loop. | [Flashing and recovery](docs/FLASHING_AND_RECOVERY.md) |
 | **Host processes, ports, and channels** | The five Windows processes, the ports and channels they own, and the guest parts they talk to. | [Architecture: processes and roles](docs/ARCHITECTURE.md#processes-folders-and-roles) |
 | **Repository map** | Where each source, build, release, and documentation folder goes. | [Architecture: repository map](docs/ARCHITECTURE.md#repository-map) |
-| **Brand and hero artwork** | The animated logo, the static brand parts, and the four hero parts that compose `docs-hero.svg`. | [Design system](DESIGN.md) and [`docs/assets/`](docs/assets/) |
+| **Brand and hero artwork** | The animated logo, the static brand parts, and the three hero parts (backdrop, animated logo, and typing message) that compose `docs-hero.svg`. | [Design system](DESIGN.md) and [`docs/assets/`](docs/assets/) |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
