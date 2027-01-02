@@ -1,3 +1,7 @@
+---
+description: "Open WSA Next flashing and recovery: built-in bootloader, AOSP Recovery, fastbootd, boot images, Recovery add-ons, rollback snapshots, and safety checks."
+---
+
 # Flashing and recovery
 
 **Open WSA Next ships with its own bootloader, recovery environment, and `fastbootd`.** You can use them to flash a boot image, install a Recovery add-on, write individual partitions, or replace the whole system with a custom ROM — without any external flashing tools, and with automatic rollback snapshots before anything is written.

@@ -1,3 +1,7 @@
+---
+description: "Create and flash Open WSA Next custom ROMs with the openwsa-rom-v1 package format: manifest, boot and kernel properties, packaging tools, and porting."
+---
+
 # Custom ROM guide
 
 **Open WSA Next can run Android systems you build yourself.** Its built-in bootloader, Recovery, and `fastbootd` understand a small, documented flashing contract: the `openwsa-rom-v1` package format, standard Android boot images, and raw or sparse partition images.

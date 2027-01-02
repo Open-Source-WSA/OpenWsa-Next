@@ -1,3 +1,7 @@
+---
+description: "Open WSA Next GPU compatibility: shipped Vulkan and D3D11 fixes, open AMD Radeon and Intel Arc issues, and the validation checklist for graphics changes."
+---
+
 # GPU compatibility plan
 
 **The goal: Open WSA Next's zero-copy graphics path should work well on every modern Windows GPU, not just the validated baseline.** This page records what has already been fixed, what is still open for each vendor, and the exact checks a graphics change must pass before it ships.

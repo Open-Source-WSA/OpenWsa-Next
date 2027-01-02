@@ -1,3 +1,7 @@
+---
+description: "New to Open WSA Next? Learn what it is, whether your Windows 11 x64 PC can run it, which package to download, how to install it, and what to expect."
+---
+
 # Start here: Open WSA Next in plain language
 
 **Who this is for:** anyone who wants to run Android apps on a Windows PC and would rather not read source code first. No developer background is assumed.

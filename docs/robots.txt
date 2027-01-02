@@ -1,0 +1,7 @@
+# robots.txt for the Open WSA Next documentation site.
+# Search engines, answer engines, and AI assistants are welcome to crawl,
+# index, and cite these public docs. No crawler is blocked.
+User-agent: *
+Allow: /
+
+Sitemap: https://open-source-wsa.github.io/Open-WSA-Next/sitemap.xml

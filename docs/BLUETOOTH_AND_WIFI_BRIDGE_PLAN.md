@@ -1,3 +1,7 @@
+---
+description: "Design and status of Open WSA Next Bluetooth and Wi-Fi bridges: implemented host bridges, Bluetooth modes, Wi-Fi mirroring, and the Stage 1F guest plan."
+---
+
 # Bluetooth and Wi-Fi host bridge plan
 
 **Status:** **Host-side `HostBluetoothBridge` (vsock `22510`) and `HostWifiBridge` (vsock `22511`) are implemented and verified on live hardware** (`/W4 /WX`, 0 warnings, 0 errors; host network uplink untouched).

@@ -1,3 +1,7 @@
+---
+description: "Open WSA Next networking: WFP isolation by default, opt-in LAN access, VirtioFS shared folder, host ports, and Bluetooth and Wi-Fi bridges."
+---
+
 # Networking and bridges
 
 **Open WSA Next connects Android to Windows through virtual networking, HvSocket channels, VirtioFS, and two host-device bridges — with privacy and loopback-only defaults.** This guide covers the default security posture, LAN access, the shared folder, every port Open WSA Next uses, and the Bluetooth and Wi-Fi bridges.

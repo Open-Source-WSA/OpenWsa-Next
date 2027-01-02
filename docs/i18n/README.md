@@ -1,3 +1,7 @@
+---
+description: "Open WSA Next documentation translation policy: current README languages, how translations are reviewed, and how to add or update a translation."
+---
+
 # Documentation translations
 
 **Open WSA Next documentation is written in English first.** Translations are community-maintained on a best-effort basis, and every one of them makes the project easier to adopt.

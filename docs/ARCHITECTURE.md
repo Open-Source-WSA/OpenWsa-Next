@@ -1,3 +1,7 @@
+---
+description: "Open WSA Next architecture: the C++20 and WinUI 3 Windows host, Android 15 QPR2 guest, Hyper-V VM, boot sequence, channels, ports, storage, and security."
+---
+
 # Architecture
 
 **Open WSA Next is two systems working as one.** A Windows host stack — written in C++20 with WinUI 3, Direct3D 11, and Hyper-V APIs — owns the windows, graphics presentation, audio, devices, networking policy, bootloader, recovery, and VM lifecycle. Inside a Hyper-V virtual machine, an Android 15 QPR2 guest (on a Linux 6.6 LTS kernel) runs apps and the Open WSA Next integration components that make them behave like desktop programs.

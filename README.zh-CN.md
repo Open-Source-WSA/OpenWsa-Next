@@ -8,7 +8,7 @@
 
 **Android 应用，原生 Windows 窗口。**
 
-面向 **Windows 11 x64** 的独立开源 **Android 15 QPR2 (API 35)** 子系统——每个 Android 应用都运行在真正的、可调整大小的桌面窗口中，与你的 Windows 应用并排使用。
+面向 **Windows 11 x64** 的独立开源 **Android 15 QPR2 (API 35)** 子系统，也是 Microsoft 已停止支持的 Windows Subsystem for Android (WSA) 的社区构建替代方案——每个 Android 应用都运行在真正的、可调整大小的桌面窗口中，与你的 Windows 应用并排使用。
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 ![Android](https://img.shields.io/badge/Android-15%20QPR2%20%28API%2035%29-3DDC84.svg)
@@ -72,7 +72,7 @@
 
 ### Open WSA Next 是什么？
 
-**Open WSA Next 让你在 Windows 11 电脑上以普通、可调整大小的桌面窗口运行 Android 应用。**
+**Open WSA Next 是 Microsoft Windows Subsystem for Android (WSA) 的开源替代方案：让你在 Windows 11 电脑上以普通、可调整大小的桌面窗口运行 Android 应用。**
 
 每个 Android 应用都有自己的 Windows 窗口，带标题栏、任务栏按钮并支持 Alt+Tab。你可以把它拖成任意大小、移到另一台显示器、用 Windows 键盘复制粘贴，同时继续在 Windows 桌面上工作。
 
@@ -90,6 +90,8 @@
 <p align="right">(<a href="#readme-top">返回顶部</a>)</p>
 
 ### 为什么选择 Open WSA Next？
+
+Microsoft 已于 2025 年 3 月停止支持 Windows Subsystem for Android (WSA)。Open WSA Next 是面向 Windows 11 x64 的独立开源 WSA 替代方案：它不包含 Microsoft 的闭源宿主，目标平台是 Android 15 QPR2 而非 Android 13。社区 WSA 重打包（如 WSABuilds 和 MagiskOnWSA）是为 Microsoft 的 WSA 镜像添加 Google 服务或 Root；消费级 Android 模拟器（如 BlueStacks、LDPlayer 和 Google Play Games on PC）通常是闭源的，并且更侧重游戏；Linux Android 运行时（如 Waydroid 和 Anbox）则需要 Linux 桌面。下表如实比较各自的定位。
 
 | | 官方 WSA（Microsoft） | 社区 WSA 重打包 | Android 模拟器 | Linux Android 运行时 | **Open WSA Next** |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -443,6 +445,7 @@ Open WSA Next 是两个系统通过一份刻意保持小巧的契约对话。先
 - **完整文档地图：** [docs/README.md](docs/README.md)
 - **视觉概览：** [架构](docs/ARCHITECTURE.md) · [启动顺序](docs/ARCHITECTURE.md#boot-sequence) · [显示管线](docs/GPU_AND_DISPLAY.md) · [刷写与恢复](docs/FLASHING_AND_RECOVERY.md) · [宿主进程](docs/ARCHITECTURE.md#processes-folders-and-roles) · [仓库地图](docs/ARCHITECTURE.md#repository-map) · [设计系统](DESIGN.md)
 - **纯 Markdown 文档网站：** 由 GitHub Pages 使用 Jekyll 和标准主题从 `docs/` 生成——[docs/README.md](docs/README.md) 或在线访问 [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
+- **AI 助手与答案引擎概览：** [llms.txt](https://open-source-wsa.github.io/Open-WSA-Next/llms.txt) 概述 Open WSA Next 的事实、限制与对比，并链接到每一篇指南。
 - **发布说明与历史：** [RELEASE_NOTES_v2.3.0.md](RELEASE_NOTES_v2.3.0.md) · [CHANGELOG.md](CHANGELOG.md)
 - **法律与清单：** [NOTICE](NOTICE) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [SOURCE_INVENTORY.md](SOURCE_INVENTORY.md)
 

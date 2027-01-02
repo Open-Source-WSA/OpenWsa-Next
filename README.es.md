@@ -8,7 +8,7 @@
 
 **Aplicaciones Android, ventanas nativas de Windows.**
 
-Un subsistema **Android 15 QPR2 (API 35)** independiente y de código abierto para **Windows 11 x64**: cada aplicación Android se ejecuta en una ventana de escritorio real y redimensionable, junto a tus aplicaciones de Windows.
+Un subsistema **Android 15 QPR2 (API 35)** independiente y de código abierto para **Windows 11 x64** y una alternativa comunitaria a Windows Subsystem for Android (WSA) de Microsoft, ya descontinuado: cada aplicación Android se ejecuta en una ventana de escritorio real y redimensionable, junto a tus aplicaciones de Windows.
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 ![Android](https://img.shields.io/badge/Android-15%20QPR2%20%28API%2035%29-3DDC84.svg)
@@ -72,7 +72,7 @@ Un subsistema **Android 15 QPR2 (API 35)** independiente y de código abierto pa
 
 ### ¿Qué es Open WSA Next?
 
-**Open WSA Next te permite ejecutar aplicaciones Android en un PC con Windows 11 en ventanas de escritorio normales y redimensionables.**
+**Open WSA Next es una alternativa de código abierto a Windows Subsystem for Android (WSA) de Microsoft: te permite ejecutar aplicaciones Android en un PC con Windows 11 en ventanas de escritorio normales y redimensionables.**
 
 Cada aplicación Android tiene su propia ventana de Windows, con barra de título, botón en la barra de tareas y compatibilidad con Alt+Tab. Arrástrala a cualquier tamaño, muévela entre monitores, copia y pega con tu teclado de Windows y sigue trabajando en tu escritorio de Windows al mismo tiempo.
 
@@ -90,6 +90,8 @@ Por debajo, una **máquina virtual Hyper-V** ligera ejecuta **Android 15 QPR2** 
 <p align="right">(<a href="#readme-top">volver arriba</a>)</p>
 
 ### ¿Por qué Open WSA Next?
+
+Microsoft dejó de dar soporte a su Windows Subsystem for Android (WSA) en marzo de 2025. Open WSA Next es una alternativa WSA independiente y de código abierto para Windows 11 x64: no incluye el anfitrión cerrado de Microsoft y apunta a Android 15 QPR2 en lugar de Android 13. Los repacks comunitarios de WSA (como WSABuilds y MagiskOnWSA) añaden servicios de Google o root a las imágenes de WSA de Microsoft; los emuladores Android de consumo (como BlueStacks, LDPlayer y Google Play Games on PC) suelen ser de código cerrado y estar centrados en juegos; y los entornos Android para Linux (como Waydroid y Anbox) necesitan un escritorio Linux. La siguiente tabla compara los enfoques con honestidad.
 
 | | WSA oficial (Microsoft) | Repacks comunitarios de WSA | Emuladores Android | Entornos Android en Linux | **Open WSA Next** |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -443,6 +445,7 @@ Cada guía de este repositorio explica sus conceptos junto al código real. Empi
 - **Mapa completo de la documentación:** [docs/README.md](docs/README.md)
 - **Resúmenes visuales:** [arquitectura](docs/ARCHITECTURE.md) · [secuencia de arranque](docs/ARCHITECTURE.md#boot-sequence) · [tubería de visualización](docs/GPU_AND_DISPLAY.md) · [flasheo y recuperación](docs/FLASHING_AND_RECOVERY.md) · [procesos del anfitrión](docs/ARCHITECTURE.md#processes-folders-and-roles) · [mapa del repositorio](docs/ARCHITECTURE.md#repository-map) · [sistema de diseño](DESIGN.md)
 - **Sitio web de documentación solo Markdown:** generado desde `docs/` por GitHub Pages con Jekyll y un tema estándar — [docs/README.md](docs/README.md) o en línea en [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
+- **Resumen para asistentes de IA y motores de respuestas:** [llms.txt](https://open-source-wsa.github.io/Open-WSA-Next/llms.txt) resume los datos, límites y comparativas de Open WSA Next y enlaza todas las guías.
 - **Notas de la versión e historial:** [RELEASE_NOTES_v2.3.0.md](RELEASE_NOTES_v2.3.0.md) · [CHANGELOG.md](CHANGELOG.md)
 - **Legal e inventario:** [NOTICE](NOTICE) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [SOURCE_INVENTORY.md](SOURCE_INVENTORY.md)
 

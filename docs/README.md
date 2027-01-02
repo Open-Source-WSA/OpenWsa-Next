@@ -1,8 +1,13 @@
+---
+title: Open WSA Next
+description: "Open WSA Next is an open-source Android 15 QPR2 subsystem that runs Android apps in native Windows 11 x64 desktop windows. Install, FAQ, architecture."
+---
+
 # Open WSA Next documentation
 
 <img src="assets/docs-hero.svg" alt="Open WSA Next hero banner: the current animated logo on the left, and the title Open WSA Next typed out beside the tagline Android apps, native Windows windows." width="100%" />
 
-**Welcome to the official documentation for Open WSA Next** — an independent, open-source **Android 15 QPR2 (API 35)** subsystem for **Windows 11 x64** (build 22000 or later) that runs Android apps in normal, resizable desktop windows. It is maintained by **ITS Engineer** and licensed under **Apache-2.0**.
+**Welcome to the official documentation for Open WSA Next** — an independent, open-source **Android 15 QPR2 (API 35)** subsystem for **Windows 11 x64** (build 22000 or later) that runs Android apps in normal, resizable desktop windows. It is a community-built alternative to Microsoft's discontinued Windows Subsystem for Android (WSA), maintained by **ITS Engineer** and licensed under **Apache-2.0**.
 
 <p align="center">
   <sub>Android 15 QPR2 (API 35) · Linux 6.6 LTS · Windows 11 x64 · C++20 / WinUI 3 · Apache-2.0</sub>
@@ -16,7 +21,48 @@ This page is the documentation home **and** the map. Pick the path that matches 
 > **Release status:** the v2.3.0 packages are described in the [v2.3.0 release notes](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/RELEASE_NOTES_v2.3.0.md) and [Changelog](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/CHANGELOG.md), but the archives have not yet been uploaded to the new repository's [Releases](https://github.com/Open-Source-WSA/Open-WSA-Next/releases) page.
 
 > [!TIP]
-> **In this guide:** (1) a quick start table, (2) the feature breakdown, (3) the architecture at a glance, (4) reading paths for your role, (5) the complete index of every guide, (6) the honest status roadmap, (7) compatibility limits, (8) visual guides and brand assets, (9) conventions and baseline, and (10) how the Markdown-only website is built.
+> **In this guide:** (1) quick answers, (2) a quick start table, (3) the feature breakdown, (4) the architecture at a glance, (5) reading paths for your role, (6) the complete index of every guide, (7) the honest status roadmap, (8) compatibility limits, (9) visual guides and brand assets, (10) conventions and baseline, and (11) how the Markdown-only website is built.
+
+## Quick answers
+
+### What is Open WSA Next?
+
+Open WSA Next is an open-source **Windows Subsystem for Android (WSA) alternative**: it runs Android apps on a Windows 11 x64 PC (build 22000 or later) in native, resizable Windows desktop windows. A lightweight **Hyper-V virtual machine** runs **Android 15 QPR2 (API 35)** on a **Linux 6.6 LTS** kernel, while an open **C++20 / WinUI 3** host stack owns the windows, graphics, audio, devices, networking policy, bootloader, recovery, and VM lifecycle. It is maintained by **ITS Engineer** in the **Open-Source-WSA** organization and licensed under **Apache-2.0**.
+
+### Is Open WSA Next a replacement for Microsoft's Windows Subsystem for Android (WSA)?
+
+Open WSA Next is an independent, open-source replacement for Microsoft's discontinued Windows Subsystem for Android (WSA). Microsoft ended support for its official WSA in March 2025, and its host was closed source. Open WSA Next does not ship Microsoft's host, targets Android 15 QPR2 instead of Android 13, and adds a built-in bootloader, AOSP Recovery, `fastbootd`, and custom ROM support. It is not a fork of Microsoft's WSA and is not affiliated with Microsoft.
+
+### Does Open WSA Next work on Windows 10, ARM64, or 32-bit Windows?
+
+No. Open WSA Next supports **Windows 11 x64 (build 22000 or later)** with virtualization enabled only. Windows 10, 32-bit Windows, and ARM64 Windows hosts are not supported. ARM64 Windows host support is a research item with no release date; ARM Android apps do run on an x64 host through binary translation in release bundles.
+
+### How do I install and run Android apps on Windows 11 with Open WSA Next?
+
+Open WSA Next installs from a signed package: extract it, run `Run-Install.cmd`, and wait one to three minutes for the first boot. The v2.3.0 archives are not yet uploaded to this repository's [Releases](https://github.com/Open-Source-WSA/Open-WSA-Next/releases) page; the package list and sizes are in the [v2.3.0 release notes](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/RELEASE_NOTES_v2.3.0.md). After first boot, Android apps open in their own Windows windows, and APKs install by double-click, by dragging onto an OpenWsa window, or from OpenWsa Settings. The GMS and GMS-Magisk packages include the Play Store; Stock and Magisk packages do not. See the [Installation guide](INSTALLATION.md).
+
+### Is Open WSA Next free and open source?
+
+Yes. Open WSA Next is free and open source: original source code is licensed under **Apache-2.0**, and third-party components keep their own licenses. The Windows host, Android integration code, bootloader, recovery environment, and release tooling are developed in public in the [Open-Source-WSA/Open-WSA-Next](https://github.com/Open-Source-WSA/Open-WSA-Next) repository.
+
+### What are the known limitations?
+
+- **Host:** Windows 11 x64 (build 22000 or later) only; no Windows 10, 32-bit Windows, or ARM64 Windows host support.
+- **Virtual machine limits:** hardware-backed Play Integrity attestation, Widevine L1, and some anti-cheat systems may be rejected or degraded inside a VM.
+- **GPU coverage:** multi-GPU zero-copy rendering is verified on Intel UHD + NVIDIA GeForce hardware; AMD Radeon, Intel Arc, and older WDDM drivers are less tested, and an OpenGL ES (ANGLE) fallback is available.
+- **Memory:** on 8–12 GB machines, heavy WSL2 workloads compete with Android for Hyper-V memory.
+- **Release status:** v2.3.0 archives are not yet uploaded to this repository's Releases page; planned and research items have no release dates.
+
+### How does Open WSA Next compare with other ways to run Android apps on Windows?
+
+| Option | What it is | How Open WSA Next differs |
+| :--- | :--- | :--- |
+| **Microsoft Windows Subsystem for Android (WSA)** | Microsoft's official Android subsystem for Windows 11 with the Amazon Appstore; support ended in March 2025. Closed-source host, Android 13 baseline. | Independent and open source (Apache-2.0), Android 15 QPR2 baseline, open C++20 / WinUI 3 host, built-in bootloader, recovery, `fastbootd`, and custom ROM support. |
+| **Community WSA repacks (WSABuilds, MagiskOnWSA, and similar)** | Repackaged Microsoft WSA images with Google services and/or root added. | Does not ship Microsoft's closed-source host; newer Android baseline; built-in OTA/ROM tooling and multi-GPU rendering. |
+| **Consumer Android emulators (BlueStacks, LDPlayer, Google Play Games on PC, and similar)** | Usually closed-source products focused on games and app compatibility. | Open source and focused on making Android apps feel like Windows apps. Emulators are still the better choice for some games and anti-cheat titles. |
+| **Linux Android runtimes (Waydroid, Anbox, and similar)** | Run Android under Linux and usually need a Linux desktop environment. | Windows-native: Hyper-V, WinUI 3, Windows graphics drivers, and Windows desktop integration without a Linux desktop. |
+
+Open WSA Next is an independent project and is not affiliated with, endorsed by, or sponsored by Microsoft Corporation, Google LLC, Intel Corporation, or Amazon.
 
 ---
 
@@ -144,6 +190,7 @@ flowchart TD
 | | |
 | :--- | :--- |
 | **Product version** | v2.3.0 (published 2026-11-29) |
+| **Maintainer** | [ITS Engineer](https://github.com/itsengineer) in the [Open-Source-WSA](https://github.com/Open-Source-WSA) organization |
 | **Android** | 15 QPR2 (API 35), `x86_64` guest with ARM binary translation in release bundles |
 | **Kernel** | Linux 6.6 LTS with [`kernel/openwsa_x86_64.fragment`](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/kernel/openwsa_x86_64.fragment) |
 | **Host** | C++20 / WinUI 3, Windows 11 x64 only (build 22000 or later) |
@@ -438,7 +485,9 @@ The `docs/` folder is published as a Markdown-only website by GitHub Pages:
 
 - **Open the documentation home** — this page: hero, feature breakdown, architecture at a glance, roadmap status, compatibility limits, and links to every guide.
 - **One source, two outputs:** GitHub renders the `.md` files in the repository; GitHub Pages renders the same files with Jekyll and the standard `jekyll-theme-slate` theme. There are no hand-written website `.html`, `.css`, or `.js` files — only Markdown, SVG/PNG assets, and `docs/_config.yml`.
-- Jekyll renders every Markdown page, rewrites relative `.md` links, extracts titles from the first heading, and generates the sitemap. Links to repository-root files use full GitHub URLs so they resolve on both outputs.
+- Jekyll renders every Markdown page, reads each page's title and description from Markdown front matter (falling back to the first heading), rewrites relative `.md` links, and generates the sitemap. Links to repository-root files use full GitHub URLs so they resolve on both outputs.
+- The Jekyll SEO tag emits a unique title and description, a canonical URL, Open Graph and Twitter card metadata with a 1200 x 630 social preview image, and JSON-LD (`WebSite` for this home page and `WebPage` for each guide).
+- **Search and AI discovery:** [llms.txt](llms.txt) gives AI assistants a short, factual overview of Open WSA Next with links to these guides; [robots.txt](robots.txt) welcomes crawlers and points to the [sitemap](https://open-source-wsa.github.io/Open-WSA-Next/sitemap.xml).
 - All site asset paths are relative, so the site works from the project subpath `/Open-WSA-Next/`. The README document is published as the site index.
 - Publishing settings: **Settings → Pages → Source: Deploy from a branch → `main` → `/docs`**.
 - Online at [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/).

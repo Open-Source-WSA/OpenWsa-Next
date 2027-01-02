@@ -1,3 +1,7 @@
+---
+description: "Copy-paste Open WSA Next documentation components for GitHub Markdown: safe HTML cards, details blocks, tables, keyboard keys, and what GitHub strips."
+---
+
 # Documentation components: HTML and CSS inside Markdown
 
 **Open WSA Next documentation is Markdown-first, but it does not stop at plain text.** GitHub renders a safe subset of HTML directly inside `.md` files, so every guide in this repository can contain live HTML cards, collapsible `<details>` blocks, `<kbd>` shortcuts, aligned tables, and `<picture>` elements — and every guide also shows the HTML and CSS source in fenced code blocks so you can copy it into your own page.

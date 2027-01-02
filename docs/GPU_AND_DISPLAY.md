@@ -1,3 +1,7 @@
+---
+description: "How Open WSA Next renders Android apps in Windows: Vulkan and ANGLE to Direct3D 11, zero-rebuild live resize, multi-GPU selection, and troubleshooting."
+---
+
 # GPU and display
 
 **Open WSA Next presents every Android app as a native Windows window — and most of the engineering in the project exists to make that feel effortless.** This guide explains how a frame gets from an Android app to your monitor, why resizing a window doesn't restart the app, how GPU selection works, and what to check when graphics misbehave.

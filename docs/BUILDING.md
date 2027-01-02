@@ -1,3 +1,7 @@
+---
+description: "Build Open WSA Next from source: Windows host with MSBuild, Android 15 guest with the NDK, Linux 6.6 kernel configuration, signing, and release packaging."
+---
+
 # Building from source
 
 **This guide takes you from a clean checkout to built host binaries, guest components, a kernel configuration, and a release package.** It covers the Windows host build, the Android 15 guest build, localization, code signing, and release verification — with the real commands and the real build scripts quoted beside the explanation.

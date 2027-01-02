@@ -1,3 +1,7 @@
+---
+description: "How to install Open WSA Next on Windows 11 x64: requirements, checksum and signature checks, the one-click installer, first boot, updates, and uninstall."
+---
+
 # Installation
 
 **This guide takes you from a fresh Windows 11 PC to Open WSA Next running your first Android app.** It covers requirements, checksum and signature verification, the one-click installer, first-run behavior, configuration notes, updates, clean uninstall, and troubleshooting.

@@ -8,7 +8,7 @@
 
 **Android apps, native Windows windows.**
 
-An independent, open-source **Android 15 QPR2 (API 35)** subsystem for **Windows 11 x64** — every Android app runs in a real, resizable desktop window, side by side with your Windows apps.
+An independent, open-source **Android 15 QPR2 (API 35)** subsystem for **Windows 11 x64** and a community-built alternative to Microsoft's discontinued Windows Subsystem for Android (WSA) — every Android app runs in a real, resizable desktop window, side by side with your Windows apps.
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 ![Android](https://img.shields.io/badge/Android-15%20QPR2%20%28API%2035%29-3DDC84.svg)
@@ -72,7 +72,7 @@ An independent, open-source **Android 15 QPR2 (API 35)** subsystem for **Windows
 
 ### What is Open WSA Next?
 
-**Open WSA Next lets you run Android apps on a Windows 11 PC in normal, resizable desktop windows.**
+**Open WSA Next is an open-source alternative to Microsoft's Windows Subsystem for Android (WSA): it lets you run Android apps on a Windows 11 PC in normal, resizable desktop windows.**
 
 Each Android app gets its own Windows window with a title bar, a taskbar button, and Alt+Tab support. Drag it to any size, move it between monitors, copy and paste with your Windows keyboard, and keep working on your Windows desktop at the same time.
 
@@ -90,6 +90,8 @@ Under the hood, a lightweight **Hyper-V virtual machine** runs **Android 15 QPR2
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Why Open WSA Next?
+
+Microsoft ended support for its Windows Subsystem for Android (WSA) in March 2025. Open WSA Next is an independent, open-source WSA alternative for Windows 11 x64: it does not ship Microsoft's closed-source host, and it targets Android 15 QPR2 instead of Android 13. Community WSA repacks (such as WSABuilds and MagiskOnWSA) add Google services or root to Microsoft's WSA images, consumer Android emulators (such as BlueStacks, LDPlayer, and Google Play Games on PC) are usually closed source and game-focused, and Linux Android runtimes (such as Waydroid and Anbox) need a Linux desktop. The table below compares scope honestly.
 
 | | Official WSA (Microsoft) | Community WSA repacks | Android emulators | Linux Android runtimes | **Open WSA Next** |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -443,6 +445,7 @@ Every guide in this repository explains its concepts next to the real code. Star
 - **Full documentation map:** [docs/README.md](docs/README.md)
 - **Visual overviews:** [architecture](docs/ARCHITECTURE.md) · [boot sequence](docs/ARCHITECTURE.md#boot-sequence) · [display pipeline](docs/GPU_AND_DISPLAY.md) · [flashing and recovery](docs/FLASHING_AND_RECOVERY.md) · [host processes](docs/ARCHITECTURE.md#processes-folders-and-roles) · [repository map](docs/ARCHITECTURE.md#repository-map) · [design system](DESIGN.md)
 - **Markdown-only documentation website:** built from `docs/` by GitHub Pages with Jekyll and a standard theme — [docs/README.md](docs/README.md) or online at [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
+- **AI assistant and answer-engine overview:** [llms.txt](https://open-source-wsa.github.io/Open-WSA-Next/llms.txt) summarizes Open WSA Next facts, limits, and comparisons, and links every guide.
 - **Release notes and history:** [RELEASE_NOTES_v2.3.0.md](RELEASE_NOTES_v2.3.0.md) · [CHANGELOG.md](CHANGELOG.md)
 - **Legal and inventory:** [NOTICE](NOTICE) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [SOURCE_INVENTORY.md](SOURCE_INVENTORY.md)
 

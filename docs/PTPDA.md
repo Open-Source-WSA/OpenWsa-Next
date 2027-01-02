@@ -1,3 +1,7 @@
+---
+description: "PTPDA, the Premium Technical Product Documentation Architecture used by every Open WSA Next Markdown file: layers, templates, diagram rules, and status labels."
+---
+
 # PTPDA: Premium Technical Product Documentation Architecture
 
 <p align="center">

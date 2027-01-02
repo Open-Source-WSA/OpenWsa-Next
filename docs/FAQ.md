@@ -1,3 +1,7 @@
+---
+description: "Answers to common Open WSA Next questions: Windows 11 support, startup errors, GPU fixes, Play Store and GMS, Magisk, networking, and performance."
+---
+
 # FAQ and troubleshooting
 
 **Real questions from people setting up and using Open WSA Next, with direct answers and fixes.** Scan the headings, or jump to the section you need.

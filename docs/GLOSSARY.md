@@ -1,3 +1,7 @@
+---
+description: "Glossary of Open WSA Next and Android-on-Windows terms: WSA, Hyper-V, HCS, VirtioFS, WFP, gfxstream, ANGLE, Vulkan, freeform windows, and more."
+---
+
 # Glossary
 
 **Every term used in the Open WSA Next documentation, explained in one place.** Entries are alphabetical. If a word in a guide feels like jargon, look it up here, then return to where you were.

@@ -8,7 +8,7 @@
 
 **Android ऐप्स, मूल Windows विंडो में।**
 
-**Windows 11 x64** के लिए एक स्वतंत्र, ओपन-सोर्स **Android 15 QPR2 (API 35)** सबसिस्टम — हर Android ऐप एक असली, रीसाइज़ होने वाली डेस्कटॉप विंडो में, आपके Windows ऐप्स के ठीक बगल में चलता है।
+**Windows 11 x64** के लिए एक स्वतंत्र, ओपन-सोर्स **Android 15 QPR2 (API 35)** सबसिस्टम — और Microsoft के बंद हो चुके Windows Subsystem for Android (WSA) का समुदाय-निर्मित विकल्प — हर Android ऐप एक असली, रीसाइज़ होने वाली डेस्कटॉप विंडो में, आपके Windows ऐप्स के ठीक बगल में चलता है।
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 ![Android](https://img.shields.io/badge/Android-15%20QPR2%20%28API%2035%29-3DDC84.svg)
@@ -72,7 +72,7 @@
 
 ### Open WSA Next क्या है?
 
-**Open WSA Next आपको Windows 11 पीसी पर Android ऐप्स सामान्य, रीसाइज़ करने योग्य डेस्कटॉप विंडो में चलाने देता है।**
+**Open WSA Next, Microsoft के Windows Subsystem for Android (WSA) का एक ओपन-सोर्स विकल्प है: यह आपको Windows 11 पीसी पर Android ऐप्स सामान्य, रीसाइज़ करने योग्य डेस्कटॉप विंडो में चलाने देता है।**
 
 हर Android ऐप को अपनी Windows विंडो मिलती है — टाइटल बार, टास्कबार बटन और Alt+Tab सपोर्ट के साथ। आप उसे किसी भी आकार तक खींच सकते हैं, मॉनिटरों के बीच ले जा सकते हैं, Windows कीबोर्ड से कॉपी-पेस्ट कर सकते हैं और साथ ही अपने Windows डेस्कटॉप पर काम करते रह सकते हैं।
 
@@ -90,6 +90,8 @@
 <p align="right">(<a href="#readme-top">वापस ऊपर</a>)</p>
 
 ### Open WSA Next ही क्यों?
+
+Microsoft ने मार्च 2025 में अपने Windows Subsystem for Android (WSA) का समर्थन बंद कर दिया। Open WSA Next, Windows 11 x64 के लिए एक स्वतंत्र, ओपन-सोर्स WSA विकल्प है: इसमें Microsoft का क्लोज़्ड-सोर्स होस्ट शामिल नहीं है, और इसका लक्ष्य Android 13 के बजाय Android 15 QPR2 है। समुदाय WSA रीपैक (जैसे WSABuilds और MagiskOnWSA) Microsoft की WSA इमेज में Google सेवाएँ या रूट जोड़ते हैं, उपभोक्ता Android एमुलेटर (जैसे BlueStacks, LDPlayer और Google Play Games on PC) आमतौर पर क्लोज़्ड-सोर्स और गेम-केंद्रित होते हैं, और Linux Android रनटाइम (जैसे Waydroid और Anbox) के लिए Linux डेस्कटॉप चाहिए। नीचे दी गई तालिका दायरे की ईमानदार तुलना करती है।
 
 | | आधिकारिक WSA (Microsoft) | समुदाय WSA रीपैक | Android एमुलेटर | Linux Android रनटाइम | **Open WSA Next** |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -443,6 +445,7 @@ Open WSA Next दो सिस्टम हैं जो जानबूझक�
 - **पूरा दस्तावेज़ नक्शा:** [docs/README.md](docs/README.md)
 - **विज़ुअल अवलोकन:** [आर्किटेक्चर](docs/ARCHITECTURE.md) · [बूट अनुक्रम](docs/ARCHITECTURE.md#boot-sequence) · [डिस्प्ले पाइपलाइन](docs/GPU_AND_DISPLAY.md) · [फ़्लैशिंग और रिकवरी](docs/FLASHING_AND_RECOVERY.md) · [होस्ट प्रोसेस](docs/ARCHITECTURE.md#processes-folders-and-roles) · [रिपॉज़िटरी मैप](docs/ARCHITECTURE.md#repository-map) · [डिज़ाइन सिस्टम](DESIGN.md)
 - **Markdown-आधारित दस्तावेज़ वेबसाइट:** GitHub Pages द्वारा `docs/` से Jekyll और मानक थीम के साथ बनाई गई — [docs/README.md](docs/README.md) या ऑनलाइन [open-source-wsa.github.io/Open-WSA-Next](https://open-source-wsa.github.io/Open-WSA-Next/)
+- **AI सहायक और उत्तर-इंजन अवलोकन:** [llms.txt](https://open-source-wsa.github.io/Open-WSA-Next/llms.txt) Open WSA Next के तथ्यों, सीमाओं और तुलनाओं का सारांश देता है और हर गाइड को लिंक करता है।
 - **रिलीज़ नोट्स और इतिहास:** [RELEASE_NOTES_v2.3.0.md](RELEASE_NOTES_v2.3.0.md) · [CHANGELOG.md](CHANGELOG.md)
 - **कानूनी और सूची:** [NOTICE](NOTICE) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [SOURCE_INVENTORY.md](SOURCE_INVENTORY.md)
 
