@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="docs/assets/logo-animated.svg" width="120" height="120" alt="एनिमेटेड Open WSA Next लोगो" />
+<img src="docs/assets/docs-hero.svg" alt="Open WSA Next हीरो बैनर: बाईं ओर मौजूदा एनिमेटेड लोगो, और टैगलाइन Android apps, native Windows windows के साथ टाइप होता शीर्षक Open WSA Next" width="100%" />
 
 # Open WSA Next
 
@@ -21,8 +21,6 @@
 ![README languages](https://img.shields.io/badge/README-4%20languages-F59E0B.svg)
 
 **भाषाएँ:** [English](README.md) · **हिन्दी** · [简体中文](README.zh-CN.md) · [Español](README.es.md)
-
-<img src="docs/assets/docs-hero.svg" alt="Open WSA Next हीरो बैनर: बाईं ओर मौजूदा एनिमेटेड लोगो, और टैगलाइन Android apps, native Windows windows के साथ टाइप होता शीर्षक Open WSA Next" width="100%" />
 
 **दस्तावेज़ देखें »** [शुरुआत करें](docs/START_HERE.md) · [इंस्टॉलेशन](docs/INSTALLATION.md) · [आर्किटेक्चर](docs/ARCHITECTURE.md) · [बिल्डिंग](docs/BUILDING.md)
 **बग मिला?** [बग रिपोर्ट करें](https://github.com/Open-Source-WSA/Open-WSA-Next/issues) · **कोई विचार है?** [फ़ीचर का अनुरोध करें](https://github.com/Open-Source-WSA/Open-WSA-Next/issues)

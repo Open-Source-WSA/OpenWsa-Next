@@ -35,7 +35,7 @@ flowchart TD
 
 | Layer | Question it answers | Primary artifacts | Where it appears |
 | :--- | :--- | :--- | :--- |
-| **L0 — Hero and orientation** | What is this page, who is it for, and where do I start? | Animated logo, H1, one-sentence pitch, status line, "In this guide" | Every product, guide, policy, and release document |
+| **L0 — Hero and orientation** | What is this page, who is it for, and where do I start? | Animated logo or hero banner, H1, one-sentence pitch, status line, "In this guide" | Every product, guide, policy, and release document |
 | **L1 — Product context** | What is Open WSA Next, what baseline is documented, and what is out of scope? | Product overview, current baseline table, audience paths | [README](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/README.md), [docs home](README.md), [START_HERE](START_HERE.md), [Documentation hub](README.md) |
 | **L2 — Architecture and systems** | How do the host, the VM, and the Android guest fit together? | Markdown-native Mermaid diagrams with text alternatives, ASCII maps, component and channel tables | [ARCHITECTURE](ARCHITECTURE.md), [GPU_AND_DISPLAY](GPU_AND_DISPLAY.md), [NETWORKING_AND_BRIDGES](NETWORKING_AND_BRIDGES.md) |
 | **L3 — Feature breakdown** | What is actually shipped, what is planned or research, and what are the limits? | Status tables using the four canonical labels, capability comparisons | Root READMEs, [docs home](README.md), [GPU_COMPATIBILITY_PLAN](GPU_COMPATIBILITY_PLAN.md), [BLUETOOTH_AND_WIFI_BRIDGE_PLAN](BLUETOOTH_AND_WIFI_BRIDGE_PLAN.md), [RELEASE_NOTES_v2.3.0](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/RELEASE_NOTES_v2.3.0.md) |
@@ -55,7 +55,7 @@ Examples: root `README.md` and translations, [docs home](README.md), [START_HERE
 
 | Order | Section | What it must contain |
 | :---: | :--- | :--- |
-| 1 | Hero | Animated SVG logo, product name, one-sentence pitch, stack/status line |
+| 1 | Hero | Animated SVG logo or the composed hero banner (which includes the animated logo), product name, one-sentence pitch, stack/status line |
 | 2 | What and why | Plain-language description, who it is for, constraints and legal posture |
 | 3 | Feature breakdown | Status-labeled capabilities, each with an outcome and a link to implementation detail |
 | 4 | Architecture and visuals | At least one architecture or boot diagram with descriptive alt text or a text alternative |
@@ -134,7 +134,7 @@ A feature breakdown table normally has these columns: **Status**, **Capability**
 
 ## Diagram and visual rules
 
-1. **The animated SVG logo is the primary brand mark.** `docs/assets/logo-animated.svg` is the hero logo in every product and policy document, the docs website home, and the organization profile. Keep `docs/assets/openwsa-logo.png` as the static fallback, favicon, and social-preview image; do not overwrite or optimize it destructively.
+1. **The animated SVG logo is the primary brand mark.** `docs/assets/logo-animated.svg` is the hero logo in every product and policy document and the organization profile. The docs website home and the root READMEs lead with the composed hero banner `docs/assets/docs-hero.svg`, which embeds the same animated logo beside the typed title. Keep `docs/assets/openwsa-logo.png` as the static fallback, favicon, and social-preview image; do not overwrite or optimize it destructively.
 2. **Architecture and flow diagrams are Markdown-native.** Write them as fenced `mermaid` blocks inside the `.md` file, or as an ASCII map or table when Mermaid would crowd the page. Never create or embed an SVG for an architecture, flowchart, sequence, or state diagram. GitHub renders Mermaid directly; the Pages site and plain-text viewers show the source, so every Mermaid block is followed by a one-sentence text alternative and, where useful, a compact table or numbered list of the same facts.
 3. **SVG files are brand and illustration parts only.** The animated logo, the static brand parts (`docs/assets/brand/`), the three hero parts (`docs/assets/hero/`), and the composed `docs/assets/docs-hero.svg` follow the tokens and rules in [Design system](https://github.com/Open-Source-WSA/Open-WSA-Next/blob/main/DESIGN.md). Each carries `<title>` and `<desc>` and uses no scripts or external references; animated assets also ship a `prefers-reduced-motion` state.
 4. **Every diagram answers one question.** The title and the caption or first paragraph next to the diagram state what it explains. Do not use decorative diagrams or artwork without a caption.
@@ -193,7 +193,7 @@ Developer-focused sections are not optional in engineering guides. PTPDA require
 Before merging a Markdown change, confirm:
 
 - [ ] The file belongs to a PTPDA family and contains that family's required sections in order.
-- [ ] The hero has the animated SVG logo, a clear H1, and a one-sentence purpose.
+- [ ] The hero has the animated SVG logo (or the hero banner that contains it), a clear H1, and a one-sentence purpose.
 - [ ] The "In this guide" or equivalent orientation block matches the actual headings and anchors.
 - [ ] Architecture claims are backed by a Markdown-native diagram or table with a text alternative; no architecture or flow diagram is an SVG.
 - [ ] Every feature uses one of the four canonical status labels and no uncommitted date is promised.

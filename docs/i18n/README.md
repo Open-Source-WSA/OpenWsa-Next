@@ -40,11 +40,11 @@
 | Executable and file names | **No** | `OpenWsaSettings.exe`, `WsaClient.exe`, `OpenWsa.cer` |
 | Package names | **No** | `OpenWSA-v2.3.0-GMS-x64.zip` |
 | Paths, commands, flags, ports | **No** | `.\build.ps1`, `127.0.0.1:58526`, `-WipeData` |
-| Image paths and HTML/CSS code blocks | **No** | `docs/assets/logo-animated.svg`, `<table>…</table>` |
+| Image paths and HTML/CSS code blocks | **No** | `docs/assets/docs-hero.svg`, `<table>…</table>` |
 | Code comments inside fenced blocks | **No** | Keep byte-for-byte identical |
 | Legal and trademark paragraph | **Meaning preserved** | Translate the surrounding wording; keep the legal meaning exact |
 | Language switcher links | **No** | `English · हिन्दी · 简体中文 · Español` with the same link order in every file |
-| Alt text on images | **Yes** (localized) | The English README uses "Animated Open WSA Next logo"; each translation localizes the alt text |
+| Alt text on images | **Yes** (localized) | The English README uses "Open WSA Next hero banner: the current animated logo on the left, and the title Open WSA Next typed out beside the tagline Android apps, native Windows windows."; each translation localizes the alt text |
 
 > [!IMPORTANT]
 > The product's display name is **Open WSA Next** in every language and every file. Always write the name as two words with a space between them. Executable names (`OpenWsaSettings.exe`, `WsaClient.exe`, `WsaService.exe`, `OpenWsaService.exe`, `OpenWsaDeviceHost.exe`, `OpenWsaRecovery.exe`, `OpenWsaMediaProxy.exe`), package names (`OpenWSA-v2.3.0-*`), and the package identity `OpenWsa.AndroidSubsystem` are code identifiers and keep their spelling.
@@ -169,13 +169,11 @@ Until then, translated pages should link to the English guide rather than duplic
   <a href="README.es.md"><img src="https://img.shields.io/badge/lang-Español-60a5fa.svg" alt="Español" /></a>
 </p>
 
-<!-- Hero header: ONLY the animated SVG logo -->
-<p align="center">
-  <img src="../assets/logo-animated.svg" width="120" height="120" alt="Animated Open WSA Next logo" />
-</p>
+<!-- Hero header: the composed hero banner, which includes the animated logo -->
+<img src="docs/assets/docs-hero.svg" alt="Open WSA Next hero banner: the current animated logo on the left, and the title Open WSA Next typed out beside the tagline Android apps, native Windows windows." width="100%" />
 ```
 
-*In a translated file, keep the same structure and order; localize the `alt` text of the logo and the surrounding prose.*
+*In a translated file, keep the same structure and order; localize the `alt` text of the banner and the surrounding prose.*
 
 **The language switcher badge URLs encode non-ASCII characters.** If you add a new language, URL-encode the native name in the badge URL (GitHub renders the link, the badge service decodes the text). Check the rendered badge on GitHub before merging.
 
@@ -210,7 +208,7 @@ Until then, translated pages should link to the English guide rather than duplic
 - [ ] Legal and trademark wording keeps its original meaning.
 - [ ] No upstream individual developer names were added.
 - [ ] The product name is written **Open WSA Next** in every occurrence (two words, with a space).
-- [ ] The hero shows only the animated SVG logo (`docs/assets/logo-animated.svg`).
+- [ ] The hero shows the composed hero banner (`docs/assets/docs-hero.svg`), which includes the animated logo; there is no separate standalone logo above it.
 - [ ] The HTML and CSS sample blocks are identical to the English README.
 
 ---
@@ -229,28 +227,28 @@ Until then, translated pages should link to the English guide rather than duplic
 
 Translated READMEs contain the same HTML blocks as the English source, byte-for-byte — only the prose around them is translated. This keeps the live HTML examples identical across languages and prevents a translation from silently changing a table structure or a component.
 
-The one HTML attribute that **is** localized in translations is image `alt` text. For example, the hero logo line in each README:
+The one HTML attribute that **is** localized in translations is image `alt` text. For example, the hero banner line at the top of each README:
 
 <table>
   <tr>
     <th align="left">File</th>
-    <th align="left">Hero logo line</th>
+    <th align="left">Hero banner line</th>
   </tr>
   <tr>
     <td><code>README.md</code></td>
-    <td><code>&lt;img src="docs/assets/logo-animated.svg" width="120" height="120" alt="Animated Open WSA Next logo" /&gt;</code></td>
+    <td><code>&lt;img src="docs/assets/docs-hero.svg" alt="Open WSA Next hero banner: the current animated logo on the left, and the title Open WSA Next typed out beside the tagline Android apps, native Windows windows." width="100%" /&gt;</code></td>
   </tr>
   <tr>
     <td><code>README.hi.md</code></td>
-    <td><code>&lt;img src="docs/assets/logo-animated.svg" width="120" height="120" alt="…हिन्दी alt text…" /&gt;</code></td>
+    <td><code>&lt;img src="docs/assets/docs-hero.svg" alt="…हिन्दी alt text…" width="100%" /&gt;</code></td>
   </tr>
   <tr>
     <td><code>README.zh-CN.md</code></td>
-    <td><code>&lt;img src="docs/assets/logo-animated.svg" width="120" height="120" alt="…简体中文 alt text…" /&gt;</code></td>
+    <td><code>&lt;img src="docs/assets/docs-hero.svg" alt="…简体中文 alt text…" width="100%" /&gt;</code></td>
   </tr>
   <tr>
     <td><code>README.es.md</code></td>
-    <td><code>&lt;img src="docs/assets/logo-animated.svg" width="120" height="120" alt="Logotipo animado de Open WSA Next" /&gt;</code></td>
+    <td><code>&lt;img src="docs/assets/docs-hero.svg" alt="…Español alt text…" width="100%" /&gt;</code></td>
   </tr>
 </table>
 
@@ -260,15 +258,15 @@ The one HTML attribute that **is** localized in translations is image `alt` text
 <table>
   <tr>
     <th align="left">File</th>
-    <th align="left">Hero logo line</th>
+    <th align="left">Hero banner line</th>
   </tr>
   <tr>
     <td><code>README.md</code></td>
-    <td><code>&lt;img src="docs/assets/logo-animated.svg" width="120" height="120" alt="Animated Open WSA Next logo" /&gt;</code></td>
+    <td><code>&lt;img src="docs/assets/docs-hero.svg" alt="Open WSA Next hero banner: the current animated logo on the left, and the title Open WSA Next typed out beside the tagline Android apps, native Windows windows." width="100%" /&gt;</code></td>
   </tr>
   <tr>
     <td><code>README.hi.md</code></td>
-    <td><code>&lt;img src="docs/assets/logo-animated.svg" width="120" height="120" alt="…localized alt text…" /&gt;</code></td>
+    <td><code>&lt;img src="docs/assets/docs-hero.svg" alt="…localized alt text…" width="100%" /&gt;</code></td>
   </tr>
 </table>
 ```

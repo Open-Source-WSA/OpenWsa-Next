@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="docs/assets/logo-animated.svg" width="120" height="120" alt="Open WSA Next 动画标志" />
+<img src="docs/assets/docs-hero.svg" alt="Open WSA Next 主视觉横幅：左侧是当前动画标识，右侧是逐字打出的标题 Open WSA Next 和标语 Android apps, native Windows windows" width="100%" />
 
 # Open WSA Next
 
@@ -21,8 +21,6 @@
 ![README languages](https://img.shields.io/badge/README-4%20languages-F59E0B.svg)
 
 **语言：** [English](README.md) · [हिन्दी](README.hi.md) · **简体中文** · [Español](README.es.md)
-
-<img src="docs/assets/docs-hero.svg" alt="Open WSA Next 主视觉横幅：左侧是当前动画标识，右侧是逐字打出的标题 Open WSA Next 和标语 Android apps, native Windows windows" width="100%" />
 
 **浏览文档 »** [从这里开始](docs/START_HERE.md) · [安装](docs/INSTALLATION.md) · [架构](docs/ARCHITECTURE.md) · [构建](docs/BUILDING.md)
 **发现缺陷？** [报告缺陷](https://github.com/Open-Source-WSA/Open-WSA-Next/issues) · **有想法？** [请求新功能](https://github.com/Open-Source-WSA/Open-WSA-Next/issues)

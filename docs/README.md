@@ -1,9 +1,5 @@
 # Open WSA Next documentation
 
-<p align="center">
-  <img src="assets/logo-animated.svg" width="132" height="132" alt="Animated Open WSA Next logo" />
-</p>
-
 <img src="assets/docs-hero.svg" alt="Open WSA Next hero banner: the current animated logo on the left, and the title Open WSA Next typed out beside the tagline Android apps, native Windows windows." width="100%" />
 
 **Welcome to the official documentation for Open WSA Next** — an independent, open-source **Android 15 QPR2 (API 35)** subsystem for **Windows 11 x64** (build 22000 or later) that runs Android apps in normal, resizable desktop windows. It is maintained by **ITS Engineer** and licensed under **Apache-2.0**.
@@ -276,7 +272,7 @@ Architecture and flow diagrams on this site are **Markdown-native**: fenced Merm
 
 | Asset | What it shows | Best for |
 | :--- | :--- | :--- |
-| [logo-animated.svg](assets/logo-animated.svg) | **The primary animated Open WSA Next logo**: three glossy panels (emerald, cyan with a smiling face, violet with a chevron), two antennae, and seven floating app icons. In a 12-second loop the cyan face eats the icons one by one, closes its eyes and sleeps briefly, then wakes and releases them back to their places, with ambient float, antenna sway, sheen sweeps, and sparkles. Reduced motion shows a complete static frame. | README hero, docs headers, organization profile, presentations |
+| [logo-animated.svg](assets/logo-animated.svg) | **The primary animated Open WSA Next logo**: three glossy panels (emerald, cyan with a smiling face, violet with a chevron), two antennae, and seven floating app icons. In a 12-second loop the cyan face eats the icons one by one, closes its eyes and sleeps briefly, then wakes and releases them back to their places, with ambient float, antenna sway, sheen sweeps, and sparkles. Reduced motion shows a complete static frame. | Docs page headers, organization profile, presentations |
 | [brand/logo-mark.svg](assets/brand/logo-mark.svg) | The static logo mark from the branding kit: three rounded panels with six app tiles - no motion. | Icons, slides, static embeds |
 | [brand/logo-wordmark.svg](assets/brand/logo-wordmark.svg) | The wordmark card: eyebrow, white-to-cyan title, tagline, baseline line. | Listings, slides, release banners |
 | [brand/logo-lockup.svg](assets/brand/logo-lockup.svg) | The horizontal lockup: logo mark and wordmark on one dark card. | Organization profile, social previews |

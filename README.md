@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="docs/assets/logo-animated.svg" width="120" height="120" alt="Animated Open WSA Next logo" />
+<img src="docs/assets/docs-hero.svg" alt="Open WSA Next hero banner: the current animated logo on the left, and the title Open WSA Next typed out beside the tagline Android apps, native Windows windows." width="100%" />
 
 # Open WSA Next
 
@@ -21,8 +21,6 @@ An independent, open-source **Android 15 QPR2 (API 35)** subsystem for **Windows
 ![README languages](https://img.shields.io/badge/README-4%20languages-F59E0B.svg)
 
 **Languages:** **English** · [हिन्दी](README.hi.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md)
-
-<img src="docs/assets/docs-hero.svg" alt="Open WSA Next hero banner: the current animated logo on the left, and the title Open WSA Next typed out beside the tagline Android apps, native Windows windows." width="100%" />
 
 **Explore the docs »** [Start here](docs/START_HERE.md) · [Installation](docs/INSTALLATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Building](docs/BUILDING.md)
 **Found a bug?** [Report a bug](https://github.com/Open-Source-WSA/Open-WSA-Next/issues) · **Have an idea?** [Request a feature](https://github.com/Open-Source-WSA/Open-WSA-Next/issues)
